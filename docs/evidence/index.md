@@ -1,0 +1,19 @@
+# Índice e política de evidências
+
+Relatos, artefatos e aprovação têm papéis distintos. Este índice registra disponibilidade real; não concede licença para retenção/publicação nem autorização de execução. Fonte: [#019](../discovery/decisions.md#decision-019).
+
+| ID | Evidência | Localização | Estado/limitação |
+|---|---|---|---|
+| E-01 | Aprovações de discovery e refinamentos | [Registro](../discovery/decisions.md) | Fontes por identificador de anexo/mensagem; não são teste de software |
+| E-02 | Encerramento final e autorização documental | [Checkpoint](../discovery/final-checkpoint.md) | Aprovação humana registrada; escopo restrito |
+| E-03 | Relato do spike #014 | [Relatório](../spikes/014-market-data.md) | Parcial; originais indisponíveis; licença de dados pendente |
+| E-04 | Inspeção e verificações da baseline | [SESSION](../../SESSION.md) e relatório de entrega na conversa | Revisão documental; resultados de ferramentas no histórico da interação |
+| E-05 | Testes de software/CI da Foundation | Ainda não produzidos | Sem alegação de testes, build ou integração implementada |
+
+## Classificação e destino
+
+Evidência pública: relatório sanitizado e material permitido. Privada: armazenamento restrito e retenção definida antes de coletar. Temporária: descartável, nunca única cópia de evidência necessária. Artefatos de CI: prazo explícito e preservação do material necessário antes de expirar. Dados restritos por licença: não copiar/publicar sem permissão. Secrets não pertencem a relatórios/repositório. Dados pessoais: minimizar e restringir, usando dados sintéticos em testes quando aplicável.
+
+Cada execução futura deverá identificar mudança/commit (quando existir), alterações locais, data/fuso, ambiente, versões, comando/procedimento, resultado, limitações e localização/retenção dos artefatos. Registrar responsável, política de acesso e expiração. Hash verifica integridade do arquivo, não prova sua origem ou correção.
+
+Prazos numéricos de retenção ainda não aprovados. Não presumir armazenamento permanente nem usar apenas /tmp. Links locais devem apontar para arquivos reais; artefato ausente fica explicitamente indisponível. Não reapresentar resultado do relato como medição atual.
