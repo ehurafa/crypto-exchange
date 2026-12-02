@@ -1,53 +1,79 @@
 # Estado da sessão
 
-Data da baseline: 2026-11-29, America/Sao_Paulo. Product Discovery **formalmente encerrado**. As 25 decisões estão consolidadas com condições e parâmetros pendentes. Esta atividade executou somente a autorização documental do anexo `f1db14ae-b7d8-4cbd-85bc-df2346e9a92c`.
+Atualização: 2026-12-02, America/Sao_Paulo. Atividade: configuração do OpenSpec autorizada exclusivamente em `openspec/config.yaml` e `SESSION.md`.
 
-## Estado observado
+## Baseline aprovada e estado real
 
-Diretório conferido: raiz do repositório CryptoExchange. Na inspeção inicial havia somente três arquivos de projeto: `openspec/config.yaml`, `openspec/specs/.gitkeep` e `openspec/changes/archive/.gitkeep`. Git listava `?? openspec/` e nenhum arquivo rastreado. Configuração: `schema: spec-driven`. Não havia nenhum dos 16 destinos autorizados. Nenhum arquivo preexistente foi editado; nenhum arquivo removido. Não há aplicação implementada neste lote.
+Product Discovery formalmente encerrado; [25 decisões](docs/discovery/decisions.md) aprovadas com condições e parâmetros pendentes preservados. Os 16 documentos da baseline foram formalizados, revisados e aprovados pelo usuário. A revisão documental conferiu 111 referências locais/âncoras, 25 decisões únicas e 23 trechos de anexos contra suas fontes; #002/#004 foram consolidadas das mensagens diretas. Não houve inconsistência bloqueadora identificada. Essa revisão não equivale a testes de software.
 
-## Arquivos criados e responsabilidades
+Primeiro commit confirmado em main: `5588771bf43112714bf2f58464066d5d716404e6` — `docs: establish approved product discovery baseline`. O commit foi encontrado já existente e não foi recriado pelo agente. Os 16 documentos estão rastreados. Antes desta atividade, não havia modificações rastreadas nem staging; somente os três arquivos OpenSpec estavam não rastreados.
 
-1. [README.md](README.md): entrada e estado real.
-2. [AGENTS.md](AGENTS.md): instruções duráveis, escopo, revisão e ensino.
-3. [PRD.md](PRD.md): produto, jornadas e exclusões.
-4. [ROADMAP.md](ROADMAP.md): versões e cinco Foundations candidatas.
-5. SESSION.md: passagem de contexto e resultados observados desta atividade.
-6. [CONTRIBUTING.md](CONTRIBUTING.md): workflow humano, DoR/DoD e Git.
-7. [decisions.md](docs/discovery/decisions.md): 25 decisões, fontes, cláusulas e refinamentos.
-8. [final-checkpoint.md](docs/discovery/final-checkpoint.md): encerramento e autorização documental.
-9. [overview.md](docs/architecture/overview.md): arquitetura conceitual e fronteiras.
-10. [risks.md](docs/governance/risks.md): ameaças e gates.
-11. [pending-items.md](docs/governance/pending-items.md): pendências por entrega.
-12. [parameters.md](docs/finance/parameters.md): valores aprovados e indefinidos.
-13. [014-market-data.md](docs/spikes/014-market-data.md): relato parcial, originais indisponíveis.
-14. [index.md](docs/evidence/index.md): índice e preservação de evidências.
-15. [validation-plan.md](docs/toolchain/validation-plan.md): plano futuro, sem experimentos.
-16. [development-workflow.md](docs/learning/development-workflow.md): resumo educacional, diagramas e entrevistas.
+Nenhuma funcionalidade do produto foi implementada. Nenhuma mudança OpenSpec foi criada. [Roadmap](ROADMAP.md), [PRD](PRD.md), [arquitetura](docs/architecture/overview.md), [parâmetros](docs/finance/parameters.md) e [pendências](docs/governance/pending-items.md) permanecem as referências de planejamento.
 
-Criação em modo exclusivo, sem sobrescrita. Este arquivo foi criado por último para registrar as verificações anteriores reais. A inspeção final da presença dos 16 arquivos e dos links deste arquivo será apresentada no relatório de entrega da conversa; não é teste de software.
+## Technical Preflight aprovado
 
-## Verificações efetivamente realizadas antes desta gravação
+Observações de 2026-11-30; os recursos abaixo são uma fotografia histórica, não uma medição repetida nesta atividade nem evidência de capacidade de produção:
 
-- Diretório, inventário, `git status --short`, `git ls-files` e configuração OpenSpec lidos.
-- Conteúdo dos 15 documentos anteriores inspecionado; 94 referências Markdown locais/âncoras verificadas, sem erro, deixando apenas os destinos SESSION previstos para esta criação.
-- 25 identificadores únicos contados; oito campos de registro conferidos em cada decisão. Os 23 trechos preservados de anexos foram comparados com as fontes, sem divergência após normalização dos níveis de títulos. #002/#004 são consolidações das mensagens diretas.
-- Duplicata truncada #009A e cópias idênticas #015 identificadas; pendências antigas resolvidas por decisões posteriores distinguidas das abertas.
-- Conferida a presença das cinco versões no roadmap e a coerência do recorte da Foundation, PRD, governança e parâmetros na revisão documental.
-- Busca por chaves privadas, tokens de credencial, atribuições suspeitas de secrets, e-mails e caminhos pessoais absolutos: nenhum indício nos 15 arquivos. Busca por padrões não é auditoria de segurança completa.
-- SHA-256 dos três arquivos OpenSpec comparados com a inspeção inicial: iguais. Configuração: `f0082e9c22e8ce1d611c0f3b4d4915ce445e7ff2553cda6b713b6c25f390984c`; cada .gitkeep vazio: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`.
-- Git listou os 15 documentos anteriores e os três arquivos OpenSpec como não rastreados; diffs de arquivos rastreados e staged vazios. Conteúdos não rastreados foram inspecionados diretamente, sem depender de git diff.
+| Componente | Observação |
+|---|---|
+| Ambiente | WSL2; Ubuntu 26.04 LTS; x86_64 |
+| Kernel | 6.6.114.1-microsoft-standard-WSL2 |
+| CPU | 8 processadores lógicos disponíveis; Intel Core Ultra 7 258V |
+| Memória | Aproximadamente 15 GiB totais e 13 GiB disponíveis |
+| Swap | 4 GiB, sem uso na observação |
+| Disco do projeto | Aproximadamente 930 GiB disponíveis |
+| Node.js | 24.15.0 |
+| npm | 12.0.2 |
+| pnpm | 11.13.0 |
+| Git | 2.53.0 |
+| OpenSpec | 2.1.1; versão reconfirmada nesta atividade |
+| Docker | Não acessível nesta distribuição WSL no preflight |
 
-Com a criação deste SESSION, o lote contém os 16 documentos autorizados; a confirmação final é realizada em leitura. Não houve teste de software, instalação, build, CI, spike, container, proposta OpenSpec, alteração da Academy ou operação de escrita no Git. Não afirmar compatibilidade tecnológica validada.
+O launcher Docker Desktop encontrado no PATH retornou que Docker não estava disponível nesta distribuição. Não foi possível obter versão utilizável de CLI/Compose ou contexto ativo. O estado do Docker Daemon no Windows não foi comprovado. A resolução da integração Docker será conduzida separadamente; nenhum serviço/container foi iniciado e nenhuma configuração Docker foi alterada.
 
-## Inconsistências, limitações e pendências
+A compatibilidade da stack ainda é documental. Node/pnpm/OpenSpec responderem não comprova build, instalação reproduzível, testes, Prisma, decimais ou integrações. Versões candidatas do relatório de preflight precisam de seleção e validação conjunta no escopo autorizado da Workspace Foundation; não foram instaladas. Consultar [plano de validação](docs/toolchain/validation-plan.md).
 
-Não foi identificado conflito bloqueador para formalização. O registro de decisões é extenso para preservar regras originais; o índice e as sínteses facilitam leitura. Pendências nas cláusulas históricas devem ser interpretadas pelos refinamentos e registro vigente, nunca como reabertura automática. O spike #014 é parcial; originais indisponíveis, datas/comandos/duração exatos não recuperados, direitos de dados pendentes. A baseline não reproduz nem completa suas evidências. Versões históricas são referências a revalidar.
+## Configuração OpenSpec aplicada
 
-Revisão humana pendente: fidelidade das regras financeiras e refinamentos; gates/valores indefinidos; AGENTS e limites de autorização; escopo das Foundations; limitações do spike. Ver [pendências](docs/governance/pending-items.md) e [riscos](docs/governance/risks.md).
+Aplicada a configuração aprovada do Technical Preflight em [openspec/config.yaml](openspec/config.yaml), mantendo `schema: spec-driven` e acrescentando:
 
-## Autorizações e próxima ação
+- `context`: contexto conciso, direção tecnológica e referências a 11 documentos oficiais do projeto.
+- `rules`: Proposal (4), Specs (4), Design (5) e Tasks (6), totalizando 19 orientações específicas.
+- `operations`: orientações de Apply e Archive (3 por operação).
 
-Autorização documental limitada à criação dos 16 arquivos e diretórios necessários, concluída com este lote. Não há autorização para modificar arquivos preexistentes, preparar/configurar OpenSpec, criar propostas, executar experimentos, instalar, implementar, contratar ou fazer branch/commit/push/merge/tag/release. Não interpretar a leitura deste arquivo como nova autorização. Aguardar revisão humana e autorização específica para correções ou próxima etapa.
+Não houve reinicialização, alteração de schema/templates instalados, criação de propostas/specs ou novos arquivos. AGENTS.md não foi duplicado na configuração nem modificado. Seu parágrafo sobre a autorização do lote documental anterior é histórico; a instrução explícita do usuário para esta atividade autorizou os dois arquivos acima, sem ampliar outras permissões.
 
-Após revisão e aceite, sugerir primeiro commit documental apenas dos 16 arquivos, sem incluir OpenSpec não rastreado automaticamente. Mensagem candidata: `docs: establish approved product discovery baseline`. Mostrar objetivo, lista exata, verificações/limitações e diff antes de solicitar autorização Git. Não executado. Próxima etapa técnica recomendada: planejar a validação de toolchain e a preparação do OpenSpec existente sob autorização própria, antes da primeira proposta Workspace Foundation.
+## Verificações da configuração
+
+Executadas em memória, usando dependências já instaladas do OpenSpec, sem instalação ou arquivo auxiliar:
+
+- YAML analisado pelo parser `yaml` do pacote instalado: sem erros.
+- Objeto aceito por `ProjectConfigSchema.strict()` da versão 2.1.1: campos propostos suportados.
+- `readProjectConfig` carregou schema, context, rules e operations sem perda de valores.
+- IDs de regras conferidos contra os quatro artefatos do schema spec-driven instalado.
+- `loadOperationInputs` recuperou contexto e guidance para apply/archive.
+- 11 referências documentais do contexto conferidas e existentes.
+- `openspec list --json` e `openspec list --specs --json`: raiz reconhecida e listas vazias.
+- `openspec schemas --json`: spec-driven disponível com proposal/specs/design/tasks.
+
+A primeira comparação estrita de objetos acusou diferença de protótipo: o carregador usa um dicionário sem protótipo para rules. A comparação normalizada dos valores passou; não houve campo incompatível nem alteração da configuração para contornar a checagem.
+
+Revisão de conteúdo: preservadas as decisões #018/#019, a distinção entre candidata e comprovada, escopo enxuto da Foundation, TDD proporcional, aprendizado, evidências e aprovação humana. Configuração integral e diff do SESSION são objetos da revisão final desta entrega; config ainda não rastreado precisa ser lido diretamente, pois git diff comum não o inclui.
+
+Limite: aceitação/carregamento dos campos e resolução de orientações operacionais estão verificados. A montagem integral das instruções por artefato e operação para uma mudança real permanece pendente da Workspace Foundation. Não foi criada mudança de teste. Nenhum teste de software do produto foi executado.
+
+## Evidências e preservação
+
+O [spike #014](docs/spikes/014-market-data.md) continua uma validação técnica básica parcial, com artefatos originais indisponíveis e direitos de uso/redistribuição/retenção pendentes. Não foi repetido ou reconstruído. Ver [índice de evidências](docs/evidence/index.md).
+
+Os dois .gitkeep preexistentes são vazios e têm SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. A inspeção inicial registrou hashes dos 19 arquivos de projeto para conferir que somente os dois arquivos autorizados mudaram e que nenhum arquivo foi criado/removido. A confirmação final de escopo e Git será apresentada no relatório da conversa.
+
+## Estado Git e autorizações
+
+Resultado esperado desta edição, sujeito à conferência final: main e HEAD 5588771 preservados; SESSION.md modificado sem staging; openspec/config.yaml e os dois .gitkeep continuam não rastreados. Nenhum staging, commit, branch, push, merge ou tag foi realizado nesta atividade.
+
+A autorização atual cobre apenas configurar openspec/config.yaml e atualizar SESSION.md, com verificações. Não autoriza outras alterações, arquivos novos, dependências, experimentos, Docker, serviços, containers, scaffolding, implementação, propostas OpenSpec ou Dev Academy. Após a entrega, aguardar revisão humana e autorização específica para segundo commit. Não interpretar aprovação do planejamento como implementação autorizada.
+
+## Próxima atividade recomendada
+
+Revisar os dois arquivos e, se aprovados, autorizar separadamente staging/segundo commit com seleção explícita. Mensagem candidata: `chore(openspec): configure project workflow and refresh session context`. Não incluir automaticamente os .gitkeep. Depois, planejar a Workspace Foundation sob autorização própria e comprovar a incorporação das regras às suas instruções; resolver integração Docker em atividade separada antes das etapas dependentes de containers. Pendências financeiras e licenciamento não bloqueiam esta configuração, mas continuam bloqueando seus usos correspondentes.
