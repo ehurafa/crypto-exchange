@@ -1,0 +1,11 @@
+# Dependências locais e resultados gerados
+node_modules/
+.turbo/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Segredos locais; exemplos sanitizados podem ser versionados
+.env
+.env.*
+!.env.example

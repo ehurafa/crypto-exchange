@@ -8,7 +8,7 @@ Relatos, artefatos e aprovação têm papéis distintos. Este índice registra d
 | E-02 | Encerramento final e autorização documental | [Checkpoint](../discovery/final-checkpoint.md) | Aprovação humana registrada; escopo restrito |
 | E-03 | Relato do spike #014 | [Relatório](../spikes/014-market-data.md) | Parcial; originais indisponíveis; licença de dados pendente |
 | E-04 | Inspeção e verificações da baseline | [SESSION](../../SESSION.md) e relatório de entrega na conversa | Revisão documental; resultados de ferramentas no histórico da interação |
-| E-05 | Testes de software/CI da Foundation | Ainda não produzidos | Sem alegação de testes, build ou integração implementada |
+| E-05 | Validação incremental da Workspace Foundation | [Relatório](../toolchain/validation-report.md) | Incremento 1: runtime, instalação frozen e rejeições de lockfile/engines/peers verificados; bootstrap Corepack local validado sem caminhos internos da máquina. Sem comprovação de produto ou CI |
 
 ## Classificação e destino
 

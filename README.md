@@ -4,7 +4,45 @@ Plataforma planejada de negociação **exclusivamente simulada** de criptoativos
 
 ## Estado real
 
-Product Discovery encerrado: 25 decisões/subdivisões consolidadas. Esta entrega é uma baseline documental; não há aplicações implementadas, testes de software executados ou integração comprovada por este lote. A estrutura OpenSpec mínima preexistente foi preservada. Não há comandos de instalação/execução do produto a oferecer neste estágio.
+Product Discovery encerrado: 25 decisões/subdivisões consolidadas. Workspace Foundation em implementação incremental: contrato de instalação na raiz; aplicações, verificações de qualidade, orquestração e CI ainda pendentes. Não há funcionalidade do produto implementada.
+
+## Ambiente e instalação do workspace
+
+Referência: Node.js 24.15.0 (`.node-version`); faixa suportada `>=24.15.0 <25`; pnpm 11.13.0 (`packageManager`); Corepack 0.34.6 para selecionar a distribuição JavaScript do gerenciador. .node-version não troca automaticamente o Node do terminal. Se as versões abaixo divergirem, interrompa o setup e revise o ambiente, sem atualizar globais automaticamente.
+
+Bootstrap aprovado para Bash/Linux/WSL, na raiz do projeto. Execute cada comando conferindo seu resultado; pare ao primeiro erro:
+
+```bash
+test "$(node --version)" = "v24.15.0"
+test "$(corepack --version)" = "0.34.6"
+
+CRYPTO_PATH_BEFORE="$PATH"
+CRYPTO_NODE_BIN="$(dirname "$(node -p 'process.execPath')")"
+corepack enable --install-directory "$CRYPTO_NODE_BIN" pnpm
+export PATH="$CRYPTO_NODE_BIN:$PATH"
+hash -r
+COREPACK_DEFAULT_TO_LATEST=0 corepack install
+
+command -v pnpm
+pnpm --version
+pnpm exec node --version
+pnpm exec node -p 'process.execPath'
+pnpm install --frozen-lockfile --strict-peer-dependencies
+```
+
+Esperado: pnpm 11.13.0 pelo shim junto ao Node selecionado; exec usa Node 24.15.0 e o mesmo executável do terminal. Corepack lê packageManager e baixa o pacote pnpm no cache; não precisa da localização interna de uma instalação anterior. A versão e a distribuição do gerenciador são aspectos diferentes: o standalone @pnpm/exe observado embute Node 26 e rejeita engines do projeto. Não desative verificações ou amplie a faixa para acomodá-lo.
+
+`corepack enable` cria shims pnpm/pnpx no ambiente Node; `export PATH` dá prioridade a eles somente na sessão. Os perfis do shell não são alterados. Em cada novo terminal, selecione Node 24 e repita a preparação; não suponha que o PATH de uma sessão anterior persistiu. Não executar comandos de instalação global sem autorização própria. Se Corepack 0.34.6 não estiver disponível, interrompa e prepare seu provisionamento separadamente.
+
+Recuperação desta habilitação, quando os shims não existiam antes: `corepack disable --install-directory "$CRYPTO_NODE_BIN" pnpm`, seguido de `export PATH="$CRYPTO_PATH_BEFORE"` e `hash -r`. O cache pode permanecer. Preserve shims preexistentes em outros ambientes; não remova ferramentas alheias.
+
+A estratégia de CI prevista usa setup-node 24.15.0, confere Corepack 0.34.6 e repete seleção, bootstrap e instalação frozen. Ainda não há workflow implementado ou CI executado. Evidências locais, bootstrap com cache Corepack vazio e limitações no [relatório de validação](docs/toolchain/validation-report.md).
+
+package.json declara a raiz privada e versões diretas exatas das ferramentas. pnpm-workspace.yaml define os padrões apps/* e packages/* e políticas estritas de engines/peers, além de saveExact para futuras inclusões. O lockfile único registra resoluções transitivas e integridades: frozen rejeita divergências em vez de atualizar o grafo silenciosamente. Atualizações deliberadas do grafo precisam de escopo autorizado e revisão do diff.
+
+A raiz é o único pacote atual. apps/web, apps/api, packages/ui e packages/contracts são destinos futuros; diretórios e pacotes artificiais não foram criados. Quando existirem consumidores, suas dependências internas usarão workspace:*, sem publicação externa para resolver o monorepo.
+
+As ferramentas serão configuradas nos próximos incrementos. Ainda não existem scripts lint/typecheck/format/check ou build/test/dev: instalar uma ferramenta não comprova suas verificações. .gitignore exclui dependências, saídas e .env; .gitattributes define texto LF sem renormalização retroativa; .editorconfig orienta edição UTF-8/LF e indentação de dois espaços.
 
 ## Navegação
 
