@@ -1,6 +1,16 @@
 # Estado da sessão
 
-Atualização: 2026-12-02, America/Sao_Paulo. Atividade atual: primeiro incremento autorizado da Workspace Foundation (tarefas 1.1–1.3). As seções históricas de planejamento, baseline, preflight e configuração preservam o estado das atividades anteriores; não representam autorizações vigentes.
+Atualização: 2026-12-03, America/Sao_Paulo. Atividade atual: Quality Tooling (tarefas 2.1–2.3). As seções históricas de planejamento, baseline, preflight e configuração preservam o estado das atividades anteriores; não representam autorizações vigentes.
+
+## Quality Tooling — incremento concluído
+
+Usuário confirmou commit d7c0593 e autorizou somente tarefas 2.1, 2.2 e 2.3. Branch feat/workspace-foundation inicialmente limpa. Runtime preparado via Corepack existente e PATH da sessão: Node 24.15.0/Corepack 0.34.6/pnpm 11.13.0; exec e script isolado confirmaram Node 24.15.0. Nenhum perfil do shell/global modificado.
+
+Criados tsconfig.base.json, tsconfig.json, eslint.config.mjs, prettier.config.mjs e .prettierignore. package.json recebeu somente scripts typecheck, lint, format:check e format; dependências/políticas preservadas. Atualizados README, relatório, índice, tasks e SESSION. Specs/Design preservados. Não criado turbo.json nem CI, aplicações ou pacotes artificiais.
+
+Tarefas 2.1–2.3 concluídas, mantendo 1.1–1.3: progresso 6/12. Typecheck strict/checkJs analisa os dois configs MJS; lint recomendado e print-config confirmam regras ativas; Prettier usa dez caminhos explícitos. Negativos isolados detectaram TS2322 (exit 2), no-unused-vars (exit 1) e divergência de estilo (exit 1); correção explícita passou (exit 0). Hashes confirmaram format:check sem escrita e sentinela fora do conjunto preservada. Instalação frozen passou sem alterar lockfile. Detalhes, justificativas e limitação da fixture de runtime no relatório durável.
+
+Aprovação humana deste incremento e eventual commit ainda pendentes. Próximo incremento: 3.1–3.2 (Turborepo), somente após autorização específica. Nenhuma operação Git de escrita foi realizada.
 
 ## Resolução operacional do pnpm — aprovada e aplicada
 
@@ -55,20 +65,20 @@ Nenhuma funcionalidade do produto foi implementada. No encerramento da configura
 
 Observações de 2026-11-30; os recursos abaixo são uma fotografia histórica, não uma medição repetida nesta atividade nem evidência de capacidade de produção:
 
-| Componente | Observação |
-|---|---|
-| Ambiente | WSL2; Ubuntu 26.04 LTS; x86_64 |
-| Kernel | 6.6.114.1-microsoft-standard-WSL2 |
-| CPU | 8 processadores lógicos disponíveis; Intel Core Ultra 7 258V |
-| Memória | Aproximadamente 15 GiB totais e 13 GiB disponíveis |
-| Swap | 4 GiB, sem uso na observação |
-| Disco do projeto | Aproximadamente 930 GiB disponíveis |
-| Node.js | 24.15.0 |
-| npm | 12.0.2 |
-| pnpm | 11.13.0 |
-| Git | 2.53.0 |
-| OpenSpec | 2.1.1; versão reconfirmada nesta atividade |
-| Docker | Não acessível nesta distribuição WSL no preflight |
+| Componente       | Observação                                                   |
+| ---------------- | ------------------------------------------------------------ |
+| Ambiente         | WSL2; Ubuntu 26.04 LTS; x86_64                               |
+| Kernel           | 6.6.114.1-microsoft-standard-WSL2                            |
+| CPU              | 8 processadores lógicos disponíveis; Intel Core Ultra 7 258V |
+| Memória          | Aproximadamente 15 GiB totais e 13 GiB disponíveis           |
+| Swap             | 4 GiB, sem uso na observação                                 |
+| Disco do projeto | Aproximadamente 930 GiB disponíveis                          |
+| Node.js          | 24.15.0                                                      |
+| npm              | 12.0.2                                                       |
+| pnpm             | 11.13.0                                                      |
+| Git              | 2.53.0                                                       |
+| OpenSpec         | 2.1.1; versão reconfirmada nesta atividade                   |
+| Docker           | Não acessível nesta distribuição WSL no preflight            |
 
 O launcher Docker Desktop encontrado no PATH retornou que Docker não estava disponível nesta distribuição. Não foi possível obter versão utilizável de CLI/Compose ou contexto ativo. O estado do Docker Daemon no Windows não foi comprovado. A resolução da integração Docker será conduzida separadamente; nenhum serviço/container foi iniciado e nenhuma configuração Docker foi alterada.
 
@@ -111,10 +121,10 @@ Os dois .gitkeep preexistentes são vazios e têm SHA-256 `e3b0c44298fc1c149afbf
 
 ## Estado Git e autorizações
 
-Branch feat/workspace-foundation, HEAD/main em de95df39a4d3d238138da3aee85b3678c3fbb58f; histórico 5588771 preservado. Staging vazio, nenhum commit/push/merge/tag ou nova branch nesta atividade. Alterações anteriores de planejamento e SESSION preservadas; arquivos deste incremento aguardam revisão. node_modules é local e ignorado pelo Git.
+Branch feat/workspace-foundation, HEAD d7c0593f3653e1222c26abb97ffce5cef1f0ac27; main permanece de95df39a4d3d238138da3aee85b3678c3fbb58f. Alterações do Quality Tooling aguardam revisão; staging vazio. Nenhum commit/push/merge/tag ou nova branch nesta atividade. node_modules continua local e ignorado.
 
-Autorização executada: tarefas 1.1–1.3, dependências locais, verificações e documentação prevista. Não avançar para 2.x,3.x ou CI sem nova autorização. Continuam proibidos staging/commit/push, CI remoto, outras Foundations, aplicações, Docker/PostgreSQL, domínio financeiro, sync/archive e Dev Academy.
+Autorização executada: tarefas 2.1–2.3, verificações e documentação prevista. Não avançar para orquestração ou CI. Continuam fora do escopo: staging/commit/push, outras Foundations, aplicações, Docker/PostgreSQL, domínio financeiro, sync/archive e Dev Academy.
 
 ## Próxima atividade recomendada
 
-Revisar o incremento e a resolução operacional aprovada com Corepack. Eventual commit depende de autorização explícita e seleção dos arquivos; candidato: `chore(workspace): establish dependency and runtime foundation`. Depois autorizar o incremento 2 (TypeScript, lint e formatação) separadamente. Não tratar as três tarefas concluídas como Workspace Foundation inteira concluída.
+Revisar Quality Tooling, incluindo configurações, conjunto explícito de formatação e evidências negativas. Mensagem candidata, somente após autorização de commit: `chore(workspace): configure static quality tooling`. Depois autorizar Turborepo separadamente. As seis tarefas concluídas não significam conclusão integral da Workspace Foundation.

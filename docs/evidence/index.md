@@ -2,13 +2,13 @@
 
 Relatos, artefatos e aprovação têm papéis distintos. Este índice registra disponibilidade real; não concede licença para retenção/publicação nem autorização de execução. Fonte: [#019](../discovery/decisions.md#decision-019).
 
-| ID | Evidência | Localização | Estado/limitação |
-|---|---|---|---|
-| E-01 | Aprovações de discovery e refinamentos | [Registro](../discovery/decisions.md) | Fontes por identificador de anexo/mensagem; não são teste de software |
-| E-02 | Encerramento final e autorização documental | [Checkpoint](../discovery/final-checkpoint.md) | Aprovação humana registrada; escopo restrito |
-| E-03 | Relato do spike #014 | [Relatório](../spikes/014-market-data.md) | Parcial; originais indisponíveis; licença de dados pendente |
-| E-04 | Inspeção e verificações da baseline | [SESSION](../../SESSION.md) e relatório de entrega na conversa | Revisão documental; resultados de ferramentas no histórico da interação |
-| E-05 | Validação incremental da Workspace Foundation | [Relatório](../toolchain/validation-report.md) | Incremento 1: runtime, instalação frozen e rejeições de lockfile/engines/peers verificados; bootstrap Corepack local validado sem caminhos internos da máquina. Sem comprovação de produto ou CI |
+| ID   | Evidência                                     | Localização                                                    | Estado/limitação                                                                                                                                                                                 |
+| ---- | --------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| E-01 | Aprovações de discovery e refinamentos        | [Registro](../discovery/decisions.md)                          | Fontes por identificador de anexo/mensagem; não são teste de software                                                                                                                            |
+| E-02 | Encerramento final e autorização documental   | [Checkpoint](../discovery/final-checkpoint.md)                 | Aprovação humana registrada; escopo restrito                                                                                                                                                     |
+| E-03 | Relato do spike #014                          | [Relatório](../spikes/014-market-data.md)                      | Parcial; originais indisponíveis; licença de dados pendente                                                                                                                                      |
+| E-04 | Inspeção e verificações da baseline           | [SESSION](../../SESSION.md) e relatório de entrega na conversa | Revisão documental; resultados de ferramentas no histórico da interação                                                                                                                          |
+| E-05 | Validação incremental da Workspace Foundation | [Relatório](../toolchain/validation-report.md)                 | Incremento 1: runtime, instalação frozen e rejeições de lockfile/engines/peers verificados; bootstrap Corepack local validado sem caminhos internos da máquina. Sem comprovação de produto ou CI |
 
 ## Classificação e destino
 
@@ -17,3 +17,5 @@ Evidência pública: relatório sanitizado e material permitido. Privada: armaze
 Cada execução futura deverá identificar mudança/commit (quando existir), alterações locais, data/fuso, ambiente, versões, comando/procedimento, resultado, limitações e localização/retenção dos artefatos. Registrar responsável, política de acesso e expiração. Hash verifica integridade do arquivo, não prova sua origem ou correção.
 
 Prazos numéricos de retenção ainda não aprovados. Não presumir armazenamento permanente nem usar apenas /tmp. Links locais devem apontar para arquivos reais; artefato ausente fica explicitamente indisponível. Não reapresentar resultado do relato como medição atual.
+
+Quality Tooling (2026-12-03): o relatório E-05 também registra TypeScript, ESLint e Prettier com resultados positivos/negativos e isolamento das fixtures. Não inclui orquestração ou CI remoto.

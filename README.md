@@ -4,7 +4,7 @@ Plataforma planejada de negociação **exclusivamente simulada** de criptoativos
 
 ## Estado real
 
-Product Discovery encerrado: 25 decisões/subdivisões consolidadas. Workspace Foundation em implementação incremental: contrato de instalação na raiz; aplicações, verificações de qualidade, orquestração e CI ainda pendentes. Não há funcionalidade do produto implementada.
+Product Discovery encerrado: 25 decisões/subdivisões consolidadas. Workspace Foundation em implementação incremental: contrato de instalação e qualidade estática na raiz; aplicações, orquestração e CI ainda pendentes. Não há funcionalidade do produto implementada.
 
 ## Ambiente e instalação do workspace
 
@@ -42,7 +42,7 @@ package.json declara a raiz privada e versões diretas exatas das ferramentas. p
 
 A raiz é o único pacote atual. apps/web, apps/api, packages/ui e packages/contracts são destinos futuros; diretórios e pacotes artificiais não foram criados. Quando existirem consumidores, suas dependências internas usarão workspace:*, sem publicação externa para resolver o monorepo.
 
-As ferramentas serão configuradas nos próximos incrementos. Ainda não existem scripts lint/typecheck/format/check ou build/test/dev: instalar uma ferramenta não comprova suas verificações. .gitignore exclui dependências, saídas e .env; .gitattributes define texto LF sem renormalização retroativa; .editorconfig orienta edição UTF-8/LF e indentação de dois espaços.
+TypeScript, lint e formatação estão configurados para os consumidores reais deste incremento. Ainda não existem scripts check ou build/test/dev; orquestração e aplicações ficam para mudanças posteriores. .gitignore exclui dependências, saídas e .env; .gitattributes define texto LF sem renormalização retroativa; .editorconfig orienta edição UTF-8/LF e indentação de dois espaços.
 
 ## Navegação
 
@@ -60,3 +60,15 @@ As ferramentas serão configuradas nos próximos incrementos. Ainda não existem
 Decisões registram aprovações; PRD delimita produto; parâmetros centralizam valores; roadmap organiza entregas; SESSION registra execução. Futuras specs detalharão comportamentos e ADRs explicarão escolhas técnicas. Nenhum desses documentos substitui evidência de teste.
 
 Documentação e ensino em português; código, identificadores, caminhos, branches e commits em inglês. Não há licença de redistribuição de dados de mercado concedida por este README. Publicação, serviços e movimentações Git exigem autorização própria.
+
+## Qualidade estática do workspace
+
+`pnpm run typecheck` executa TypeScript strict com checkJs sobre eslint.config.mjs e prettier.config.mjs; não gera arquivos. tsconfig.base.json contém políticas compartilháveis; tsconfig.json escolhe NodeNext/ES2022 apenas para estas ferramentas. Futuras aplicações terão suas próprias opções de módulos, JSX e decorators. Verificações positivas/negativas no relatório de validação.
+
+`pnpm run lint` verifica os dois arquivos de configuração com ESLint flat config. Regras JS recommended detectam, por exemplo, variáveis não usadas. typescript-eslint recommended está delimitado a TS; não há lint baseado em tipos habilitado nem aplicação TS analisada nesta etapa. Typecheck e lint têm responsabilidades complementares.
+
+`pnpm run format:check` verifica sem escrever; `pnpm run format` altera explicitamente os arquivos listados no script. O conjunto é: package.json, pnpm-workspace.yaml, os dois tsconfigs, as duas configurações MJS, README, SESSION, relatório de validação e índice de evidências. Não se usa prettier sobre a árvore inteira. Artefatos OpenSpec, decisões históricas, lockfile e arquivos gerados ficam fora.
+
+Prettier usa aspas simples, ponto e vírgula e trailing commas; proseWrap:preserve evita refluência automática dos parágrafos. EditorConfig fornece indentação de dois espaços, UTF-8, LF e newline final. ESLint não duplica essas regras de apresentação.
+
+Esses comandos são verificações locais de qualidade (quality gates), ainda sem orquestração ou CI. Cenários negativos isolados comprovam que detectam defeitos conhecidos. Para o futuro back-end financeiro, tipos estritos ajudam a detectar valores ausentes e contratos inconsistentes, mas não provam arredondamento, transações, concorrência ou autorização: esses comportamentos exigirão testes próprios.

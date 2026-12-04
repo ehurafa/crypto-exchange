@@ -1,6 +1,6 @@
 # Tasks
 
-Primeiro incremento (1.1–1.3) executado sob autorização explícita; nove tarefas permanecem pendentes. Novos incrementos dependem de revisão humana e autorização explícita; estes checkboxes não autorizam instalação, escrita de implementação ou operações Git. Referências: [spec](specs/workspace-tooling/spec.md), [design](design.md) e CONTRIBUTING.md na raiz.
+Incrementos 1.1–1.3 e 2.1–2.3 executados sob autorização explícita; seis tarefas permanecem pendentes. Novos incrementos dependem de revisão humana e autorização explícita; estes checkboxes não autorizam instalação, escrita de implementação ou operações Git. Referências: [spec](specs/workspace-tooling/spec.md), [design](design.md) e CONTRIBUTING.md na raiz.
 
 Em cada incremento, registrar comandos, códigos de saída, versões, resultados e limitações em `docs/toolchain/validation-report.md` (criar somente após primeira execução autorizada). Evidências abaixo integram esse relatório, sem secrets. Experimentos negativos usam cópias temporárias dos arquivos reais e restauração conferida; não adicionar pacotes fictícios ao repositório. Não instalar frameworks de teste para conferir configurações.
 
@@ -12,9 +12,9 @@ Em cada incremento, registrar comandos, códigos de saída, versões, resultados
 
 ## 2. Verificações estáticas e formatação
 
-- [ ] 2.1 Configurar TypeScript para consumidores reais: depende 1.3; arquivos = tsconfig.base.json, tsconfig.json, eslint.config.mjs, prettier.config.mjs, script typecheck em package.json e README; resultado = strict/checkJs/noEmit sobre as configurações executáveis com JSDoc; verificar lista de arquivos pelo tsc e sucesso/falha por tipo incorreto temporário; evidência = conjunto analisado, erro esperado e sucesso após restauração no relatório.
-- [ ] 2.2 Configurar lint: depende 2.1; arquivos = eslint.config.mjs, script lint e README; resultado = flat config com regras JS reais e regras TS delimitadas, sem supressões injustificadas; verificar lint e print-config dos consumidores, introduzir defeito controlado e observar falha/restauração; evidência = regra acionada, códigos de saída e configuração efetiva, sem anunciar lint de aplicações inexistentes.
-- [ ] 2.3 Configurar formatação delimitada: depende 2.2; arquivos = prettier.config.mjs, .prettierignore, scripts format/format:check e README; resultado = conjunto explícito de arquivos desta Foundation, preservando histórico; verificar check sem escrita por hashes, falha de estilo e correção explícita em cópia isolada; evidência = lista de alvos, diff/hashes e códigos de saída. Acrescentar workflow ao conjunto quando criado em 4.1, sem glob indiscriminado.
+- [x] 2.1 Configurar TypeScript para consumidores reais: depende 1.3; arquivos = tsconfig.base.json, tsconfig.json, eslint.config.mjs, prettier.config.mjs, script typecheck em package.json e README; resultado = strict/checkJs/noEmit sobre as configurações executáveis com JSDoc; verificar lista de arquivos pelo tsc e sucesso/falha por tipo incorreto temporário; evidência = conjunto analisado, erro esperado e sucesso após restauração no relatório.
+- [x] 2.2 Configurar lint: depende 2.1; arquivos = eslint.config.mjs, script lint e README; resultado = flat config com regras JS reais e regras TS delimitadas, sem supressões injustificadas; verificar lint e print-config dos consumidores, introduzir defeito controlado e observar falha/restauração; evidência = regra acionada, códigos de saída e configuração efetiva, sem anunciar lint de aplicações inexistentes.
+- [x] 2.3 Configurar formatação delimitada: depende 2.2; arquivos = prettier.config.mjs, .prettierignore, scripts format/format:check e README; resultado = conjunto explícito de arquivos desta Foundation, preservando histórico; verificar check sem escrita por hashes, falha de estilo e correção explícita em cópia isolada; evidência = lista de alvos, diff/hashes e códigos de saída. Acrescentar workflow ao conjunto quando criado em 4.1, sem glob indiscriminado.
 
 ## 3. Orquestração do workspace
 

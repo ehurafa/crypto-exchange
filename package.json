@@ -13,5 +13,11 @@
     "turbo": "2.11.13",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint eslint.config.mjs prettier.config.mjs",
+    "format:check": "prettier --check package.json pnpm-workspace.yaml tsconfig.base.json tsconfig.json eslint.config.mjs prettier.config.mjs README.md SESSION.md docs/toolchain/validation-report.md docs/evidence/index.md",
+    "format": "prettier --write package.json pnpm-workspace.yaml tsconfig.base.json tsconfig.json eslint.config.mjs prettier.config.mjs README.md SESSION.md docs/toolchain/validation-report.md docs/evidence/index.md"
   }
 }
