@@ -1,6 +1,26 @@
 # Estado da sessão
 
-Atualização: 2026-12-03, America/Sao_Paulo. Atividade atual: Quality Tooling (tarefas 2.1–2.3). As seções históricas de planejamento, baseline, preflight e configuração preservam o estado das atividades anteriores; não representam autorizações vigentes.
+Atualização: 2026-12-03, America/Sao_Paulo. Atividade atual: preparação local do CI (tarefa 4.1). As seções históricas de planejamento, baseline, preflight e configuração preservam o estado das atividades anteriores; não representam autorizações vigentes.
+
+## CI — preparação local concluída
+
+Autorizada somente tarefa 4.1; skill openspec-apply-change, schema spec-driven, progresso inicial 8/12 e final 9/12. Branch feat/workspace-foundation; HEAD 29c7def. Commit de Task Orchestration não encontrado: alterações preexistentes do incremento 3 foram preservadas. Staging vazio; nenhuma operação Git de escrita.
+
+Criado .github/workflows/ci.yml; atualizados scripts de formatação (13 alvos), README, CONTRIBUTING, relatório, índice e tasks. Node 24.15.0/Corepack 0.34.6/pnpm 11.13.0 conferidos; Actions fixadas nos SHAs aprovados; ubuntu-24.04, permissões mínimas, sem caches/deploy. Fonte oficial Node inclui Corepack esperado; ausência/divergência no runner falhará, sem instalar globals automaticamente.
+
+YAML e blocos Bash inspecionados; equivalente local com bootstrap existente, instalação frozen e pnpm check passou (3 tarefas, zero cache). Primeira instalação bloqueada por acesso ao store no sandbox; repetição autorizada passou. Hashes manifest/workspace/lock preservados. Guarda de runtime falhou conforme esperado com divergência injetada somente em memória. Nenhuma fixture remanescente. Evidências e limitações no relatório, inclusive distinção entre comandos locais e Actions ainda não executadas.
+
+Tarefa 4.2 continua pendente; 5.1–5.2 não iniciadas. Sem CI remoto, push, credenciais, Docker, aplicações ou sync/archive. Aguarda revisão humana; operações Git e execução remota precisam de autorização própria.
+
+## Orquestração Turborepo — incremento concluído
+
+Usuário autorizou 3.1–3.2 após commit 29c7def812cfc8c4acea051ba1f1cc7f0d52cfea do Quality Tooling. Repositório inicialmente limpo na branch feat/workspace-foundation. Runtime confirmado: Node 24.15.0, Corepack 0.34.6, pnpm 11.13.0, Turbo 2.11.13. Nenhuma ferramenta/dependência atualizada.
+
+Criado turbo.json: //#lint, //#typecheck e //#format:check com cache:false. package.json recebeu check e turbo.json na lista explícita de formatação (11 arquivos). README explica grafo, execução e limites. Tasks 3.1–3.2 verificadas e marcadas; progresso 8/12. Nenhum pacote filho/artifício, script recursivo, build/test/dev vazio ou workflow CI criado.
+
+Dry-run identificou exatamente três tarefas root sem dependências artificiais. pnpm check executou as três com sucesso. Cópia temporária com instalação frozen: erro no-unused-vars provocou exit 1 do agregado; restauração seguida de duas execuções sem mudança de entradas retornou exit 0, três tarefas executadas e zero cache nas duas. Hashes preservados; fixture removida. Evidências completas no relatório. Logs/metadados locais .turbo podem existir e são ignorados; não equivalem a cache de resultados.
+
+Sem commit/staging/push nesta atividade. Próxima etapa candidata 4.1: preparação de CI, sob nova autorização. Execução remota 4.2 continua dependente de autorização Git/acesso ao provedor; não foi realizada.
 
 ## Quality Tooling — incremento concluído
 
@@ -121,10 +141,10 @@ Os dois .gitkeep preexistentes são vazios e têm SHA-256 `e3b0c44298fc1c149afbf
 
 ## Estado Git e autorizações
 
-Branch feat/workspace-foundation, HEAD d7c0593f3653e1222c26abb97ffce5cef1f0ac27; main permanece de95df39a4d3d238138da3aee85b3678c3fbb58f. Alterações do Quality Tooling aguardam revisão; staging vazio. Nenhum commit/push/merge/tag ou nova branch nesta atividade. node_modules continua local e ignorado.
+Branch feat/workspace-foundation; HEAD 29c7def812cfc8c4acea051ba1f1cc7f0d52cfea; main preservada. Staging vazio. Incremento de orquestração ainda sem commit, preservado junto às alterações locais de CI; nenhum commit/push/merge/tag/nova branch nesta atividade.
 
-Autorização executada: tarefas 2.1–2.3, verificações e documentação prevista. Não avançar para orquestração ou CI. Continuam fora do escopo: staging/commit/push, outras Foundations, aplicações, Docker/PostgreSQL, domínio financeiro, sync/archive e Dev Academy.
+Autorização executada: preparação local 4.1 e suas verificações/documentação. Não autoriza CI remoto, outras Foundations, aplicações, Docker/PostgreSQL, domínio financeiro, sync/archive ou Dev Academy. Nove tarefas concluídas não significam entrega integral.
 
 ## Próxima atividade recomendada
 
-Revisar Quality Tooling, incluindo configurações, conjunto explícito de formatação e evidências negativas. Mensagem candidata, somente após autorização de commit: `chore(workspace): configure static quality tooling`. Depois autorizar Turborepo separadamente. As seis tarefas concluídas não significam conclusão integral da Workspace Foundation.
+Revisar o diff de CI e evidências, incluindo o estado não commitado de Task Orchestration. Definir escopo explícito de staging/commits antes de versionar incrementos sobrepostos. Mensagem candidata do CI: `ci(workspace): add reproducible quality checks`. Execução remota 4.2 requer autorização de publicação/provedor separada; não avançar automaticamente.

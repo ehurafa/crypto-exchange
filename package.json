@@ -17,7 +17,8 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint eslint.config.mjs prettier.config.mjs",
-    "format:check": "prettier --check package.json pnpm-workspace.yaml tsconfig.base.json tsconfig.json eslint.config.mjs prettier.config.mjs README.md SESSION.md docs/toolchain/validation-report.md docs/evidence/index.md",
-    "format": "prettier --write package.json pnpm-workspace.yaml tsconfig.base.json tsconfig.json eslint.config.mjs prettier.config.mjs README.md SESSION.md docs/toolchain/validation-report.md docs/evidence/index.md"
+    "format:check": "prettier --check package.json pnpm-workspace.yaml turbo.json .github/workflows/ci.yml tsconfig.base.json tsconfig.json eslint.config.mjs prettier.config.mjs README.md CONTRIBUTING.md SESSION.md docs/toolchain/validation-report.md docs/evidence/index.md",
+    "format": "prettier --write package.json pnpm-workspace.yaml turbo.json .github/workflows/ci.yml tsconfig.base.json tsconfig.json eslint.config.mjs prettier.config.mjs README.md CONTRIBUTING.md SESSION.md docs/toolchain/validation-report.md docs/evidence/index.md",
+    "check": "turbo run lint typecheck format:check"
   }
 }

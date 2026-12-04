@@ -1,6 +1,6 @@
 # Tasks
 
-Incrementos 1.1–1.3 e 2.1–2.3 executados sob autorização explícita; seis tarefas permanecem pendentes. Novos incrementos dependem de revisão humana e autorização explícita; estes checkboxes não autorizam instalação, escrita de implementação ou operações Git. Referências: [spec](specs/workspace-tooling/spec.md), [design](design.md) e CONTRIBUTING.md na raiz.
+Incrementos 1.1–1.3, 2.1–2.3 3.1–3.2 e 4.1 executados sob autorização explícita; três tarefas permanecem pendentes. Novos incrementos dependem de revisão humana e autorização explícita; estes checkboxes não autorizam instalação, escrita de implementação ou operações Git. Referências: [spec](specs/workspace-tooling/spec.md), [design](design.md) e CONTRIBUTING.md na raiz.
 
 Em cada incremento, registrar comandos, códigos de saída, versões, resultados e limitações em `docs/toolchain/validation-report.md` (criar somente após primeira execução autorizada). Evidências abaixo integram esse relatório, sem secrets. Experimentos negativos usam cópias temporárias dos arquivos reais e restauração conferida; não adicionar pacotes fictícios ao repositório. Não instalar frameworks de teste para conferir configurações.
 
@@ -18,12 +18,12 @@ Em cada incremento, registrar comandos, códigos de saída, versões, resultados
 
 ## 3. Orquestração do workspace
 
-- [ ] 3.1 Registrar tarefas root reais: depende 2.3; arquivos = turbo.json, script check e README; resultado = três verificações root sem recursão, cache:false e nenhum script fictício build/test/dev; verificar dry-run JSON e execução `pnpm check`, identificando três tarefas; evidência = grafo e saída real no relatório. Se não houver execução real, não marcar concluído nem criar pacote de demonstração.
-- [ ] 3.2 Verificar propagação e ausência de cache: depende 3.1; arquivos = relatório; resultado = falhas componentes tornam check malsucedido e execuções seguintes reexecutam tarefas; verificar falha controlada em consumidor real, código agregado diferente de zero, restauração e duas execuções válidas; evidência = resultados e comportamento de cache, sem instalar ferramentas adicionais.
+- [x] 3.1 Registrar tarefas root reais: depende 2.3; arquivos = turbo.json, script check e README; resultado = três verificações root sem recursão, cache:false e nenhum script fictício build/test/dev; verificar dry-run JSON e execução `pnpm check`, identificando três tarefas; evidência = grafo e saída real no relatório. Se não houver execução real, não marcar concluído nem criar pacote de demonstração.
+- [x] 3.2 Verificar propagação e ausência de cache: depende 3.1; arquivos = relatório; resultado = falhas componentes tornam check malsucedido e execuções seguintes reexecutam tarefas; verificar falha controlada em consumidor real, código agregado diferente de zero, restauração e duas execuções válidas; evidência = resultados e comportamento de cache, sem instalar ferramentas adicionais.
 
 ## 4. CI e orientação operacional
 
-- [ ] 4.1 Preparar workflow de verificação: depende 3.2; arquivos = .github/workflows/ci.yml, script de formatação, README e CONTRIBUTING; resultado = versions/SHAs fixos, permissões mínimas, instalação frozen e pnpm check, sem caches/deploy/secrets de produto; verificar inputs contra action.yml das versões, estrutura YAML, eventos e paridade dos comandos locais; evidência = revisão e execução local equivalente, registrando CI remoto como pendente. Não fazer push nesta tarefa.
+- [x] 4.1 Preparar workflow de verificação: depende 3.2; arquivos = .github/workflows/ci.yml, script de formatação, README e CONTRIBUTING; resultado = versions/SHAs fixos, permissões mínimas, instalação frozen e pnpm check, sem caches/deploy/secrets de produto; verificar inputs contra action.yml das versões, estrutura YAML, eventos e paridade dos comandos locais; evidência = revisão e execução local equivalente, registrando CI remoto como pendente. Não fazer push nesta tarefa.
 - [ ] 4.2 Comprovar CI remoto após autorização Git separada: depende 4.1 e autorização de publicação/execução no provedor; arquivos = relatório e índice de evidências; resultado = comprovação dos cenários CI válido e falha; verificar execução remota do checkout e falha controlada em contexto de revisão autorizado; evidência = URL/ID, SHA testado, ambiente, logs relevantes e resultado. Sem autorização/acesso, manter tarefa pendente e não alegar DoD integral; não criar commit/push ou ampliar permissões automaticamente.
 
 ## 5. Revisão integrada

@@ -19,3 +19,7 @@ Cada execução futura deverá identificar mudança/commit (quando existir), alt
 Prazos numéricos de retenção ainda não aprovados. Não presumir armazenamento permanente nem usar apenas /tmp. Links locais devem apontar para arquivos reais; artefato ausente fica explicitamente indisponível. Não reapresentar resultado do relato como medição atual.
 
 Quality Tooling (2026-12-03): o relatório E-05 também registra TypeScript, ESLint e Prettier com resultados positivos/negativos e isolamento das fixtures. Não inclui orquestração ou CI remoto.
+
+Orquestração (2026-12-03): E-05 inclui grafo root, execução das três verificações, falha de lint propagada e duas reexecuções sem cache após restauração. CI permanece não implementado/não executado.
+
+CI local (2026-12-03): E-05 registra tarefa 4.1, fontes das Actions/Corepack, inspeção YAML/shell, instalação frozen e check local, rejeição de versão divergente e limitações. Progresso 9/12; 4.2 e evidências remotas continuam pendentes. Commit de orquestração não encontrado; HEAD observado 29c7def com alterações locais preservadas.

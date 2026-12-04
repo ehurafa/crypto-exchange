@@ -160,7 +160,7 @@ Entrega pronta para revisão do incremento e eventual versionamento autorizado, 
 
 ## Resolução operacional com Corepack — 2026-12-02
 
-Estratégia aprovada pelo usuário. Corepack0.34.6 existente; Node 24.15.0; pnpm 11.13.0 obtido no cache via corepack install. Criados shims pnpm/pnpx no diretório do Node selecionado; PATH priorizado somente nos processos desta atividade. Nenhum perfil de shell, pacote global, versão de dependência ou política financeira foi alterado. O standalone antigo permanece disponível, mas não é selecionado quando o procedimento documentado é aplicado.
+Estratégia aprovada pelo usuário. Corepack 0.34.6 existente; Node 24.15.0; pnpm 11.13.0 obtido no cache via corepack install. Criados shims pnpm/pnpx no diretório do Node selecionado; PATH priorizado somente nos processos desta atividade. Nenhum perfil de shell, pacote global, versão de dependência ou política financeira foi alterado. O standalone antigo permanece disponível, mas não é selecionado quando o procedimento documentado é aplicado.
 
 Comandos de preparação: `corepack enable --install-directory "$(dirname "$(node -p process.execPath)")" pnpm`; preceder PATH com o diretório do Node; `COREPACK_DEFAULT_TO_LATEST=0 corepack install`. Nenhuma variável de desativação de assinatura foi definida.
 
@@ -340,3 +340,179 @@ Runtime de scripts: primeira fixture, com cópia de manifest e symlink de node_m
 Progresso 6/12; implementação de Turbo, CI e aplicações não iniciada. Tarefas concluídas com verificações executáveis, sem suíte artificial que apenas espelha configuração.
 
 Fechamento: pnpm run format:check, pnpm run typecheck, pnpm run lint, openspec validate workspace-foundation --type change --strict --json e git diff --check passaram (exit 0); OpenSpec valid:true/ issues:[]. Comparação com HEAD confirmou pnpm-lock.yaml e pnpm-workspace.yaml inalterados e package.json alterado somente em scripts. Staging vazio; nenhum commit realizado.
+
+## Orquestração Turborepo — 2026-12-03
+
+Origem 29c7def; branch feat/workspace-foundation inicialmente limpa. Autorizadas somente 3.1–3.2. Node 24.15.0, Corepack 0.34.6, pnpm 11.13.0 e Turbo 2.11.13 reconfirmados. PATH preparado apenas na sessão. TURBO_TELEMETRY_DISABLED=1 usado nos comandos de verificação, sem configuração global.
+
+### Tarefa 3.1 — grafo e execução
+
+Criado turbo.json com três tarefas root (//#lint, //#typecheck, //#format:check), todas cache:false; script check chama turbo run lint typecheck format:check. Acrescentado turbo.json à lista explícita de formatação. Sem pacote artificial, build/test/dev vazio ou tarefa check recursiva.
+
+`pnpm exec turbo run lint typecheck format:check --dry=json`: exit 0; packages:["//"], três taskIds esperados, dependencies/dependents vazios, resolvedTaskDefinition.cache:false e cache.local/remote:false. Os comandos resolvidos são ESLint nos dois MJS, tsc no projeto root e Prettier na lista explícita.
+
+`pnpm check`: exit 0; três tarefas executadas com comandos reais, saída cache bypass/force executing e Remote caching disabled. Lint, tipos e formatação passaram. A expressão force executing pertence à saída do Turbo com cache:false, não a uma flag para ignorar incompatibilidades. README documenta execução, grafo, cache e propagação.
+
+### Tarefa 3.2 — falha, restauração e reexecução
+
+Método: copiar os 11 alvos de formatação, configs auxiliares e lockfile para TemporaryDirectory; instalar frozen na cópia sem node_modules. Não criar Git ou pacotes filhos. Adicionar const unusedProbe=1 apenas ao prettier.config.mjs copiado; executar pnpm check e exigir falha com no-unused-vars. Restaurar bytes originais e executar duas vezes sem modificar entradas entre elas. Todos os hashes da cópia e da raiz foram preservados após restauração. Temporário removido. Store/rede puderam ser usados; isso não demonstra instalação sem cache de pacotes.
+
+#### instalacao-isolada
+
+`pnpm install --frozen-lockfile --strict-peer-dependencies`: exit 0.
+
+```text
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +102
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 102, reused 102, downloaded 0, added 102, done
+
+   ╭───────────────────────────────────────────────╮
+   │                                               │
+   │     Update available! 11.13.0 → 12.26.0.      │
+   │     Changelog: https://pnpm.io/v/12.26.0      │
+   │   To update, run: corepack use pnpm@12.26.0   │
+   │                                               │
+   ╰───────────────────────────────────────────────╯
+
+
+devDependencies:
++ @eslint/js 10.0.1
++ @types/node 24.19.4
++ eslint 10.16.0
++ prettier 3.10.1
++ turbo 2.11.13
++ typescript 6.0.3
++ typescript-eslint 8.74.0
+
+Done in 631ms using pnpm v11.13.0
+```
+
+#### falha-lint-propagada
+
+`pnpm check`: exit 1.
+
+```text
+• turbo 2.11.13
+   • Packages in scope: //
+   • Running lint, typecheck, format:check in 1 package
+   • Remote caching disabled
+
+//:typecheck: cache bypass, force executing d4d6d55e8f298fc7
+//:format:check: cache bypass, force executing d013c9633e253999
+//:lint: cache bypass, force executing d7cdfe93cb8c103f
+//:format:check: $ prettier --check package.json pnpm-workspace.yaml turbo.json tsconfig.base.json tsconfig.json eslint.config.mjs prettier.config.mjs README.md SESSION.md docs/toolchain/validation-report.md docs/evidence/index.md
+//:lint: $ eslint eslint.config.mjs prettier.config.mjs
+//:typecheck: $ tsc -p tsconfig.json --noEmit
+//:format:check: Checking formatting...
+//:format:check: All matched files use Prettier code style!
+//:lint:
+//:lint: <temporário>/prettier.config.mjs
+//:lint:   11:7  error  'unusedProbe' is assigned a value but never used  no-unused-vars
+//:lint:
+//:lint: ✖ 1 problem (1 error, 0 warnings)
+//:lint:
+//:lint: [ELIFECYCLE] Command failed with exit code 1.
+//:typecheck: [ELIFECYCLE] Command failed.
+
+ Tasks:    1 successful, 3 total
+Cached:    0 cached, 3 total
+  Time:    1.268s
+Failed:    //#lint
+
+[ELIFECYCLE] Command failed with exit code 1.
+$ turbo run lint typecheck format:check
+//#lint:  ERROR  command (<temporário>/) <home>/.nvm/versions/node/v24.15.0/bin/pnpm run lint exited (1)
+ ERROR  run failed: command  exited (1)
+```
+
+#### apos-restauracao-1
+
+`pnpm check`: exit 0.
+
+```text
+• turbo 2.11.13
+   • Packages in scope: //
+   • Running lint, typecheck, format:check in 1 package
+   • Remote caching disabled
+
+//:typecheck: cache bypass, force executing e5aa385d4571aa02
+//:format:check: cache bypass, force executing d5cc00dc908df2f6
+//:lint: cache bypass, force executing 048595e1e77b598f
+//:lint: $ eslint eslint.config.mjs prettier.config.mjs
+//:typecheck: $ tsc -p tsconfig.json --noEmit
+//:format:check: $ prettier --check package.json pnpm-workspace.yaml turbo.json tsconfig.base.json tsconfig.json eslint.config.mjs prettier.config.mjs README.md SESSION.md docs/toolchain/validation-report.md docs/evidence/index.md
+//:format:check: Checking formatting...
+//:format:check: All matched files use Prettier code style!
+
+ Tasks:    3 successful, 3 total
+Cached:    0 cached, 3 total
+  Time:    4.648s
+
+$ turbo run lint typecheck format:check
+```
+
+#### apos-restauracao-2
+
+`pnpm check`: exit 0.
+
+```text
+• turbo 2.11.13
+   • Packages in scope: //
+   • Running lint, typecheck, format:check in 1 package
+   • Remote caching disabled
+
+//:lint: cache bypass, force executing 048595e1e77b598f
+//:format:check: cache bypass, force executing d5cc00dc908df2f6
+//:typecheck: cache bypass, force executing e5aa385d4571aa02
+//:lint: $ eslint eslint.config.mjs prettier.config.mjs
+//:format:check: $ prettier --check package.json pnpm-workspace.yaml turbo.json tsconfig.base.json tsconfig.json eslint.config.mjs prettier.config.mjs README.md SESSION.md docs/toolchain/validation-report.md docs/evidence/index.md
+//:typecheck: $ tsc -p tsconfig.json --noEmit
+//:format:check: Checking formatting...
+//:format:check: All matched files use Prettier code style!
+
+ Tasks:    3 successful, 3 total
+Cached:    0 cached, 3 total
+  Time:    4.424s
+
+$ turbo run lint typecheck format:check
+```
+
+Ambas as execuções restauradas identificaram três tarefas reais com cache bypass/force executing, 3 successful e 0 cached. A falha de lint propagou código não zero pelo script check. Nenhuma flag force, relaxamento de qualidade ou alteração de política foi utilizado. O cache de resultados está desativado; arquivos operacionais .turbo não representam reaproveitamento de resultado.
+
+## Preparação local do CI — 2026-12-03
+
+Tarefa 4.1 autorizada; progresso inicial 8/12. Branch feat/workspace-foundation, HEAD 29c7def (Quality Tooling). O commit de Task Orchestration solicitado para conferência não existe no histórico local: seis modificados e turbo.json não rastreado já estavam presentes e foram preservados. Nenhuma operação Git de escrita nesta atividade. Tarefa 4.1 concluída localmente: 9/12; 4.2 (CI remoto), 5.1 e 5.2 continuam pendentes.
+
+### Configuração e fontes verificadas
+
+Criado .github/workflows/ci.yml: pull_request e push em main; um job checks no ubuntu-24.04 hospedado, timeout de 10 minutos; contents:read; checkout sem persistir credenciais. Sem pull_request_target, continue-on-error, secrets de produto, tokens pessoais, deploy ou caches de CI. Turbo continua cache:false nas três tarefas. SHA fixa o código das Actions, mas ubuntu-24.04 é uma imagem mantida pelo provedor, não snapshot imutável.
+
+Inputs conferidos nos manifests oficiais dos SHAs aprovados, sem substituição de versões:
+
+- [checkout action.yml](https://raw.githubusercontent.com/actions/checkout/3d3c42e5aac5ba805825da76410c181273ba90b1/action.yml): persist-credentials suportado; runtime da Action node24.
+- [setup-node action.yml](https://raw.githubusercontent.com/actions/setup-node/8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce/action.yml): node-version, check-latest e package-manager-cache suportados; runtime node24. Cache automático explicitamente desativado; nenhum input cache configurado.
+- [Corepack incluído no Node 24.15.0](https://raw.githubusercontent.com/nodejs/node/v24.15.0/deps/corepack/package.json): versão 0.34.6 e engines ^20.10.0 || ^22.11.0 || >=24.0.0. Compatibilidade documental confirmada; disponibilidade efetiva na distribuição entregue pelo runner será conferida pelos guards remotos.
+
+Ordem: checkout → setup-node → versões/contrato e corepack enable/install → políticas e instalação frozen → pnpm check. Corepack ausente/divergente provoca falha; nenhuma instalação global automática adicionada. COREPACK_DEFAULT_TO_LATEST=0 preserva seleção pelo packageManager; nenhuma verificação de assinatura/integridade desativada. Token automático das Actions permanece limitado a contents:read; não foram configuradas credenciais locais ou secrets.
+
+### Verificações locais executadas
+
+- Parse com PyYAML 6.0.3 BaseLoader (evita interpretar on como booleano YAML 1.1), inspeção de gatilhos, permissões, runner, timeout, SHAs de 40 caracteres, inputs e comando final: exit 0. bash -n de cada bloco run: exit 0. Não existe actionlint disponível; nenhuma ferramenta especializada instalada. Parse/inspeção não equivale a execução pelo GitHub.
+- Prettier --write restrito aos arquivos modificados do incremento; workflow e CONTRIBUTING incluídos nos scripts format/format:check. Conjunto final de 13 arquivos, sem glob da baseline.
+- Blocos run extraídos do YAML e executados via bash --noprofile --norc -eo pipefail -c, com CI=true e env do job. PATH local recebeu o diretório obtido de node -p process.execPath; não foi versionado caminho absoluto. Shims existentes reutilizados: corepack enable não foi repetido no ambiente local. Checkout/setup-node não foram executados localmente.
+- node --version: v24.15.0; corepack --version: 0.34.6; .node-version e packageManager conferidos. COREPACK_DEFAULT_TO_LATEST=0 corepack install e pnpm --version: exit 0, pnpm 11.13.0.
+- Guards pnpm config get engineStrict/strictPeerDependencies/saveExact: true; exit 0. pnpm install --frozen-lockfile --strict-peer-dependencies: primeira tentativa exit 1, ERR_SQLITE_ERROR ao abrir store externo ao sandbox; repetição com acesso autorizado exit 0, Already up to date, 393ms. Nenhuma política relaxada. pnpm exec node --version: v24.15.0, exit 0.
+- O guard git diff --exit-code do workflow não foi aplicado contra HEAD local, que contém alterações autorizadas ainda não commitadas. Equivalente local: hashes SHA-256 de package.json, pnpm-workspace.yaml e pnpm-lock.yaml idênticos antes/depois da instalação e check. O guard remoto verificará o checkout efetivamente publicado.
+- pnpm check: exit 0; lint executou ESLint nos dois MJS, typecheck executou tsc -p tsconfig.json --noEmit, format:check executou Prettier --check nos 13 alvos. Resultado: 3 successful, 3 total; 0 cached, 3 total; 4.903s. Nenhuma escrita de formatação pelo CI.
+- Negativo do guard: bloco de bootstrap extraído do YAML, apenas valor esperado de Node substituído por v0.0.0 em memória. Bash retornou exit 1 antes de corepack enable/install, sem escrever fixture. É teste da guarda, não execução real em outro Node. Propagação de falha componente pelo pnpm check já demonstrada em 3.2; workflow usa o comando diretamente e não ignora erros.
+
+### Estado atual da toolchain e limites
+
+Resolvido operacionalmente: incompatibilidade do standalone Node 26 pelo bootstrap Corepack/Node 24, sem remover instalação antiga ou alterar perfis. Novos terminais precisam seguir o README. Instalação frozen, políticas estritas, verificações estáticas e orquestração sem cache comprovadas localmente. Erro de store foi restrição de acesso do executor e passou após autorização; não representa dependência incompatível. Nenhuma dependência/versão ou lockfile foi alterado neste incremento.
+
+Pendente: execução remota 4.2 com URL/ID, SHA publicado e cenários sucesso/falha; disponibilidade efetiva de Node/Corepack/Actions no runner; revisão integrada 5.1–5.2 e aprovação humana. A validação local utiliza dependências/store existentes, não comprova runner limpo nem instalação sem cache de pacotes. Docker permanece separado e não configurado. Nenhuma aplicação, build de produto ou teste financeiro foi implementado/verificado. Registros históricos acima foram preservados e descrevem seus respectivos momentos.
+
+Fechamento: pnpm exec/check também encontraram o bloqueio de store no sandbox; repetição com acesso autorizado passou. pnpm check final: exit 0, 3 successful/0 cached, 4.498s. openspec validate workspace-foundation --type change --strict --json: exit 0, valid:true, issues:[]. git diff --check: exit 0. Comparação SHA-256 com início da atividade confirmou somente sete arquivos existentes modificados (CONTRIBUTING, README, SESSION, relatório, índice, tasks e package.json) e ci.yml novo; turbo.json preexistente, lockfile, workspace, versões e Proposal/Specs/Design preservados. Staging vazio. Nenhuma execução remota ou staging/commit ocorreu.

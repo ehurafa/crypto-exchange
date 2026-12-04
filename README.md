@@ -4,7 +4,7 @@ Plataforma planejada de negociação **exclusivamente simulada** de criptoativos
 
 ## Estado real
 
-Product Discovery encerrado: 25 decisões/subdivisões consolidadas. Workspace Foundation em implementação incremental: contrato de instalação e qualidade estática na raiz; aplicações, orquestração e CI ainda pendentes. Não há funcionalidade do produto implementada.
+Product Discovery encerrado: 25 decisões/subdivisões consolidadas. Workspace Foundation em implementação incremental: contrato de instalação, qualidade estática e orquestração na raiz; CI preparado localmente, execução remota e aplicações ainda pendentes. Não há funcionalidade do produto implementada.
 
 ## Ambiente e instalação do workspace
 
@@ -36,13 +36,13 @@ Esperado: pnpm 11.13.0 pelo shim junto ao Node selecionado; exec usa Node 24.15.
 
 Recuperação desta habilitação, quando os shims não existiam antes: `corepack disable --install-directory "$CRYPTO_NODE_BIN" pnpm`, seguido de `export PATH="$CRYPTO_PATH_BEFORE"` e `hash -r`. O cache pode permanecer. Preserve shims preexistentes em outros ambientes; não remova ferramentas alheias.
 
-A estratégia de CI prevista usa setup-node 24.15.0, confere Corepack 0.34.6 e repete seleção, bootstrap e instalação frozen. Ainda não há workflow implementado ou CI executado. Evidências locais, bootstrap com cache Corepack vazio e limitações no [relatório de validação](docs/toolchain/validation-report.md).
+A estratégia de CI prevista usa setup-node 24.15.0, confere Corepack 0.34.6 e repete seleção, bootstrap e instalação frozen. O workflow .github/workflows/ci.yml está preparado; CI remoto ainda não foi executado. Evidências locais, bootstrap com cache Corepack vazio e limitações no [relatório de validação](docs/toolchain/validation-report.md).
 
 package.json declara a raiz privada e versões diretas exatas das ferramentas. pnpm-workspace.yaml define os padrões apps/* e packages/* e políticas estritas de engines/peers, além de saveExact para futuras inclusões. O lockfile único registra resoluções transitivas e integridades: frozen rejeita divergências em vez de atualizar o grafo silenciosamente. Atualizações deliberadas do grafo precisam de escopo autorizado e revisão do diff.
 
 A raiz é o único pacote atual. apps/web, apps/api, packages/ui e packages/contracts são destinos futuros; diretórios e pacotes artificiais não foram criados. Quando existirem consumidores, suas dependências internas usarão workspace:*, sem publicação externa para resolver o monorepo.
 
-TypeScript, lint e formatação estão configurados para os consumidores reais deste incremento. Ainda não existem scripts check ou build/test/dev; orquestração e aplicações ficam para mudanças posteriores. .gitignore exclui dependências, saídas e .env; .gitattributes define texto LF sem renormalização retroativa; .editorconfig orienta edição UTF-8/LF e indentação de dois espaços.
+TypeScript, lint e formatação estão configurados para os consumidores reais deste incremento. O script check agrega as verificações existentes; não existem scripts build/test/dev de aplicações. .gitignore exclui dependências, saídas e .env; .gitattributes define texto LF sem renormalização retroativa; .editorconfig orienta edição UTF-8/LF e indentação de dois espaços.
 
 ## Navegação
 
@@ -67,8 +67,26 @@ Documentação e ensino em português; código, identificadores, caminhos, branc
 
 `pnpm run lint` verifica os dois arquivos de configuração com ESLint flat config. Regras JS recommended detectam, por exemplo, variáveis não usadas. typescript-eslint recommended está delimitado a TS; não há lint baseado em tipos habilitado nem aplicação TS analisada nesta etapa. Typecheck e lint têm responsabilidades complementares.
 
-`pnpm run format:check` verifica sem escrever; `pnpm run format` altera explicitamente os arquivos listados no script. O conjunto é: package.json, pnpm-workspace.yaml, os dois tsconfigs, as duas configurações MJS, README, SESSION, relatório de validação e índice de evidências. Não se usa prettier sobre a árvore inteira. Artefatos OpenSpec, decisões históricas, lockfile e arquivos gerados ficam fora.
+`pnpm run format:check` verifica sem escrever; `pnpm run format` altera explicitamente os arquivos listados no script. O conjunto é: package.json, pnpm-workspace.yaml, turbo.json, .github/workflows/ci.yml, os dois tsconfigs, as duas configurações MJS, README, CONTRIBUTING, SESSION, relatório de validação e índice de evidências. Não se usa prettier sobre a árvore inteira. Artefatos OpenSpec, decisões históricas, lockfile e arquivos gerados ficam fora.
 
 Prettier usa aspas simples, ponto e vírgula e trailing commas; proseWrap:preserve evita refluência automática dos parágrafos. EditorConfig fornece indentação de dois espaços, UTF-8, LF e newline final. ESLint não duplica essas regras de apresentação.
 
-Esses comandos são verificações locais de qualidade (quality gates), ainda sem orquestração ou CI. Cenários negativos isolados comprovam que detectam defeitos conhecidos. Para o futuro back-end financeiro, tipos estritos ajudam a detectar valores ausentes e contratos inconsistentes, mas não provam arredondamento, transações, concorrência ou autorização: esses comportamentos exigirão testes próprios.
+Esses comandos são verificações locais de qualidade (quality gates), agregadas pelo Turborepo e prescritas no workflow CI ainda não executado remotamente. Cenários negativos isolados comprovam que detectam defeitos conhecidos. Para o futuro back-end financeiro, tipos estritos ajudam a detectar valores ausentes e contratos inconsistentes, mas não provam arredondamento, transações, concorrência ou autorização: esses comportamentos exigirão testes próprios.
+
+## Orquestração local
+
+Após preparar o runtime/Corepack, execute `pnpm check`. O comando `turbo run lint typecheck format:check` agenda três tarefas reais da raiz, registradas como //#lint, //#typecheck e //#format:check em turbo.json. Elas executam os scripts existentes e podem rodar em paralelo. check não é registrado como tarefa, evitando recursão. Não há pacotes filhos ou dependências artificiais entre verificações independentes.
+
+Cada tarefa usa cache:false: toda execução refaz as verificações, sem reutilizar resultados locais ou remotos. Logs/metadados em .turbo podem existir e são ignorados pelo Git; não equivalem a reutilização de resultados. Uma falha de componente produz exit diferente de zero no agregado; outras tarefas concorrentes podem ser interrompidas. O grafo pode ser inspecionado com `pnpm exec turbo run lint typecheck format:check --dry=json`, que não substitui execução real.
+
+O conjunto explícito de format/format:check inclui turbo.json, .github/workflows/ci.yml e CONTRIBUTING.md (13 arquivos). A orquestração não cria testes de produto. Cache futuro exigirá análise de inputs, ambiente, outputs e invalidação; testes de banco/rede não herdam cache automaticamente.
+
+## CI de verificação
+
+O workflow [Workspace checks](.github/workflows/ci.yml) executará em pull_request e push em main. Um job checks usa ubuntu-24.04 hospedado e timeout de 10 minutos para checkout, seleção de Node 24.15.0, conferência de Corepack 0.34.6, bootstrap de pnpm 11.13.0, instalação frozen estrita e pnpm check. Falhas de versões, instalação ou qualidade encerram o job sem ignorar erros. O runner fornece PATH pelo setup-node; não há caminho absoluto da máquina local.
+
+Actions checkout/setup-node estão fixadas por SHA; contents:read é a única permissão concedida e checkout não persiste credenciais. Não há pull_request_target, secrets de produto, deploy, cache de CI ou cache de resultados Turbo. Tokens automáticos do provedor são usados pelas Actions conforme seus defaults, sem configurar credenciais pessoais. Ausência ou divergência de Corepack falha; não há instalação global automática nem desativação de assinaturas.
+
+CI (Continuous Integration) verifica alterações com comandos comuns; CD entregaria/publicaria o produto e está fora deste workflow. Workflow é a definição YAML; trigger é o evento; runner é a máquina efêmera; job agrupa steps; step executa shell ou uma action reutilizável. Checkout disponibiliza o código do evento. Bootstrap prepara o gerenciador antes das dependências. SHA fixa o código da Action, enquanto permissões limitam seu token. Exit code diferente de zero reprova os quality gates. O shell Bash explícito aplica erro imediato/pipefail aos passos.
+
+A validação local confere YAML, comandos e paridade; não executa checkout/setup-node no GitHub nem prova o comportamento do runner. Tarefa 4.2 permanece pendente de autorização de publicação/execução remota e evidências dos cenários positivo e negativo. Nenhum build de aplicação ou teste financeiro é anunciado.
