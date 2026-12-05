@@ -516,3 +516,36 @@ Resolvido operacionalmente: incompatibilidade do standalone Node 26 pelo bootstr
 Pendente: execução remota 4.2 com URL/ID, SHA publicado e cenários sucesso/falha; disponibilidade efetiva de Node/Corepack/Actions no runner; revisão integrada 5.1–5.2 e aprovação humana. A validação local utiliza dependências/store existentes, não comprova runner limpo nem instalação sem cache de pacotes. Docker permanece separado e não configurado. Nenhuma aplicação, build de produto ou teste financeiro foi implementado/verificado. Registros históricos acima foram preservados e descrevem seus respectivos momentos.
 
 Fechamento: pnpm exec/check também encontraram o bloqueio de store no sandbox; repetição com acesso autorizado passou. pnpm check final: exit 0, 3 successful/0 cached, 4.498s. openspec validate workspace-foundation --type change --strict --json: exit 0, valid:true, issues:[]. git diff --check: exit 0. Comparação SHA-256 com início da atividade confirmou somente sete arquivos existentes modificados (CONTRIBUTING, README, SESSION, relatório, índice, tasks e package.json) e ci.yml novo; turbo.json preexistente, lockfile, workspace, versões e Proposal/Specs/Design preservados. Staging vazio. Nenhuma execução remota ou staging/commit ocorreu.
+
+## Tentativa de CI remoto — 2026-12-03
+
+Tarefa 4.2 autorizada pelo usuário após commit a0bcbca6b8671359ac0836e10d83e70a89607d6b. Branch feat/workspace-foundation inicialmente limpa, progresso 9/12. Origin confirmado: https://github.com/ehurafa/crypto-exchange.git, repositório público, main remota em 5588771. Nenhum PR da branch encontrado.
+
+Consultas gh no sandbox falharam por resolução/rede; repetidas com acesso autorizado confirmaram autenticação válida. O primeiro git push -u origin feat/workspace-foundation falhou (exit 128) por ausência de helper HTTPS. Repetição com helper apenas no comando, sem persistir configuração: `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push -u origin feat/workspace-foundation`. GitHub recusou (exit 1): OAuth App sem escopo workflow não pode criar/atualizar .github/workflows/ci.yml. Nenhuma credencial ou permissão foi alterada.
+
+Bloqueio: autenticação precisa de permissão workflow para publicar o arquivo aprovado. Não houve branch publicada, PR criado, execução remota, cenário negativo remoto ou merge. Não existem URL/ID/logs de execução para registrar. Tarefa 4.2 permanece pendente; 5.1–5.2 não iniciadas. Remediação exige intervenção do titular na autenticação, sem enviar tokens à conversa; autorização da atividade persiste, mas não implica ampliação automática de permissões.
+
+## CI remoto — tarefa 4.2, retomada em 2026-12-04
+
+Após intervenção do titular, escopo workflow disponível. Publicada feat/workspace-foundation com helper gh apenas no comando; nenhum token gravado pelo agente. Criado [PR #1 em rascunho](https://github.com/ehurafa/crypto-exchange/pull/1), base main, sem merge. A autorização de publicação/verificação compreendeu cenário positivo, defeito controlado e restauração; alterações locais das evidências ficaram fora dos commits de diagnóstico.
+
+| Cenário                  | Head SHA                                 | Execução                                                                           | Resultado observado                      |
+| ------------------------ | ---------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------- |
+| Configuração válida      | a0bcbca6b8671359ac0836e10d83e70a89607d6b | [47244844662](https://github.com/ehurafa/crypto-exchange/actions/runs/47244844662) | success; 3 successful, 3 total; 0 cached |
+| Falha controlada de lint | 52618cb40ca360dcef0757bab4b50af308f13929 | [47244987343](https://github.com/ehurafa/crypto-exchange/actions/runs/47244987343) | failure; no-unused-vars, exit 1          |
+
+As duas execuções ocorreram em 2026-12-03, America/Sao_Paulo (logs UTC em 2026-12-04 01:36–01:37). Fonte: gh run list, gh run view --json e gh run view --log/--log-failed. O provedor omitiu a lista steps no JSON e o cliente exibiu UNKNOWN STEP; os blocos e comandos dos logs permitiram identificar a execução efetiva. Não foram inventados nomes de steps retornados pela API.
+
+Ambiente observado: Ubuntu 24.04.5 LTS, imagem ubuntu-24.04 versão 20261129.29.1, runner 2.338.2, Git 2.56.1. Actions nos dois SHAs aprovados. Node 24.15.0 baixado pelo setup-node; Corepack 0.34.6 e pnpm 11.13.0 confirmados. Bootstrap e guards passaram; frozen instalou 102 pacotes, no primeiro run reused 0/downloaded 102. Verificação git diff de manifest/workspace/lock passou. Permissões do token: Contents read e Metadata read (implícita do GitHub). Nenhuma configuração de deploy.
+
+O checkout do PR usa refs/pull/1/merge: no primeiro run, SHA efetivamente testado 8feebe779fb972ce752e898989f6f80bc25b7e66, composição de a0bcbca com main 5588771, não merge realizado na branch main. A coluna Head identifica a origem do PR. Cache de dependências do workflow e resultados Turbo desativados; mensagens de cache de instalação do Node/Corepack e Cache mode:write do runner não significam reuso de resultados de qualidade.
+
+Trechos relevantes preservados do primeiro log: `node: v24.15.0`; `0.34.6`; `11.13.0`; `Lockfile is up to date, resolution step is skipped`; `3 successful, 3 total`; `0 cached, 3 total`. ESLint analisou os dois MJS, tsc executou noEmit e Prettier --check verificou os 13 alvos sem escrita. Tempo do agregado: 5.01s.
+
+Negativo: commit exclusivo de prettier.config.mjs acrescentou `const ciFailureProbe = true;`. Instalação passou; formatação passou; lint reportou `11:7 error 'ciFailureProbe' is assigned a value but never used no-unused-vars`, `Failed: //#lint`, `Process completed with exit code 1`. Typecheck concorrente foi interrompido, sem diagnóstico de erro de tipos. Agregado: 1 successful/3 total, 0 cached, 1.878s. Isso comprova propagação de falha no provedor, sem relaxar qualidade.
+
+Restauração publicada em 06c944691c4d76f288ea1b2a3c83b1e39f6dcdd5, removendo somente a variável de diagnóstico. `git diff a0bcbca HEAD --exit-code` retornou 0: árvores versionadas idênticas. Sem reset, force push, alteração do workflow ou fixture residual; os dois commits mantêm rastreabilidade do teste.
+
+Restauração comprovada em [run 47454509465](https://github.com/ehurafa/crypto-exchange/actions/runs/47454509465): success, head 06c944691c4d76f288ea1b2a3c83b1e39f6dcdd5, checkout sintético do PR iniciado por 3f23d40. Execução em 2026-12-04, America/Sao_Paulo (2026-12-05 00:27–00:28 UTC). Mesma imagem/runner, Node 24.15.0/Corepack 0.34.6/pnpm 11.13.0; frozen passou; 3 successful, 3 total; 0 cached, 3 total; 5.697s. Este log identifica os steps por nome normalmente.
+
+Tarefa 4.2 concluída com 10/12; revisões 5.1–5.2 pendentes. PR #1 aberto em rascunho, main inalterada; nenhuma integração, release ou teste financeiro declarado. Evidências essenciais sanitizadas preservadas neste relatório, sem depender exclusivamente da retenção dos logs do GitHub. Alterações documentais de fechamento aguardam revisão/commit específico.

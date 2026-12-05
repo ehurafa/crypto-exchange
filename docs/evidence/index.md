@@ -23,3 +23,7 @@ Quality Tooling (2026-12-03): o relatório E-05 também registra TypeScript, ESL
 Orquestração (2026-12-03): E-05 inclui grafo root, execução das três verificações, falha de lint propagada e duas reexecuções sem cache após restauração. CI permanece não implementado/não executado.
 
 CI local (2026-12-03): E-05 registra tarefa 4.1, fontes das Actions/Corepack, inspeção YAML/shell, instalação frozen e check local, rejeição de versão divergente e limitações. Progresso 9/12; 4.2 e evidências remotas continuam pendentes. Commit de orquestração não encontrado; HEAD observado 29c7def com alterações locais preservadas.
+
+Tentativa remota (2026-12-03): E-05 registra push de a0bcbca recusado pelo GitHub por ausência do escopo OAuth workflow. Nenhuma execução de CI; tarefa 4.2 pendente, progresso 9/12.
+
+CI remoto concluído (2026-12-04): E-05 contém os runs 47244844662 (sucesso), 47244987343 (falha de lint esperada) e 47454509465 (sucesso após restauração), SHAs, ambiente, comandos e trechos dos logs. Tarefa 4.2 comprovada, progresso 10/12; PR #1 em rascunho, sem merge. Bloqueio de autenticação anterior resolvido pelo titular.

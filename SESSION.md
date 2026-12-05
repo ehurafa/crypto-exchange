@@ -1,6 +1,14 @@
 # Estado da sessão
 
-Atualização: 2026-12-03, America/Sao_Paulo. Atividade atual: preparação local do CI (tarefa 4.1). As seções históricas de planejamento, baseline, preflight e configuração preservam o estado das atividades anteriores; não representam autorizações vigentes.
+Atualização: 2026-12-04, America/Sao_Paulo. Atividade atual: comprovação remota do CI (tarefa 4.2). As seções históricas de planejamento, baseline, preflight e configuração preservam o estado das atividades anteriores; não representam autorizações vigentes.
+
+## CI remoto — tarefa 4.2 concluída
+
+Publicação e verificação remota autorizadas pelo usuário. Escopo workflow liberado pelo titular após recusa inicial. Branch feat/workspace-foundation publicada; PR #1 aberto em rascunho: https://github.com/ehurafa/crypto-exchange/pull/1. Sem merge, alteração de main, deploy ou ampliação de permissões do workflow.
+
+Run 47244844662 aprovou a0bcbca. Commit 52618cb acrescentou somente variável não utilizada no Prettier config para cenário negativo; run 47244987343 falhou por no-unused-vars com exit 1. Commit 06c9446 restaurou os bytes originais; árvore versionada idêntica a a0bcbca, run 47454509465 aprovado. Node 24.15.0/Corepack 0.34.6/pnpm 11.13.0 confirmados no runner; frozen e três quality gates passaram, zero resultados Turbo em cache. Evidências sanitizadas no relatório e índice; nenhum defeito residual.
+
+Progresso 10/12: tarefa 4.2 marcada após comprovação. Revisão integrada 5.1 e entrega final 5.2 não iniciadas. Registros anteriores de CI pendente representam seu estado histórico. Alterações documentais desta retomada ainda não commitadas; autorização não ampliada para merge/sync/archive ou outras Foundations.
 
 ## CI — preparação local concluída
 
@@ -141,10 +149,10 @@ Os dois .gitkeep preexistentes são vazios e têm SHA-256 `e3b0c44298fc1c149afbf
 
 ## Estado Git e autorizações
 
-Branch feat/workspace-foundation; HEAD 29c7def812cfc8c4acea051ba1f1cc7f0d52cfea; main preservada. Staging vazio. Incremento de orquestração ainda sem commit, preservado junto às alterações locais de CI; nenhum commit/push/merge/tag/nova branch nesta atividade.
+Branch feat/workspace-foundation; HEAD 06c944691c4d76f288ea1b2a3c83b1e39f6dcdd5 publicado e sincronizado com origin. Staging vazio. Relatório, índice, tasks e SESSION modificados para registrar comprovação remota. Nenhuma fixture residual; commits de diagnóstico/restauração preservam rastreabilidade. Main não modificada.
 
-Autorização executada: preparação local 4.1 e suas verificações/documentação. Não autoriza CI remoto, outras Foundations, aplicações, Docker/PostgreSQL, domínio financeiro, sync/archive ou Dev Academy. Nove tarefas concluídas não significam entrega integral.
+Autorização executada: publicação e verificação remota da tarefa 4.2, incluindo cenário de falha e restauração. Não executar merge, sync/archive, outras Foundations ou mudanças de produto. Evidências locais aguardam revisão e autorização específica de commit.
 
 ## Próxima atividade recomendada
 
-Revisar o diff de CI e evidências, incluindo o estado não commitado de Task Orchestration. Definir escopo explícito de staging/commits antes de versionar incrementos sobrepostos. Mensagem candidata do CI: `ci(workspace): add reproducible quality checks`. Execução remota 4.2 requer autorização de publicação/provedor separada; não avançar automaticamente.
+Revisar as evidências da tarefa 4.2 e autorizar o versionamento dos quatro arquivos documentais. Mensagem candidata: `docs(ci): record remote validation evidence`. Após autorização, realizar revisão integrada 5.1–5.2; não confundir CI aprovado com conclusão integral ou autorização de merge.
