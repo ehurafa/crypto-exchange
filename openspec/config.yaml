@@ -1,0 +1,68 @@
+schema: spec-driven
+
+context: |
+  CryptoExchange é uma plataforma de paper trading em BRL.
+  Product Discovery encerrado; preservar as decisões aprovadas.
+
+  Fontes oficiais do projeto, relativas à raiz:
+  - AGENTS.md: instruções, autorizações e retomada.
+  - SESSION.md: estado de execução; conferir contra o repositório.
+  - PRD.md e ROADMAP.md: produto, escopo e sequência.
+  - CONTRIBUTING.md: revisão, DoR, DoD e governança Git.
+  - docs/discovery/decisions.md: decisões #001 a #019 e subdivisões.
+  - docs/architecture/overview.md: fronteiras arquiteturais.
+  - docs/finance/parameters.md: parâmetros aprovados e indefinidos.
+  - docs/governance/pending-items.md: bloqueadores por etapa.
+  - docs/toolchain/validation-plan.md: validações necessárias.
+  - docs/evidence/index.md: disponibilidade e preservação de evidências.
+
+  Direção tecnológica: pnpm Workspaces e Turborepo; Next.js/React;
+  NestJS/Express; TypeScript strict; PostgreSQL; monólito modular.
+  Candidatas e versões condicionais permanecem conforme decisão #018.
+
+  Foundation é incremental e não inclui funcionalidades completas
+  de Identidade, Market Data, Wallet, Ledger, Trading ou Portfolio.
+  Documentação em português; identificadores e caminhos em inglês.
+  Preservar os marcadores obrigatórios do schema.
+  Planejamento aprovado não autoriza implementação.
+
+rules:
+  proposal:
+    - "Relacionar a mudança às decisões aprovadas e ao roadmap."
+    - "Definir objetivo, escopo, exclusões, impacto e dependências."
+    - "Reutilizar capacidades existentes; justificar novas capacidades."
+    - "Distinguir bloqueadores atuais de pendências de etapas futuras."
+
+  specs:
+    - "Descrever comportamento observável e critérios verificáveis."
+    - "Cobrir sucesso, falhas e invariantes pertinentes ao escopo."
+    - "Não inventar parâmetros nem incorporar detalhes de implementação."
+    - "Preservar formatos obrigatórios de requisitos e cenários."
+
+  design:
+    - "Justificar abstrações, dependências, alternativas e trade-offs."
+    - "Separar compatibilidade documental de comprovação por execução."
+    - "Tratar segurança, precisão e transações conforme o impacto."
+    - "Resolver dúvidas que alterem escopo ou abordagem antes das tasks."
+    - "Explicar os conceitos de back-end relevantes para aprendizado."
+
+  tasks:
+    - "Criar incrementos pequenos, ordenados por dependência e verificáveis."
+    - "Incluir a forma de verificar conclusão em cada tarefa."
+    - "Aplicar Red, Green e Refactor a comportamentos relevantes."
+    - "Incluir testes e documentação no incremento correspondente."
+    - "Prever evidências reais, limitações e revisão humana do resultado."
+    - "Não converter tarefas de implementação em autorização Git ou deploy."
+
+operations:
+  apply:
+    guidance:
+      - "Conferir autorização explícita, DoR e contexto atual antes de implementar."
+      - "Pausar a parte afetada por bloqueador ou alteração de escopo."
+      - "Explicar decisões relevantes e registrar verificações reais."
+
+  archive:
+    guidance:
+      - "Exigir verificação, revisão humana e autorização de sincronização/arquivamento."
+      - "Conferir coerência entre specs, implementação e evidências."
+      - "Não arquivar trabalho incompleto nem contornar validações."

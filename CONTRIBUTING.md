@@ -22,10 +22,16 @@ Red/Green/Refactor para comportamentos relevantes; PostgreSQL real para garantia
 
 main, branches curtas por mudança, sem develop permanente. Conventional Commits, pequenos e coesos. Squash merge é candidato inicial. PR descreve problema, resultado, mudança OpenSpec, validações e riscos. Proteção de main dependerá do serviço/plano e autorização; configuração ainda não realizada.
 
-Antes de sugerir commit, apresentar objetivo, arquivos, verificações, resultados, limitações e mensagem em inglês. Branch, staging/commit, push, merge, tags e releases somente no escopo explicitamente autorizado. Evitar git add amplo: os arquivos OpenSpec preexistentes também estão não rastreados. Sem reviewer fictício, force push ou sobrescrita humana.
+Antes de sugerir commit, apresentar objetivo, arquivos, verificações, resultados, limitações e mensagem em inglês. Branch, staging/commit, push, merge, tags e releases somente no escopo explicitamente autorizado. Evitar git add amplo e conferir o inventário real antes de staging. A referência original a OpenSpec não rastreado era do primeiro lote documental; seu setup já foi versionado. Sem reviewer fictício, force push ou sobrescrita humana.
 
-SemVer e notas de release; v0.1.0 depende dos critérios do [roadmap](ROADMAP.md), não do término da documentação. Não existem scripts de software validados neste estágio.
+SemVer e notas de release; v0.1.0 depende dos critérios do [roadmap](ROADMAP.md), não do término da documentação. A afirmação original de ausência de scripts referia-se à baseline documental. A Workspace Foundation agora oferece verificações das configurações reais, sem funcionalidades do produto.
 
 ## Dependências, dívida e evidências
 
 Justificar nova dependência, licença, manutenção e compatibilidade; fixar versões na etapa própria. Dívida deve registrar impacto, motivo e condição de resolução em [riscos](docs/governance/risks.md). Não aceitar quebra financeira ou segurança crítica para liberar funcionalidades afetadas. Resultados reais e artefatos conforme [índice de evidências](docs/evidence/index.md).
+
+## Verificação da Workspace Foundation
+
+Prepare Node/Corepack/pnpm conforme o README; execute `pnpm install --frozen-lockfile --strict-peer-dependencies` e `pnpm check`. O agregado executa lint, typecheck e format:check, sem escrita de formatação. Para correção deliberada, use pnpm format sobre os 13 caminhos explícitos; revise o diff. Não usar esse comando para mascarar falhas nem ampliar o conjunto para a baseline histórica.
+
+O workflow ci.yml usa os mesmos comandos e versões; validação local não substitui execução remota. Registre comando, versão, código de saída e limitações no relatório. A tarefa 4.1 prepara CI; a 4.2 exige autorização Git/provedor separada e evidências remotas de sucesso e falha. CI preparado não significa DoD integral, integração ou release; revisão humana e autorizações continuam obrigatórias.
