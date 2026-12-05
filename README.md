@@ -4,7 +4,7 @@ Plataforma planejada de negociação **exclusivamente simulada** de criptoativos
 
 ## Estado real
 
-Product Discovery encerrado: 25 decisões/subdivisões consolidadas. Workspace Foundation em implementação incremental: contrato de instalação, qualidade estática e orquestração na raiz; CI preparado localmente, execução remota e aplicações ainda pendentes. Não há funcionalidade do produto implementada.
+Product Discovery encerrado: 25 decisões/subdivisões consolidadas. Workspace Foundation em implementação incremental: contrato de instalação, qualidade estática e orquestração na raiz; CI remoto comprovado nos commits registrados; revisão final, nova execução remota do estado final e integração ainda pendentes. Aplicações não foram criadas. Não há funcionalidade do produto implementada.
 
 ## Ambiente e instalação do workspace
 
@@ -36,7 +36,7 @@ Esperado: pnpm 11.13.0 pelo shim junto ao Node selecionado; exec usa Node 24.15.
 
 Recuperação desta habilitação, quando os shims não existiam antes: `corepack disable --install-directory "$CRYPTO_NODE_BIN" pnpm`, seguido de `export PATH="$CRYPTO_PATH_BEFORE"` e `hash -r`. O cache pode permanecer. Preserve shims preexistentes em outros ambientes; não remova ferramentas alheias.
 
-A estratégia de CI prevista usa setup-node 24.15.0, confere Corepack 0.34.6 e repete seleção, bootstrap e instalação frozen. O workflow .github/workflows/ci.yml está preparado; CI remoto ainda não foi executado. Evidências locais, bootstrap com cache Corepack vazio e limitações no [relatório de validação](docs/toolchain/validation-report.md).
+A estratégia de CI prevista usa setup-node 24.15.0, confere Corepack 0.34.6 e repete seleção, bootstrap e instalação frozen. O workflow .github/workflows/ci.yml está preparado; CI remoto foi comprovado em 06c9446, após cenário negativo e restauração; commits documentais posteriores e o estado final precisam de nova execução remota. Evidências locais, bootstrap com cache Corepack vazio e limitações no [relatório de validação](docs/toolchain/validation-report.md).
 
 package.json declara a raiz privada e versões diretas exatas das ferramentas. pnpm-workspace.yaml define os padrões apps/* e packages/* e políticas estritas de engines/peers, além de saveExact para futuras inclusões. O lockfile único registra resoluções transitivas e integridades: frozen rejeita divergências em vez de atualizar o grafo silenciosamente. Atualizações deliberadas do grafo precisam de escopo autorizado e revisão do diff.
 
@@ -71,7 +71,7 @@ Documentação e ensino em português; código, identificadores, caminhos, branc
 
 Prettier usa aspas simples, ponto e vírgula e trailing commas; proseWrap:preserve evita refluência automática dos parágrafos. EditorConfig fornece indentação de dois espaços, UTF-8, LF e newline final. ESLint não duplica essas regras de apresentação.
 
-Esses comandos são verificações locais de qualidade (quality gates), agregadas pelo Turborepo e prescritas no workflow CI ainda não executado remotamente. Cenários negativos isolados comprovam que detectam defeitos conhecidos. Para o futuro back-end financeiro, tipos estritos ajudam a detectar valores ausentes e contratos inconsistentes, mas não provam arredondamento, transações, concorrência ou autorização: esses comportamentos exigirão testes próprios.
+Esses comandos são verificações locais de qualidade (quality gates), agregadas pelo Turborepo e executadas também pelo workflow CI nas condições registradas. Cenários negativos isolados comprovam que detectam defeitos conhecidos. Para o futuro back-end financeiro, tipos estritos ajudam a detectar valores ausentes e contratos inconsistentes, mas não provam arredondamento, transações, concorrência ou autorização: esses comportamentos exigirão testes próprios.
 
 ## Orquestração local
 
@@ -89,4 +89,10 @@ Actions checkout/setup-node estão fixadas por SHA; contents:read é a única pe
 
 CI (Continuous Integration) verifica alterações com comandos comuns; CD entregaria/publicaria o produto e está fora deste workflow. Workflow é a definição YAML; trigger é o evento; runner é a máquina efêmera; job agrupa steps; step executa shell ou uma action reutilizável. Checkout disponibiliza o código do evento. Bootstrap prepara o gerenciador antes das dependências. SHA fixa o código da Action, enquanto permissões limitam seu token. Exit code diferente de zero reprova os quality gates. O shell Bash explícito aplica erro imediato/pipefail aos passos.
 
-A validação local confere YAML, comandos e paridade; não executa checkout/setup-node no GitHub nem prova o comportamento do runner. Tarefa 4.2 permanece pendente de autorização de publicação/execução remota e evidências dos cenários positivo e negativo. Nenhum build de aplicação ou teste financeiro é anunciado.
+A validação local confere YAML, comandos e paridade; não executa checkout/setup-node no GitHub nem prova o comportamento do runner. Tarefa 4.2 foi comprovada pelos runs 47244844662, 47244987343 e 47454509465 (sucesso, falha de lint e sucesso após restauração). A revisão integrada local parte de bbace89, commit documental posterior ainda não publicado. O estado final precisará de nova execução remota antes da integração. Nenhum build de aplicação ou teste financeiro é anunciado.
+
+## Encerramento em revisão
+
+A instalação frozen e as verificações integradas foram repetidas em cópia limpa do conteúdo versionado de bbace89, com store reutilizado. O relatório contém a matriz dos oito requisitos e 16 cenários, limitações e gates de encerramento. Aprovação do CI em um SHA não valida automaticamente commits posteriores. Revisão humana, publicação autorizada do estado final, nova execução remota, sincronização/arquivamento autorizados e integração são etapas distintas.
+
+O launcher standalone antigo continua fora da estratégia aprovada: Corepack resolve operacionalmente o runtime do pnpm e o PATH precisa ser preparado em novos terminais. Docker segue pendência independente. Nenhuma aplicação, build de produto ou funcionalidade financeira foi implementada.

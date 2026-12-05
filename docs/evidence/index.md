@@ -27,3 +27,5 @@ CI local (2026-12-03): E-05 registra tarefa 4.1, fontes das Actions/Corepack, in
 Tentativa remota (2026-12-03): E-05 registra push de a0bcbca recusado pelo GitHub por ausência do escopo OAuth workflow. Nenhuma execução de CI; tarefa 4.2 pendente, progresso 9/12.
 
 CI remoto concluído (2026-12-04): E-05 contém os runs 47244844662 (sucesso), 47244987343 (falha de lint esperada) e 47454509465 (sucesso após restauração), SHAs, ambiente, comandos e trechos dos logs. Tarefa 4.2 comprovada, progresso 10/12; PR #1 em rascunho, sem merge. Bloqueio de autenticação anterior resolvido pelo titular.
+
+Revisão integrada (2026-12-04): E-05, seções IG-01–IG-04 e matriz de oito requisitos/16 cenários, registra instalação isolada de bbace89 com store reutilizado, runtime dos três scripts, negativos agregados de TypeScript/formato, restauração, hashes, segurança proporcional e revisão de runs remotos por leitura. Último head remoto verificado: 06c9446; bbace89 e estado final não recebem validação remota por inferência. Aprovação humana e CI do head final permanecem gates de encerramento; plano de sync/archive não executado.

@@ -1,6 +1,16 @@
 # Estado da sessão
 
-Atualização: 2026-12-04, America/Sao_Paulo. Atividade atual: comprovação remota do CI (tarefa 4.2). As seções históricas de planejamento, baseline, preflight e configuração preservam o estado das atividades anteriores; não representam autorizações vigentes.
+Atualização: 2026-12-04, America/Sao_Paulo. Atividade atual: revisão integrada das tarefas 5.1–5.2. As seções históricas de planejamento, baseline, preflight e configuração preservam o estado das atividades anteriores; não representam autorizações vigentes.
+
+## Revisão integrada — estado atual
+
+Usuário confirmou bbace89 e autorizou exclusivamente revisão integrada 5.1–5.2, sem Git de escrita nem escrita remota. Início: branch feat/workspace-foundation limpa, HEAD bbace8972ca59201715dc011d2e58eff59f51038, um commit à frente de origin/feat/workspace-foundation (06c9446). PR #1 OPEN/draft confirmado por leitura. Main local de95df3 e remota 5588771 preservadas.
+
+Cópia limpa de git archive HEAD instalada frozen com Node 24.15.0/Corepack 0.34.6/pnpm 11.13.0; 102 pacotes reutilizados do store, zero download de dependências no log, rede permitida. Turbo 2.11.13, sete versões diretas, políticas estritas e runtime dos três scripts confirmados. pnpm check passou; negativos isolados propagaram TypeScript exit 2 e formato exit 1; lint remoto negativo anterior reaproveitado. Restauração passou; hashes/lockfile/raiz preservados e cópias temporárias removidas. Nenhuma nova dependência, versão ou fixture publicada.
+
+Matriz completa de oito requisitos/16 cenários, segurança proporcional, DoD, limites e plano de encerramento no relatório. README atualizado para distinguir CI já comprovado do estado final ainda não verificado. Bootstrap Corepack resolve operacionalmente o launcher; novos terminais exigem PATH preparado. Docker permanece separado; nenhuma aplicação ou funcionalidade financeira implementada.
+
+Tarefa 5.1 concluída e marcada após checks e revisão do diff; progresso 11/12. Preparação de 5.2 apresentada, mas conclusão final permanece pendente de revisão humana e nova verificação remota do estado final conforme instrução explícita. Não declarar bbace89 aprovado remotamente: o último head remoto verificado é 06c9446; futuros commits documentais/encerramento exigem CI próprio. Não executar sync/archive/merge por este registro.
 
 ## CI remoto — tarefa 4.2 concluída
 
@@ -149,10 +159,8 @@ Os dois .gitkeep preexistentes são vazios e têm SHA-256 `e3b0c44298fc1c149afbf
 
 ## Estado Git e autorizações
 
-Branch feat/workspace-foundation; HEAD 06c944691c4d76f288ea1b2a3c83b1e39f6dcdd5 publicado e sincronizado com origin. Staging vazio. Relatório, índice, tasks e SESSION modificados para registrar comprovação remota. Nenhuma fixture residual; commits de diagnóstico/restauração preservam rastreabilidade. Main não modificada.
-
-Autorização executada: publicação e verificação remota da tarefa 4.2, incluindo cenário de falha e restauração. Não executar merge, sync/archive, outras Foundations ou mudanças de produto. Evidências locais aguardam revisão e autorização específica de commit.
+HEAD bbace8972ca59201715dc011d2e58eff59f51038, branch feat/workspace-foundation, um commit à frente do origin observado. Staging vazio. Cinco arquivos da revisão modificados: README, SESSION, relatório, índice e tasks. Nenhuma operação Git ou remota de escrita nesta atividade. Baseline de decisões/parâmetros/arquitetura preservada.
 
 ## Próxima atividade recomendada
 
-Revisar as evidências da tarefa 4.2 e autorizar o versionamento dos quatro arquivos documentais. Mensagem candidata: `docs(ci): record remote validation evidence`. Após autorização, realizar revisão integrada 5.1–5.2; não confundir CI aprovado com conclusão integral ou autorização de merge.
+Revisar relatório, matriz e diff dos cinco arquivos. Commit candidato, dependente de autorização específica: `docs(workspace): record integrated foundation review`. Publicação/atualização do PR e CI do estado final precisam de autorização própria. Tarefa 5.2 e DoD final pendentes; somente depois, autorizar sincronização/arquivamento, revisar commit final e CI correspondente, e avaliar merge. O plano detalhado no relatório não concede essas permissões.
