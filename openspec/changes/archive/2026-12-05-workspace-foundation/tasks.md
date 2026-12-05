@@ -1,6 +1,6 @@
 # Tasks
 
-Incrementos 1.1–1.3, 2.1–2.3, 3.1–3.2, 4.1–4.2 e 5.1 executados sob autorização explícita; tarefa 5.2 permanece pendente de encerramento conforme revisão integrada. Novos incrementos dependem de revisão humana e autorização explícita; estes checkboxes não autorizam instalação, escrita de implementação ou operações Git. Referências: [spec](specs/workspace-tooling/spec.md), [design](design.md) e CONTRIBUTING.md na raiz.
+Tarefas 1.1–5.2 concluídas sob autorização explícita; 12/12 inclui preparação da entrega, não integração, arquivamento ou autorização de merge. Gates de encerramento e CI do último SHA permanecem conforme relatório. Novos incrementos dependem de revisão humana e autorização explícita; estes checkboxes não autorizam instalação, escrita de implementação ou operações Git. Referências: [spec](specs/workspace-tooling/spec.md), [design](design.md) e CONTRIBUTING.md na raiz.
 
 Em cada incremento, registrar comandos, códigos de saída, versões, resultados e limitações em `docs/toolchain/validation-report.md` (criar somente após primeira execução autorizada). Evidências abaixo integram esse relatório, sem secrets. Experimentos negativos usam cópias temporárias dos arquivos reais e restauração conferida; não adicionar pacotes fictícios ao repositório. Não instalar frameworks de teste para conferir configurações.
 
@@ -29,7 +29,7 @@ Em cada incremento, registrar comandos, códigos de saída, versões, resultados
 ## 5. Revisão integrada
 
 - [x] 5.1 Conferir paridade e escopo final: depende 1.3,2.1–2.3,3.1–3.2,4.1; arquivos = relatório, índice e SESSION; resultado = matriz requisito/cenário → evidência e pendências reais; verificar instalação frozen, pnpm check, validação OpenSpec estrita, diff completo incluindo não rastreados, ausência de aplicações/pacotes artificiais e atualização das instruções conforme comandos efetivamente executados; evidência = resumo final, status Git e resultado de 4.2 ou sua pendência explícita.
-- [ ] 5.2 Preparar entrega para revisão humana: depende 5.1 e 4.2 para propor conclusão integral; arquivos = SESSION e relatório; resultado = limitações/gates claros e lista exata para eventual commit; verificar cobertura dos oito requisitos e 16 cenários, integridade da baseline e DoD; evidência = diff revisado, checklist real de verificação e pedido de aprovação humana, sem se declarar revisor humano nem executar Git por conta própria.
+- [x] 5.2 Preparar entrega para revisão humana: depende 5.1 e 4.2 para propor conclusão integral; arquivos = SESSION e relatório; resultado = limitações/gates claros e lista exata para eventual commit; verificar cobertura dos oito requisitos e 16 cenários, integridade da baseline e DoD; evidência = diff revisado, checklist real de verificação e pedido de aprovação humana, sem se declarar revisor humano nem executar Git por conta própria.
 
 ## Workflow follow-up
 

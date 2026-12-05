@@ -89,10 +89,12 @@ Actions checkout/setup-node estão fixadas por SHA; contents:read é a única pe
 
 CI (Continuous Integration) verifica alterações com comandos comuns; CD entregaria/publicaria o produto e está fora deste workflow. Workflow é a definição YAML; trigger é o evento; runner é a máquina efêmera; job agrupa steps; step executa shell ou uma action reutilizável. Checkout disponibiliza o código do evento. Bootstrap prepara o gerenciador antes das dependências. SHA fixa o código da Action, enquanto permissões limitam seu token. Exit code diferente de zero reprova os quality gates. O shell Bash explícito aplica erro imediato/pipefail aos passos.
 
-A validação local confere YAML, comandos e paridade; não executa checkout/setup-node no GitHub nem prova o comportamento do runner. Tarefa 4.2 foi comprovada pelos runs 47244844662, 47244987343 e 47454509465 (sucesso, falha de lint e sucesso após restauração). A revisão integrada local parte de bbace89, commit documental posterior ainda não publicado. O estado final precisará de nova execução remota antes da integração. Nenhum build de aplicação ou teste financeiro é anunciado.
+A validação local confere YAML, comandos e paridade; não executa checkout/setup-node no GitHub nem prova o comportamento do runner. Tarefa 4.2 foi comprovada pelos runs 47244844662, 47244987343 e 47454509465 (sucesso, falha de lint e sucesso após restauração). A revisão integrada local partiu de bbace89; posteriormente, o run 47456025392 aprovou o head 0963bbf. O estado final precisará de nova execução remota antes da integração. Nenhum build de aplicação ou teste financeiro é anunciado.
 
-## Encerramento em revisão
+## Encerramento OpenSpec
 
 A instalação frozen e as verificações integradas foram repetidas em cópia limpa do conteúdo versionado de bbace89, com store reutilizado. O relatório contém a matriz dos oito requisitos e 16 cenários, limitações e gates de encerramento. Aprovação do CI em um SHA não valida automaticamente commits posteriores. Revisão humana, publicação autorizada do estado final, nova execução remota, sincronização/arquivamento autorizados e integração são etapas distintas.
 
 O launcher standalone antigo continua fora da estratégia aprovada: Corepack resolve operacionalmente o runtime do pnpm e o PATH precisa ser preparado em novos terminais. Docker segue pendência independente. Nenhuma aplicação, build de produto ou funcionalidade financeira foi implementada.
+
+Revisão humana aprovada e 12/12 tarefas concluídas. A [spec principal workspace-tooling](openspec/specs/workspace-tooling/spec.md) consolida oito requisitos e 16 cenários; a [mudança histórica](openspec/changes/archive/2026-12-05-workspace-foundation/proposal.md) preserva os cinco artefatos. Não há mudança ativa. Commit/publicação deste encerramento, CI do SHA final, revisão e merge permanecem pendentes; arquivamento não integra a branch à main.

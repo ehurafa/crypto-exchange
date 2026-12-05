@@ -1,8 +1,20 @@
 # Estado da sessão
 
-Atualização: 2026-12-04, America/Sao_Paulo. Atividade atual: revisão integrada das tarefas 5.1–5.2. As seções históricas de planejamento, baseline, preflight e configuração preservam o estado das atividades anteriores; não representam autorizações vigentes.
+Atualização: 2026-12-05, America/Sao_Paulo. Atividade atual: sincronização e arquivamento aprovados da Workspace Foundation. As seções históricas de planejamento, baseline, preflight e configuração preservam o estado das atividades anteriores; não representam autorizações vigentes.
 
-## Revisão integrada — estado atual
+## Encerramento OpenSpec — 2026-12-05
+
+Revisão integrada e tarefas 5.1/5.2 aprovadas pelo usuário; 12/12 concluídas. Sincronização e arquivamento executados pelo CLI 2.1.1, sem bypass. [Spec principal](openspec/specs/workspace-tooling/spec.md) consolidada com oito requisitos e 16 cenários; cinco artefatos históricos preservados integralmente em [archive](openspec/changes/archive/2026-12-05-workspace-foundation/proposal.md). Nenhuma mudança ativa restante. Validação estrita da spec principal aprovada. Evidências e verificações posteriores no relatório.
+
+Último SHA validado remotamente: 0963bbf65bd1d132466dca9faa6a4988c712df1a, run 47456025392 success. PR #1 permanece OPEN/draft. Arquivamento não representa merge ou release. Application Foundation não iniciada. Docker permanece pendência independente; a inspeção anterior de segurança não constitui auditoria integral.
+
+## Preparação final — tarefa 5.2
+
+Retomada autorizada após publicação de bbace89/0963bbf. HEAD 0963bbf65bd1d132466dca9faa6a4988c712df1a confirmado, sincronizado com origin; PR #1 OPEN/draft. Run 47456025392 completed/success para esse head reconfirmado por leitura. Os três quality gates passaram sem cache, com frozen e runtime aprovados. Essa evidência supera o estado anterior de revisão ainda não publicada.
+
+Preparação da entrega concluída: matriz, checklist, diff, limites e lista para eventual commit apresentados; tarefa 5.2 marcada e progresso 12/12. Isso não declara aprovação humana desta atualização, integração, release ou arquivamento. Nenhuma operação Git/remota de escrita, dependência nova ou mudança executável nesta retomada. Evidências detalhadas no relatório.
+
+## Revisão integrada — registro histórico
 
 Usuário confirmou bbace89 e autorizou exclusivamente revisão integrada 5.1–5.2, sem Git de escrita nem escrita remota. Início: branch feat/workspace-foundation limpa, HEAD bbace8972ca59201715dc011d2e58eff59f51038, um commit à frente de origin/feat/workspace-foundation (06c9446). PR #1 OPEN/draft confirmado por leitura. Main local de95df3 e remota 5588771 preservadas.
 
@@ -76,7 +88,7 @@ Limitações: instalação limpa ainda podia usar store/rede; não comprova aus�
 
 Segundo commit confirmado: `de95df39a4d3d238138da3aee85b3678c3fbb58f` — `chore(openspec): configure project workflow and refresh session context`. Incluiu somente SESSION.md, openspec/config.yaml e os dois .gitkeep preexistentes. Histórico anterior 5588771 preservado. A atividade começou com main/HEAD nesse segundo commit, working tree e staging limpos.
 
-Criada a branch autorizada `feat/workspace-foundation` a partir desse commit. Criada a mudança [workspace-foundation](openspec/changes/workspace-foundation/proposal.md), via skill openspec-propose e schema spec-driven do OpenSpec 2.1.1. Artefatos produzidos: .openspec.yaml, proposal.md, [spec workspace-tooling](openspec/changes/workspace-foundation/specs/workspace-tooling/spec.md), [design.md](openspec/changes/workspace-foundation/design.md) e [tasks.md](openspec/changes/workspace-foundation/tasks.md). São oito requisitos, 16 cenários e 12 tarefas ainda pendentes. Nenhuma implementação, instalação ou geração de lockfile ocorreu.
+Criada a branch autorizada `feat/workspace-foundation` a partir desse commit. Criada a mudança [workspace-foundation](openspec/changes/archive/2026-12-05-workspace-foundation/proposal.md), via skill openspec-propose e schema spec-driven do OpenSpec 2.1.1. Artefatos produzidos: .openspec.yaml, proposal.md, [spec workspace-tooling](openspec/changes/archive/2026-12-05-workspace-foundation/specs/workspace-tooling/spec.md), [design.md](openspec/changes/archive/2026-12-05-workspace-foundation/design.md) e [tasks.md](openspec/changes/archive/2026-12-05-workspace-foundation/tasks.md). São oito requisitos, 16 cenários e 12 tarefas ainda pendentes. Nenhuma implementação, instalação ou geração de lockfile ocorreu.
 
 Verificações de planejamento executadas:
 
@@ -159,8 +171,10 @@ Os dois .gitkeep preexistentes são vazios e têm SHA-256 `e3b0c44298fc1c149afbf
 
 ## Estado Git e autorizações
 
-HEAD bbace8972ca59201715dc011d2e58eff59f51038, branch feat/workspace-foundation, um commit à frente do origin observado. Staging vazio. Cinco arquivos da revisão modificados: README, SESSION, relatório, índice e tasks. Nenhuma operação Git ou remota de escrita nesta atividade. Baseline de decisões/parâmetros/arquitetura preservada.
+HEAD 0963bbf65bd1d132466dca9faa6a4988c712df1a, branch feat/workspace-foundation sincronizada com origin observado. Staging vazio. Alterações locais: README, SESSION, relatório e índice; cinco artefatos movidos para archive (tasks inclui a conclusão 5.2 previamente aprovada); uma spec principal criada. Os dois .gitkeep foram preservados. Main e PR draft preservados; nenhum staging, commit, push ou merge executado.
+
+Autorização desta atividade: sincronizar specs, arquivar a mudança, atualizar referências diretamente afetadas e verificar. Não autoriza versionamento/publicação ou início de outra Foundation.
 
 ## Próxima atividade recomendada
 
-Revisar relatório, matriz e diff dos cinco arquivos. Commit candidato, dependente de autorização específica: `docs(workspace): record integrated foundation review`. Publicação/atualização do PR e CI do estado final precisam de autorização própria. Tarefa 5.2 e DoD final pendentes; somente depois, autorizar sincronização/arquivamento, revisar commit final e CI correspondente, e avaliar merge. O plano detalhado no relatório não concede essas permissões.
+Revisão humana deste encerramento e autorização explícita para staging/commit local: `chore(openspec): archive workspace foundation`. Publicação exige autorização; CI sobre o SHA final, verificação de advisories e revisão continuam pendentes antes do merge. Plano de advisories no relatório, sem atualização automática de dependências ou Actions.
