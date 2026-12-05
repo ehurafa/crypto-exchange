@@ -7,5 +7,3 @@ const config = {
 };
 
 export default config;
-
-const ciFailureProbe = true;
