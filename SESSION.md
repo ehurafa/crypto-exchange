@@ -1,6 +1,22 @@
 # Estado da sessão
 
-Atualização: 2026-12-05, America/Sao_Paulo. Atividade atual: sincronização e arquivamento aprovados da Workspace Foundation. As seções históricas de planejamento, baseline, preflight e configuração preservam o estado das atividades anteriores; não representam autorizações vigentes.
+Atualização: 2026-12-05, America/Sao_Paulo. Atividade atual: registro pós-integração da Workspace Foundation. As seções históricas de planejamento, baseline, preflight e configuração preservam o estado das atividades anteriores; não representam autorizações vigentes.
+
+## Integração confirmada — 2026-12-05
+
+PR #1 integrado por squash após aprovação humana: commit main `f652ee08119d9127406d93e41295df0a329fb5ff`, mensagem `chore(workspace): establish workspace foundation`. CI do head final `75e379d` aprovado no run 47560154933; CI da main aprovado no run 47560493657. Publicação, retirada de draft e merge foram autorizados separadamente. Registros abaixo preservam estados históricos, inclusive pendências já resolvidas.
+
+Workspace Foundation integrada: 12/12 tarefas, oito requisitos, 16 cenários, cinco artefatos arquivados e nenhuma mudança ativa. Nenhuma release criada; Application Foundation não iniciada. Docker permanece independente. Consulta de advisories sem achados reportados, com limites registrados no relatório.
+
+## Estado atual das Foundations
+
+- Workspace Foundation: implementada, verificada, arquivada e integrada à main; 12/12 tarefas, oito requisitos e 16 cenários consolidados.
+- Application Foundation: próxima mudança, não iniciada.
+- HTTP Contract Foundation, Persistence Foundation e Design System Foundation: pendentes.
+- Docker/WSL: pendência independente, sem configuração nesta atividade.
+- Dev Academy: aplicação educacional independente, não alterada.
+
+A release v0.1.0 não está concluída. Não foram implementadas funcionalidades financeiras do produto. As consultas anteriores reportaram zero vulnerabilidades nos 107 itens do pnpm audit (exit 0) e nenhum advisory para as duas Actions; seus SHAs correspondem às releases consultadas. Não há evidência específica de consulta de advisories de Node.js, Corepack, pnpm e OpenSpec enquanto ferramentas do ambiente. Ausência de achados reportados não garante segurança integral; nenhuma nova auditoria foi executada neste fechamento.
 
 ## Encerramento OpenSpec — 2026-12-05
 
@@ -171,10 +187,10 @@ Os dois .gitkeep preexistentes são vazios e têm SHA-256 `e3b0c44298fc1c149afbf
 
 ## Estado Git e autorizações
 
-HEAD 0963bbf65bd1d132466dca9faa6a4988c712df1a, branch feat/workspace-foundation sincronizada com origin observado. Staging vazio. Alterações locais: README, SESSION, relatório e índice; cinco artefatos movidos para archive (tasks inclui a conclusão 5.2 previamente aprovada); uma spec principal criada. Os dois .gitkeep foram preservados. Main e PR draft preservados; nenhum staging, commit, push ou merge executado.
+Branch atual main; HEAD e origin/main em f652ee08119d9127406d93e41295df0a329fb5ff. A divergência histórica causada pelo squash foi resolvida localmente mediante autorização: backup/main-before-workspace-sync preserva de95df39a4d3d238138da3aee85b3678c3fbb58f; feat/workspace-foundation preserva 75e379dbe291102b3eaa4f273d7209b6f042858e. As três alterações documentais foram preservadas byte a byte na troca de branch; nenhuma branch foi excluída.
 
-Autorização desta atividade: sincronizar specs, arquivar a mudança, atualizar referências diretamente afetadas e verificar. Não autoriza versionamento/publicação ou início de outra Foundation.
+Autorização vigente limitada ao fechamento documental de SESSION, relatório e índice e às verificações solicitadas. Esses três arquivos permanecem modificados; staging vazio. Sem novo commit/push, alteração de branches, dependências, implementação ou Dev Academy nesta atividade.
 
 ## Próxima atividade recomendada
 
-Revisão humana deste encerramento e autorização explícita para staging/commit local: `chore(openspec): archive workspace foundation`. Publicação exige autorização; CI sobre o SHA final, verificação de advisories e revisão continuam pendentes antes do merge. Plano de advisories no relatório, sem atualização automática de dependências ou Actions.
+Revisão humana e autorização para o commit documental final: `docs(workspace): record foundation integration and handoff`. Depois, solicitar autorização própria para planejar Application Foundation; nenhuma mudança OpenSpec nova foi criada ou autorizada por este fechamento.
