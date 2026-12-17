@@ -1,0 +1,25 @@
+{
+  "name": "@cryptoexchange/web",
+  "private": true,
+  "engines": {
+    "node": ">=24.24.0 <25"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint app test",
+    "format:check": "prettier --check package.json tsconfig.json \"app/**/*.{tsx,css}\" \"test/*.mjs\"",
+    "test": "pnpm build && node --test test/smoke.test.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0"
+  }
+}

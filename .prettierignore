@@ -6,3 +6,5 @@ coverage/
 pnpm-lock.yaml
 openspec/
 docs/discovery/
+
+.next/

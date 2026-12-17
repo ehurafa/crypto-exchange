@@ -27,7 +27,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24.15.0'
+          node-version: '24.24.0'
           check-latest: false
           package-manager-cache: false
 
@@ -35,9 +35,9 @@ jobs:
         run: |
           node --version
           corepack --version
-          test "$(node --version)" = 'v24.15.0'
-          test "$(corepack --version)" = '0.34.6'
-          test "$(cat .node-version)" = '24.15.0'
+          test "$(node --version)" = 'v24.24.0'
+          test "$(corepack --version)" = '0.37.0'
+          test "$(cat .node-version)" = '24.24.0'
           test "$(node -p 'require("./package.json").packageManager')" = 'pnpm@11.13.0'
           corepack enable --install-directory "$(dirname "$(node -p 'process.execPath')")" pnpm
           corepack install
@@ -51,7 +51,7 @@ jobs:
           test "$(pnpm config get saveExact)" = 'true'
           pnpm install --frozen-lockfile --strict-peer-dependencies
           pnpm exec node --version
-          test "$(pnpm exec node --version)" = 'v24.15.0'
+          test "$(pnpm exec node --version)" = 'v24.24.0'
           git diff --exit-code -- package.json pnpm-workspace.yaml pnpm-lock.yaml
 
       - name: Run quality gates

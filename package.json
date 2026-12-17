@@ -3,7 +3,7 @@
   "private": true,
   "packageManager": "pnpm@11.13.0",
   "engines": {
-    "node": ">=24.15.0 <25"
+    "node": ">=24.24.0 <25"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -12,7 +12,9 @@
     "prettier": "3.10.1",
     "turbo": "2.11.13",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.74.0"
+    "typescript-eslint": "8.74.0",
+    "@next/eslint-plugin-next": "16.5.0",
+    "eslint-plugin-react-hooks": "7.1.1"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",

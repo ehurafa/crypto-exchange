@@ -4,17 +4,17 @@ Plataforma planejada de negociação **exclusivamente simulada** de criptoativos
 
 ## Estado real
 
-Product Discovery encerrado: 25 decisões/subdivisões consolidadas. Workspace Foundation em implementação incremental: contrato de instalação, qualidade estática e orquestração na raiz; CI remoto comprovado nos commits registrados; revisão final, nova execução remota do estado final e integração ainda pendentes. Aplicações não foram criadas. Não há funcionalidade do produto implementada.
+Product Discovery encerrado: 25 decisões/subdivisões consolidadas. Workspace Foundation integrada. Application Foundation está em implementação incremental: `apps/api` tem bootstrap, configuração validada e liveness `GET /health`; web, logging estruturado e shutdown explícito permanecem pendentes. Nenhuma funcionalidade financeira do produto está implementada.
 
 ## Ambiente e instalação do workspace
 
-Referência: Node.js 24.15.0 (`.node-version`); faixa suportada `>=24.15.0 <25`; pnpm 11.13.0 (`packageManager`); Corepack 0.34.6 para selecionar a distribuição JavaScript do gerenciador. .node-version não troca automaticamente o Node do terminal. Se as versões abaixo divergirem, interrompa o setup e revise o ambiente, sem atualizar globais automaticamente.
+Referência: Node.js 24.24.0 (`.node-version`); faixa suportada `>=24.24.0 <25`; pnpm 11.13.0 (`packageManager`); Corepack 0.37.0 para selecionar a distribuição JavaScript do gerenciador. .node-version não troca automaticamente o Node do terminal. Se as versões abaixo divergirem, interrompa o setup e revise o ambiente, sem atualizar globais automaticamente.
 
 Bootstrap aprovado para Bash/Linux/WSL, na raiz do projeto. Execute cada comando conferindo seu resultado; pare ao primeiro erro:
 
 ```bash
-test "$(node --version)" = "v24.15.0"
-test "$(corepack --version)" = "0.34.6"
+test "$(node --version)" = "v24.24.0"
+test "$(corepack --version)" = "0.37.0"
 
 CRYPTO_PATH_BEFORE="$PATH"
 CRYPTO_NODE_BIN="$(dirname "$(node -p 'process.execPath')")"
@@ -30,19 +30,90 @@ pnpm exec node -p 'process.execPath'
 pnpm install --frozen-lockfile --strict-peer-dependencies
 ```
 
-Esperado: pnpm 11.13.0 pelo shim junto ao Node selecionado; exec usa Node 24.15.0 e o mesmo executável do terminal. Corepack lê packageManager e baixa o pacote pnpm no cache; não precisa da localização interna de uma instalação anterior. A versão e a distribuição do gerenciador são aspectos diferentes: o standalone @pnpm/exe observado embute Node 26 e rejeita engines do projeto. Não desative verificações ou amplie a faixa para acomodá-lo.
+Esperado: pnpm 11.13.0 pelo shim junto ao Node selecionado; exec usa Node 24.24.0 e o mesmo executável do terminal. Corepack lê packageManager e baixa o pacote pnpm no cache; não precisa da localização interna de uma instalação anterior. A versão e a distribuição do gerenciador são aspectos diferentes: o standalone @pnpm/exe observado embute Node 26 e rejeita engines do projeto. Não desative verificações ou amplie a faixa para acomodá-lo.
 
-`corepack enable` cria shims pnpm/pnpx no ambiente Node; `export PATH` dá prioridade a eles somente na sessão. Os perfis do shell não são alterados. Em cada novo terminal, selecione Node 24 e repita a preparação; não suponha que o PATH de uma sessão anterior persistiu. Não executar comandos de instalação global sem autorização própria. Se Corepack 0.34.6 não estiver disponível, interrompa e prepare seu provisionamento separadamente.
+`corepack enable` cria shims pnpm/pnpx no ambiente Node; `export PATH` dá prioridade a eles somente na sessão. Os perfis do shell não são alterados. Em cada novo terminal com NVM carregado, execute `nvm use "$(cat .node-version)"` e repita a preparação; não suponha que o PATH de uma sessão anterior persistiu. Não executar comandos de instalação global sem autorização própria. Se Corepack 0.37.0 não estiver disponível, interrompa e prepare seu provisionamento separadamente.
 
 Recuperação desta habilitação, quando os shims não existiam antes: `corepack disable --install-directory "$CRYPTO_NODE_BIN" pnpm`, seguido de `export PATH="$CRYPTO_PATH_BEFORE"` e `hash -r`. O cache pode permanecer. Preserve shims preexistentes em outros ambientes; não remova ferramentas alheias.
 
-A estratégia de CI prevista usa setup-node 24.15.0, confere Corepack 0.34.6 e repete seleção, bootstrap e instalação frozen. O workflow .github/workflows/ci.yml está preparado; CI remoto foi comprovado em 06c9446, após cenário negativo e restauração; commits documentais posteriores e o estado final precisam de nova execução remota. Evidências locais, bootstrap com cache Corepack vazio e limitações no [relatório de validação](docs/toolchain/validation-report.md).
+A estratégia de CI prevista usa setup-node 24.24.0, confere Corepack 0.37.0 e repete seleção, bootstrap e instalação frozen. O workflow .github/workflows/ci.yml está preparado; CI remoto histórico foi comprovado em 06c9446 com Node 24.15.0/Corepack 0.34.6, após cenário negativo e restauração; Node 24.24.0/Corepack 0.37.0 ainda não foi verificado remotamente; commits documentais posteriores e o estado final precisam de nova execução remota. Evidências locais, bootstrap com cache Corepack vazio e limitações no [relatório de validação](docs/toolchain/validation-report.md).
 
 package.json declara a raiz privada e versões diretas exatas das ferramentas. pnpm-workspace.yaml define os padrões apps/* e packages/* e políticas estritas de engines/peers, além de saveExact para futuras inclusões. O lockfile único registra resoluções transitivas e integridades: frozen rejeita divergências em vez de atualizar o grafo silenciosamente. Atualizações deliberadas do grafo precisam de escopo autorizado e revisão do diff.
 
-A raiz é o único pacote atual. apps/web, apps/api, packages/ui e packages/contracts são destinos futuros; diretórios e pacotes artificiais não foram criados. Quando existirem consumidores, suas dependências internas usarão workspace:*, sem publicação externa para resolver o monorepo.
+A raiz e `apps/api` são os pacotes atuais. `apps/web`, `packages/ui` e `packages/contracts` permanecem destinos futuros; não foram criados pacotes artificiais. Quando existirem consumidores, suas dependências internas usarão workspace:*, sem publicação externa para resolver o monorepo.
 
-TypeScript, lint e formatação estão configurados para os consumidores reais deste incremento. O script check agrega as verificações existentes; não existem scripts build/test/dev de aplicações. .gitignore exclui dependências, saídas e .env; .gitattributes define texto LF sem renormalização retroativa; .editorconfig orienta edição UTF-8/LF e indentação de dois espaços.
+## Web mínima
+
+`apps/web` usa Next 16.5.0/App Router e React 19.3.1, com TypeScript strict e CSS local. A página em português identifica o CryptoExchange como ambiente em construção para simulação; não apresenta saldos, preços, ordens ou controles fictícios. Não chama a API, não exige banco ou credenciais e não baixa fontes remotas.
+
+```bash
+pnpm --filter @cryptoexchange/web dev
+pnpm --filter @cryptoexchange/web build
+pnpm --filter @cryptoexchange/web start
+pnpm --filter @cryptoexchange/web test
+pnpm --filter @cryptoexchange/web typecheck
+pnpm --filter @cryptoexchange/web lint
+pnpm --filter @cryptoexchange/web format:check
+```
+
+Dev/start usam 127.0.0.1:3000; porta alternativa por `pnpm --filter @cryptoexchange/web start --port 3100`. `test` recompila e inicia um servidor de produção em porta efêmera, valida HTTP 200, título, idioma, main e texto de simulação, encerrando somente seu filho em finally. Não inicia a API. É smoke HTTP, não teste de navegador ou auditoria de acessibilidade: tarefa 3.2 permanece pendente. Execute build antes do typecheck num checkout novo, pois Next gera next-env.d.ts e tipos em .next; esses artefatos não são versionados.
+
+Lint reutiliza regras root/TypeScript e aplica Next/Hooks somente à web. rootDir é derivado da localização de eslint.config.mjs, funcionando também ao executar dentro do pacote. A limitação conhecida de no-html-link-for-pages permanece; não houve patch nem atualização do plugin. Gates dos apps continuam explícitos até 4.1, sem alterar Turbo ou CI nesta tarefa.
+
+## API mínima
+
+`apps/api` é um pacote privado NestJS/Express, independente de banco e serviços externos. A configuração é validada antes da criação da aplicação/listener e projeta somente estas variáveis:
+
+| Variável    | Padrão        | Validação                                             |
+| ----------- | ------------- | ----------------------------------------------------- |
+| `API_HOST`  | `127.0.0.1`   | Não vazio e sem espaços em branco                     |
+| `API_PORT`  | `3001`        | String decimal que representa inteiro entre 1 e 65535 |
+| `LOG_LEVEL` | `info`        | `debug`, `info`, `warn` ou `error`                    |
+| `NODE_ENV`  | `development` | `development`, `test` ou `production`                 |
+
+Valores inválidos encerram o processo com diagnóstico `CONFIG_INVALID <CAMPO>`, sem incluir o valor recebido. Variáveis não listadas, inclusive secrets não utilizados, não são lidas por este incremento.
+
+Comandos locais, após selecionar o Node/Corepack aprovados:
+
+```bash
+pnpm --filter @cryptoexchange/api build
+pnpm --filter @cryptoexchange/api test
+API_HOST=127.0.0.1 API_PORT=3001 LOG_LEVEL=info NODE_ENV=development pnpm --filter @cryptoexchange/api start
+```
+
+`test` limpa e recompila `dist` antes da suíte; `start` executa o build atual. A tarefa 2.3 implementa eventos JSON e hooks SIGTERM/SIGINT. O agregado `pnpm check` ainda não inclui tarefas da API; execute também os scripts test, typecheck e lint da API até a integração da tarefa 4.1.
+
+A revisão e adequação da tarefa 2.2 foram autorizadas em 16/12. Implementação verificada localmente; integração e commit continuam pendentes.
+
+`GET /health` responde HTTP 200 com o JSON exato `{"status":"ok"}`. É somente liveness: não consulta banco ou mercado e não declara readiness financeira. O teste usa @nestjs/testing e Supertest com container Nest real e HTTP em loopback, timeout de resposta/deadline, sem mocks ou serviços externos. Também confere metadados de injeção e rejeição do controller sem provider.
+
+### Logs operacionais e encerramento
+
+ConsoleLogger nativo do Nest emite uma linha JSON por evento, com `level`, `pid`, `timestamp` (epoch em milissegundos), `context` e `message`. Exemplo ilustrativo de formato, não evidência de execução:
+
+```json
+{
+  "level": "log",
+  "pid": 1234,
+  "timestamp": 1797448433224,
+  "context": "Bootstrap",
+  "message": { "event": "API_READY" }
+}
+```
+
+`LOG_LEVEL` é um limiar: debug permite debug/log/warn/error; info permite log/warn/error; warn permite warn/error; error permite somente error. O nível info da configuração corresponde a `log` no JSON nativo. Nenhum evento verbose/fatal é emitido por este recorte. Em warn/error, a ausência de API_READY é filtragem esperada; a verificação operacional de liveness continua sendo HTTP.
+
+Eventos próprios: API_STARTING (debug), API_READY (log, somente após listen), API_SHUTDOWN_STARTED e API_SHUTDOWN_COMPLETED (log, nos hooks de lifecycle), CONFIG_INVALID e API_START_FAILED (error). API_CLEANUP_FAILED é o diagnóstico de contingência se app.close falhar durante recuperação de startup; esse ramo não foi reproduzido com falha real.
+
+A allowlist de message contém event, signal somente SIGTERM/SIGINT nos eventos de shutdown e message com código/campo em CONFIG_INVALID. Não são copiados ambiente, requisições, cabeçalhos, bodies, queries ou objetos Error. Logs automáticos do framework estão desabilitados; eventos próprios usam o logger JSON nativo. Isso reduz detalhes diagnósticos (não há stack/cause bruta), preservando o contrato de não divulgar valores sensíveis. Não há middleware de logging de requisições.
+
+Para observar o ciclo de vida diretamente: execute `pnpm --filter @cryptoexchange/api build`, depois `node apps/api/dist/main.js` em primeiro plano. Ctrl+C envia SIGINT; de outro terminal, envie SIGTERM somente ao PID desse processo, identificado no log. Nest executa BeforeApplicationShutdown, fecha o servidor HTTP e executa OnApplicationShutdown; emite o mesmo sinal novamente para finalizar o processo. No Linux, a saída pode ser representada pelo sinal (130/143 no shell), mesmo após limpeza bem-sucedida. Não há process.exit no bootstrap próprio.
+
+SIGKILL não executa hooks; é usado exclusivamente como contingência do harness de testes se o filho não encerrar dentro do prazo. Os testes capturam até 65536 caracteres por stream, usam timeout de saída/readiness e requisições abortáveis, aguardam close do filho e verificam portas reutilizáveis. Esses limites pertencem aos testes, não são SLAs operacionais. Não há shutdown de banco/filas ou prazo global de drenagem de requisições longas implementado nesta etapa.
+
+Logging registra diagnósticos do processo. Observabilidade completa incluiria métricas, traces e infraestrutura; auditoria financeira exigirá Ledger e evidências duráveis de negócios. Nenhuma dessas garantias é fornecida pelos logs atuais.
+
+TypeScript, lint e formatação estão configurados para os consumidores reais deste incremento. A API tem scripts próprios de build, test, typecheck e lint; o script `check` da raiz agrega somente as verificações de configuração existentes, sem ainda incluir as tarefas da aplicação. `.gitignore` exclui dependências, saídas e `.env`; `.gitattributes` define texto LF sem renormalização retroativa; `.editorconfig` orienta edição UTF-8/LF e indentação de dois espaços.
 
 ## Navegação
 
@@ -77,13 +148,13 @@ Esses comandos são verificações locais de qualidade (quality gates), agregada
 
 Após preparar o runtime/Corepack, execute `pnpm check`. O comando `turbo run lint typecheck format:check` agenda três tarefas reais da raiz, registradas como //#lint, //#typecheck e //#format:check em turbo.json. Elas executam os scripts existentes e podem rodar em paralelo. check não é registrado como tarefa, evitando recursão. Não há pacotes filhos ou dependências artificiais entre verificações independentes.
 
-Cada tarefa usa cache:false: toda execução refaz as verificações, sem reutilizar resultados locais ou remotos. Logs/metadados em .turbo podem existir e são ignorados pelo Git; não equivalem a reutilização de resultados. Uma falha de componente produz exit diferente de zero no agregado; outras tarefas concorrentes podem ser interrompidas. O grafo pode ser inspecionado com `pnpm exec turbo run lint typecheck format:check --dry=json`, que não substitui execução real.
+Cada tarefa da raiz usa cache:false: toda execução refaz as verificações, sem reutilizar resultados locais ou remotos. Logs/metadados em `.turbo` podem existir e são ignorados pelo Git; não equivalem a reutilização de resultados. Uma falha de componente produz exit diferente de zero no agregado; outras tarefas concorrentes podem ser interrompidas. O grafo pode ser inspecionado com `pnpm exec turbo run lint typecheck format:check --dry=json`, que não substitui execução real.
 
-O conjunto explícito de format/format:check inclui turbo.json, .github/workflows/ci.yml e CONTRIBUTING.md (13 arquivos). A orquestração não cria testes de produto. Cache futuro exigirá análise de inputs, ambiente, outputs e invalidação; testes de banco/rede não herdam cache automaticamente.
+O conjunto explícito de format/format:check inclui `turbo.json`, `.github/workflows/ci.yml` e `CONTRIBUTING.md` (13 arquivos). O agregado ainda não inclui testes/build da API; os scripts próprios são executados diretamente até a tarefa 4.1. Cache futuro exigirá análise de inputs, ambiente, outputs e invalidação; testes de banco/rede não herdam cache automaticamente.
 
 ## CI de verificação
 
-O workflow [Workspace checks](.github/workflows/ci.yml) executará em pull_request e push em main. Um job checks usa ubuntu-24.04 hospedado e timeout de 10 minutos para checkout, seleção de Node 24.15.0, conferência de Corepack 0.34.6, bootstrap de pnpm 11.13.0, instalação frozen estrita e pnpm check. Falhas de versões, instalação ou qualidade encerram o job sem ignorar erros. O runner fornece PATH pelo setup-node; não há caminho absoluto da máquina local.
+O workflow [Workspace checks](.github/workflows/ci.yml) executará em pull_request e push em main. Um job checks usa ubuntu-24.04 hospedado e timeout de 10 minutos para checkout, seleção de Node 24.24.0, conferência de Corepack 0.37.0, bootstrap de pnpm 11.13.0, instalação frozen estrita e pnpm check. Falhas de versões, instalação ou qualidade encerram o job sem ignorar erros. O runner fornece PATH pelo setup-node; não há caminho absoluto da máquina local.
 
 Actions checkout/setup-node estão fixadas por SHA; contents:read é a única permissão concedida e checkout não persiste credenciais. Não há pull_request_target, secrets de produto, deploy, cache de CI ou cache de resultados Turbo. Tokens automáticos do provedor são usados pelas Actions conforme seus defaults, sem configurar credenciais pessoais. Ausência ou divergência de Corepack falha; não há instalação global automática nem desativação de assinaturas.
 
