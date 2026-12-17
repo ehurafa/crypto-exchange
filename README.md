@@ -4,7 +4,7 @@ Plataforma planejada de negociação **exclusivamente simulada** de criptoativos
 
 ## Estado real
 
-Product Discovery encerrado: 25 decisões/subdivisões consolidadas. Workspace Foundation integrada. Application Foundation está em implementação incremental: `apps/api` tem bootstrap, configuração validada e liveness `GET /health`; web, logging estruturado e shutdown explícito permanecem pendentes. Nenhuma funcionalidade financeira do produto está implementada.
+Product Discovery encerrado: 25 decisões/subdivisões consolidadas. Workspace Foundation integrada. Application Foundation está em implementação incremental: `apps/api` tem bootstrap, configuração validada e liveness `GET /health`; logging JSON, shutdown por sinais e web mínima também foram verificados localmente. Testes de navegador e integração dos gates das aplicações permanecem pendentes. Nenhuma funcionalidade financeira do produto está implementada.
 
 ## Ambiente e instalação do workspace
 
@@ -40,7 +40,7 @@ A estratégia de CI prevista usa setup-node 24.24.0, confere Corepack 0.37.0 e r
 
 package.json declara a raiz privada e versões diretas exatas das ferramentas. pnpm-workspace.yaml define os padrões apps/* e packages/* e políticas estritas de engines/peers, além de saveExact para futuras inclusões. O lockfile único registra resoluções transitivas e integridades: frozen rejeita divergências em vez de atualizar o grafo silenciosamente. Atualizações deliberadas do grafo precisam de escopo autorizado e revisão do diff.
 
-A raiz e `apps/api` são os pacotes atuais. `apps/web`, `packages/ui` e `packages/contracts` permanecem destinos futuros; não foram criados pacotes artificiais. Quando existirem consumidores, suas dependências internas usarão workspace:*, sem publicação externa para resolver o monorepo.
+A raiz, `apps/api` e `apps/web` são os pacotes atuais. `packages/ui` e `packages/contracts` permanecem destinos futuros; não foram criados pacotes artificiais. Quando existirem consumidores, suas dependências internas usarão workspace:*, sem publicação externa para resolver o monorepo.
 
 ## Web mínima
 
@@ -59,6 +59,17 @@ pnpm --filter @cryptoexchange/web format:check
 Dev/start usam 127.0.0.1:3000; porta alternativa por `pnpm --filter @cryptoexchange/web start --port 3100`. `test` recompila e inicia um servidor de produção em porta efêmera, valida HTTP 200, título, idioma, main e texto de simulação, encerrando somente seu filho em finally. Não inicia a API. É smoke HTTP, não teste de navegador ou auditoria de acessibilidade: tarefa 3.2 permanece pendente. Execute build antes do typecheck num checkout novo, pois Next gera next-env.d.ts e tipos em .next; esses artefatos não são versionados.
 
 Lint reutiliza regras root/TypeScript e aplica Next/Hooks somente à web. rootDir é derivado da localização de eslint.config.mjs, funcionando também ao executar dentro do pacote. A limitação conhecida de no-html-link-for-pages permanece; não houve patch nem atualização do plugin. Gates dos apps continuam explícitos até 4.1, sem alterar Turbo ou CI nesta tarefa.
+
+### Preparação do navegador (tarefa 3.2 em andamento)
+
+Playwright está fixado em `@playwright/test@1.65.2` no pacote web. Após selecionar o runtime aprovado e instalar pelo lockfile, o comando abaixo baixa somente Chromium Headless Shell e seu componente FFmpeg, preservando browsers anteriores:
+
+```bash
+pnpm --filter @cryptoexchange/web exec playwright install chromium --only-shell --no-remove
+pnpm --filter @cryptoexchange/web exec playwright install-deps chromium --dry-run
+```
+
+A versão do pacote determina a revisão do browser; não configurar caminho absoluto nem reutilizar arbitrariamente um Chromium antigo. O segundo comando apenas verifica dependências do sistema e retorna não zero quando faltam pacotes. No WSL observado em 17/12, a falha inicial por ausência de `libasound.so.2` foi resolvida após instalação autorizada das dependências oficiais pelo usuário. O verificador passou e Chromium 159.0.8154.6 abriu, renderizou HTML de diagnóstico e fechou. A transação instalou 21 pacotes e atualizou 15; a lista inicial de 36 itens não representava somente pacotes ausentes. Ainda não há suíte Playwright ou resultado de acessibilidade da aplicação. Em outro ambiente, a instalação das dependências de sistema é uma etapa administrativa separada. Detalhes e alternativas no relatório de validação.
 
 ## API mínima
 
@@ -146,7 +157,7 @@ Esses comandos são verificações locais de qualidade (quality gates), agregada
 
 ## Orquestração local
 
-Após preparar o runtime/Corepack, execute `pnpm check`. O comando `turbo run lint typecheck format:check` agenda três tarefas reais da raiz, registradas como //#lint, //#typecheck e //#format:check em turbo.json. Elas executam os scripts existentes e podem rodar em paralelo. check não é registrado como tarefa, evitando recursão. Não há pacotes filhos ou dependências artificiais entre verificações independentes.
+Após preparar o runtime/Corepack, execute `pnpm check`. O comando `turbo run lint typecheck format:check` agenda três tarefas reais da raiz, registradas como //#lint, //#typecheck e //#format:check em turbo.json. Elas executam os scripts existentes e podem rodar em paralelo. check não é registrado como tarefa, evitando recursão. Os pacotes web/API já existem, mas seus gates ainda são executados separadamente; não há dependências artificiais entre as verificações da raiz.
 
 Cada tarefa da raiz usa cache:false: toda execução refaz as verificações, sem reutilizar resultados locais ou remotos. Logs/metadados em `.turbo` podem existir e são ignorados pelo Git; não equivalem a reutilização de resultados. Uma falha de componente produz exit diferente de zero no agregado; outras tarefas concorrentes podem ser interrompidas. O grafo pode ser inspecionado com `pnpm exec turbo run lint typecheck format:check --dry=json`, que não substitui execução real.
 

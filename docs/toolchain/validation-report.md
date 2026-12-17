@@ -2031,3 +2031,96 @@ Node 24.24.0/Corepack 0.37.0/pnpm 11.13.0:
 App Router compõe layout e página; TS Bundler serve ao framework web sem impor NodeNext da API. Build gera os artefatos necessários ao start. HTTP 200 e HTML semântico não comprovam renderização, foco/teclado ou acessibilidade integral em navegador; 3.2 permanece pendente. CSS local evita fetch de fontes em build e dependências adicionais. Página independente não anuncia prontidão da API. Main Specs, artefatos arquivados, Dev Academy, workflow e Turbo preservados; nenhum banco, Docker, deploy, auth ou fluxo financeiro.
 
 Somente 3.1 marcada, progresso 6/12; revisão humana e autorização própria antes de 3.2. Sem staging, commit, push, sync ou archive.
+
+## Tarefa 3.2 — preparação Playwright e bloqueio de sistema — 2026-12-17
+
+Microincremento de preparação após checkpoint local autorizado 693d0dc, feat/application-foundation; working tree inicialmente limpo. Usuário autorizou Playwright 1.65.2 e Chromium headless, sem pacotes de sistema. Tarefa não concluída: 6/12 preservado. Nenhum teste de acessibilidade/ciclo de vida web foi declarado aprovado.
+
+Fontes consultadas: https://playwright.dev/docs/browsers e manifesto oficial https://raw.githubusercontent.com/microsoft/playwright/v1.65.2/packages/playwright-test/package.json. CLI instalada consultada via --version, install --help e install-deps --help. Versão 1.65.2; Node >=20 e Apache-2.0 confirmados também nos manifests instalados de @playwright/test, playwright e playwright-core; nenhum preinstall/install/postinstall nesses três pacotes. Não atualizado pnpm apesar do aviso da CLI.
+
+Com Node 24.24.0/Corepack 0.37.0/pnpm 11.13.0 selecionados:
+
+- `pnpm --filter @cryptoexchange/web add -D -E @playwright/test@1.65.2`: exit 0, 405 resolvidos, +4/-1 na instalação. Diff do lock acrescenta três pacotes e vincula o peer opcional Playwright de Next, sem alterar a versão Next nem dependências anteriores.
+- `pnpm --filter @cryptoexchange/web exec playwright install chromium --only-shell --dry-run`: informou Chrome Headless Shell 159.0.8154.6, revisão 1255, e FFmpeg 1013.
+- `pnpm --filter @cryptoexchange/web exec playwright install chromium --only-shell --no-remove`: exit 0; 125.7 MiB de Chromium e 2.2 MiB de FFmpeg via CDN oficial. --no-remove preserva browsers preexistentes. Sem --with-deps, instalação de SO ou atualização global. Downloads no cache do usuário, fora do Git; nenhum caminho absoluto introduzido em script versionado.
+- Probe Node com createRequire do manifesto web e chromium.launch({headless:true,timeout:10000}): exit 1 antes de criar página. Binário tentou abrir, PID 62903 saiu 127: `error while loading shared libraries: libasound.so.2: cannot open shared object file`. Playwright registrou limpeza do perfil temporário. A intenção era carregar HTML de diagnóstico em memória e fechar em finally, não testar o produto. Não houve resultado positivo de renderização.
+- `ldd` no binário baixado: somente libasound.so.2 marcada not found. Isso não comprova todas as dependências carregadas dinamicamente nem disponibilidade de fontes.
+- `pnpm --filter @cryptoexchange/web exec playwright install-deps chromium --dry-run`: exit 1, lista abaixo. Trata-se de simulação oficial, não instalação.
+- `apt-cache policy libasound2t64` e `apt-get --simulate install --no-install-recommends libasound2t64`: não instalado; candidato 1.2.15.3-1ubuntu1.3. Simulação prevê libasound2t64 e libasound2-data, zero atualizações/remoções. Índices existentes, sem apt update nesta atividade.
+- `pnpm install --frozen-lockfile --strict-peer-dependencies`: exit 0; SHA-256 antes/depois `ec9ea461f981e168e8b52c410945fea27c761bfaae924140f2e4103effbf8907`.
+- `pnpm audit --json`: exit 0, advisories vazio, severidades zero; totalDependencies 405, dependencies 152, devDependencies 205, optionalDependencies 83 (categorias não disjuntas). Não cobre integralmente browser/SO/runtime nem garante segurança.
+
+Dependências ausentes reportadas pelo Playwright:
+
+```text
+at-spi2-common at-spi2-core fonts-freefont-ttf fonts-ipafont-gothic
+fonts-liberation fonts-noto-color-emoji fonts-tlwg-loma-otf fonts-unifont
+fonts-wqy-zenhei libasound2-data libasound2t64 libatk-bridge2.0-0t64
+libatk1.0-0t64 libatspi2.0-0t64 libdrm-amdgpu1 libdrm-common
+libdrm-intel1 libdrm2 libegl-mesa0 libfontenc1 libgbm1 libgl1-mesa-dri
+libglx-mesa0 libllvm22 libunwind8 libxfont2 libz3-4 mesa-libgallium
+mesa-vulkan-drivers x11-xkb-utils xfonts-cyrillic xfonts-encodings
+xfonts-scalable xfonts-utils xserver-common xvfb
+```
+
+Alternativas para autorização: (A) provisionamento oficial `pnpm --filter @cryptoexchange/web exec playwright install-deps chromium`, recomendado para atender o conjunto suportado; (B) somente `sudo apt-get install --no-install-recommends libasound2t64`, menor impacto inicial, mas não satisfaz o verificador completo e pode revelar outras faltas; (C) adiar navegador local. Nenhuma executada. O código instalado do Playwright em lib/coreBundle.js usa apt-get update e apt-get install -y --no-install-recommends: A exige sudo e modifica índices, banco dpkg e bibliotecas/fontes da distribuição WSL; pode atualizar pacotes existentes conforme índices, portanto deve-se revisar a transação antes de aplicá-la. Não modifica Docker/Windows nem exige credenciais no repositório. Não registrar senha.
+
+Recuperação proposta: registrar versões e pacotes presentes antes de provisionar; se houver falha, preservar diagnóstico e revisar reparação com humano. Não executar autoremove nem remover bibliotecas compartilhadas automaticamente. Remoção de pacotes novos e eventual restauração de versões requerem avaliação de consumidores; não há rollback integral garantido. Critérios futuros: dry-run sem faltas, browser abre/fecha e carrega diagnóstico, testes reais da 3.2 passam, filhos encerrados, frozen/hash/gates preservados. O CI tem outra distribuição e continuará exigindo verificação própria.
+
+Escopo desta entrega: seis arquivos (manifesto web, lockfile, README, SESSION, relatório, índice). Sem configuração artificial de suíte vazia, sem alterar tarefas/critério, sem novos testes de produto, staging, commit ou push. Próximo microincremento de testes aguarda resolução do ambiente; este registro não transforma download em funcionamento comprovado.
+
+Verificações finais desta preparação: pnpm check 3/3, zero cache, 4.96s; build Next e smoke HTTP existente 1/1 aprovados após inclusão do peer. Primeiro pnpm check no sandbox restrito falhou por ERR_SQLITE_ERROR no store; repetição com acesso autorizado passou, sem relaxar políticas. OpenSpec strict da mudança e Main Spec aprovados; git diff --check sem erros. Hash do lockfile permaneceu ec9ea461f981e168e8b52c410945fea27c761bfaae924140f2e4103effbf8907 após os gates. Inventário limitado aos seis arquivos listados, sem arquivos novos ou staging. API não foi retestada nesta preparação; arquivos intactos. Esses sucessos não resolvem a falha de abertura do browser.
+
+### Autorização de instalação do SO e limite de autenticação — 2026-12-17
+
+Usuário aprovou o provisionamento oficial `pnpm --filter @cryptoexchange/web exec playwright install-deps chromium`. Antes de executar, conferidos Git (mesmos seis arquivos, HEAD 693d0dc) e implementação da CLI: apt-get update seguido de apt-get install -y --no-install-recommends. Probe `sudo -n true` dentro do sandbox retornou 1 por no-new-privileges; repetição com execução escalada retornou 1, `sudo: interactive authentication is required`. Nenhuma senha solicitada/capturada, nenhum apt update ou install executado. A revisão de transação com índices atualizados e a instalação permanecem pendentes; a lista de 36 pacotes acima é a simulação anterior, não inventário de uma instalação realizada.
+
+Necessária ação no terminal WSL do usuário, selecionando Node 24.24.0 e executando o comando autorizado com autenticação sudo local. A autorização não precisa ser repetida. Após retorno, conferir pacotes/versões, dry-run oficial, ldd, probe de navegador e limpeza; nenhuma evidência positiva de renderização foi produzida nesta tentativa. Estado 6/12 e alterações anteriores preservados; sem staging/commit/push ou testes adicionais de produto.
+
+### Dependências provisionadas pelo usuário e probe aprovado — 2026-12-17
+
+Após o usuário informar o término, a verificação oficial `pnpm --filter @cryptoexchange/web exec playwright install-deps chromium --dry-run` retornou 0: All system dependencies are installed. ldd do Chromium headless revisão 1255 não apontou not found. Histórico APT da transação corresponde ao comando oficial, com 21 novos pacotes, 15 atualizações e nenhuma remoção. Retificação: a mensagem anterior “Missing system dependencies (36)” reúne linhas Inst da simulação do APT, inclusive upgrades; não comprova 36 pacotes previamente ausentes. Atualizações automáticas anteriores do Ubuntu não foram atribuídas a esta instalação.
+
+Registro da transação (sem identidade do usuário; versões efetivas preservadas):
+
+```text
+Commandline: apt-get install -y --no-install-recommends libasound2t64 libatk-bridge2.0-0t64 libatk1.0-0t64 libatspi2.0-0t64 libcairo2 libcups2t64 libdbus-1-3 libdrm2 libgbm1 libglib2.0-0t64 libnspr4 libnss3 libpango-1.0-0 libx11-6 libxcb1 libxcomposite1 libxdamage1 libxext6 libxfixes3 libxkbcommon0 libxrandr2 xvfb fonts-noto-color-emoji fonts-unifont libfontconfig1 libfreetype6 xfonts-cyrillic xfonts-scalable fonts-liberation fonts-ipafont-gothic fonts-wqy-zenhei fonts-tlwg-loma-otf fonts-freefont-ttf
+Install: xfonts-cyrillic:amd64 (1:1.0.5+nmu1build1), fonts-wqy-zenhei:amd64 (0.9.45-8build1), libunwind8:amd64 (1.8.3-0ubuntu1, automatic), libllvm22:amd64 (1:22.1.2-1ubuntu1, automatic), libz3-4:amd64 (4.13.3-1build1, automatic), libasound2t64:amd64 (1.2.15.3-1ubuntu1.3), libxfont2:amd64 (1:2.0.6-2ubuntu0.2, automatic), libfontenc1:amd64 (1:1.1.8-1build2, automatic), xserver-common:amd64 (2:21.1.22-1ubuntu1.3, automatic), xfonts-encodings:amd64 (1:1.0.5-0ubuntu3, automatic), fonts-liberation:amd64 (1:2.1.5-3build1), x11-xkb-utils:amd64 (7.7+9build1, automatic), libasound2-data:amd64 (1.2.15.3-1ubuntu1.3, automatic), xvfb:amd64 (2:21.1.22-1ubuntu1.3), fonts-noto-color-emoji:amd64 (2.051-1build1), xfonts-utils:amd64 (1:7.7+7build1, automatic), fonts-freefont-ttf:amd64 (20211204+svn4273-4build1), fonts-tlwg-loma-otf:amd64 (1:0.7.3-1build1), xfonts-scalable:amd64 (1:1.0.3-1.3build1), fonts-unifont:amd64 (1:16.0.04-1build1), fonts-ipafont-gothic:amd64 (00303-23ubuntu1)
+Upgrade: libglx-mesa0:amd64 (26.0.3-1ubuntu1, 26.2.4-1ubuntu1~26.04.1), libgbm1:amd64 (26.0.3-1ubuntu1, 26.2.4-1ubuntu1~26.04.1), at-spi2-core:amd64 (2.60.0-1, 2.60.4-0ubuntu0.1), mesa-libgallium:amd64 (26.0.3-1ubuntu1, 26.2.4-1ubuntu1~26.04.1), libatspi2.0-0t64:amd64 (2.60.0-1, 2.60.4-0ubuntu0.1), libgl1-mesa-dri:amd64 (26.0.3-1ubuntu1, 26.2.4-1ubuntu1~26.04.1), libdrm-common:amd64 (2.4.131-1, 2.4.134-3~ubuntu0.26.04.1), mesa-vulkan-drivers:amd64 (26.0.3-1ubuntu1, 26.2.4-1ubuntu1~26.04.1), libatk1.0-0t64:amd64 (2.60.0-1, 2.60.4-0ubuntu0.1), libdrm-amdgpu1:amd64 (2.4.131-1, 2.4.134-3~ubuntu0.26.04.1), libdrm2:amd64 (2.4.131-1, 2.4.134-3~ubuntu0.26.04.1), libegl-mesa0:amd64 (26.0.3-1ubuntu1, 26.2.4-1ubuntu1~26.04.1), libatk-bridge2.0-0t64:amd64 (2.60.0-1, 2.60.4-0ubuntu0.1), at-spi2-common:amd64 (2.60.0-1, 2.60.4-0ubuntu0.1), libdrm-intel1:amd64 (2.4.131-1, 2.4.134-3~ubuntu0.26.04.1)
+```
+
+Probe reproduzível na raiz, após selecionar Node 24.24.0, com código passado a `node --input-type=module` pela entrada padrão:
+
+```js
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const require = createRequire(
+  new URL('./apps/web/package.json', `file://${process.cwd()}/`),
+);
+const { chromium } = require('@playwright/test');
+const browser = await chromium.launch({ headless: true, timeout: 10000 });
+try {
+  const page = await browser.newPage();
+  await page.setContent(
+    '<title>Bootstrap probe</title><main><h1>Browser ready</h1></main>',
+  );
+  assert.equal(await page.title(), 'Bootstrap probe');
+  assert.equal(
+    await page.getByRole('heading', { level: 1 }).textContent(),
+    'Browser ready',
+  );
+  console.log(
+    JSON.stringify({
+      version: browser.version(),
+      title: await page.title(),
+      heading: await page.getByRole('heading', { level: 1 }).textContent(),
+    }),
+  );
+} finally {
+  await browser.close();
+}
+assert.equal(browser.isConnected(), false);
+console.log('browser closed; disconnected=true');
+```
+
+Resultado real: exit 0, version 159.0.8154.6, title Bootstrap probe, heading Browser ready; browser closed; disconnected=true. HTML apenas em memória, sem servidor/API/site externo. Abriu com defaults do Playwright, não é prova de isolamento de conteúdo hostil. Não testou a aplicação nem acessibilidade/ciclo de vida web; tarefa 3.2 continua pendente, 6/12. Instalação de pacotes ocorreu no terminal do usuário; agente verificou estado final, não dispõe da saída integral daquele terminal. Bloqueio anterior resolvido sem apagar histórico. Microincremento de seis arquivos aguarda revisão/commit; nenhum staging, commit, push ou alteração de main nesta verificação.

@@ -102,3 +102,11 @@ Ver relatório “Tarefa 2.3 — logging JSON e graceful shutdown — 2026-12-16
 ## Tarefa 3.1 — web mínima — 2026-12-16
 
 Ver relatório “Tarefa 3.1 — web mínima — 2026-12-16”: Next/App Router privado, build/start/smoke HTTP 1/1, pt-BR/main/conteúdo de simulação, sem iniciar API; tipos/lint/formato/frozen aprovados. Negativos Next/Hooks e escopos conferidos; API 34/34 preservada. Progresso 6/12; browser/acessibilidade e CI remoto não comprovados.
+
+## Tarefa 3.2 — preparação parcial — 2026-12-17
+
+Ver relatório “Tarefa 3.2 — preparação Playwright e bloqueio de sistema — 2026-12-17”: pacote 1.65.2 e browsers baixados, frozen/hash e audit registrados. Chromium não abriu por libasound.so.2 ausente; verificador oficial lista 36 dependências do Ubuntu. Nenhum pacote de SO instalado nem teste de navegador da aplicação aprovado; 6/12 preservado. Checkpoint anterior 693d0dc registrado, sem push.
+
+Autorização complementar de 17/12: dependências oficiais do Chromium aprovadas, mas `sudo -n true` fora do sandbox exige autenticação interativa. Instalação ainda não executada; requer ação no terminal WSL do usuário. Evidência e limites no relatório; 6/12 preservado.
+
+Preparação desbloqueada em 17/12: após instalação pelo usuário, dry-run oficial aprovado, ldd sem faltas e Chromium 159.0.8154.6 abriu/renderizou diagnóstico/fechou com exit 0. Histórico APT registra 21 instalações e 15 atualizações (retifica interpretação anterior dos 36 itens). Reprodutor e versões no relatório; nenhum teste da aplicação em navegador ainda, 6/12.

@@ -1,6 +1,26 @@
 # Estado da sessão
 
-Atualização: 2026-12-16, America/Sao_Paulo. Atividade atual: tarefa 3.1 implementada e verificada localmente, progresso 6/12; revisão humana pendente. Não iniciar 3.2 ou realizar operações Git de escrita sem autorização.
+Atualização: 2026-12-17, America/Sao_Paulo. Preparação do Playwright validada após instalação autorizada das dependências do Ubuntu pelo usuário. Chromium abre/renderiza diagnóstico/fecha; testes da aplicação na tarefa 3.2 ainda pendentes, progresso 6/12. Microincremento pronto para revisão e autorização de commit.
+
+## Ambiente de navegador desbloqueado — 2026-12-17
+
+Usuário informou término da instalação no terminal WSL. Conferência independente: install-deps chromium --dry-run exit 0, ldd sem bibliotecas não encontradas, probe Chromium 159.0.8154.6 renderizou título/heading de HTML em memória e fechou (isConnected false), exit 0. Histórico APT confirma 21 instalações e 15 atualizações, nenhuma remoção na transação. A lista inicial de 36 era composta por instalações/atualizações propostas, não apenas pacotes ausentes; registros anteriores preservados como diagnóstico histórico.
+
+Bloqueio sudo/biblioteca resolvido. Somente seis arquivos continuam modificados, sem staging/commit/push. Próximo passo: revisão e commit do bootstrap Playwright; depois testes reais de navegador/ciclo de vida já autorizados para 3.2. Não marcar 3.2 por este probe, não iniciar 4.1. Main permanece sem integração desta mudança.
+
+## Autorização de dependências do sistema — 2026-12-17
+
+Usuário autorizou `pnpm --filter @cryptoexchange/web exec playwright install-deps chromium`, incluindo bibliotecas/fontes do Ubuntu WSL. A autorização persiste para essa instalação e sua verificação. Tentativa de verificar sudo no sandbox falhou por no-new-privileges; repetição fora do sandbox com `sudo -n true` retornou exit 1, “interactive authentication is required”. Não é rejeição da autorização pelo usuário nem evidência de falha do instalador: install-deps sem dry-run ainda não foi executado.
+
+Próxima ação depende do usuário executar o comando autorizado em seu terminal WSL com Node 24.24.0 selecionado e autenticar sudo localmente, sem enviar senha na conversa. Depois conferir dry-run, pacotes efetivamente alterados, abertura/fechamento do browser, lockfile e inventário. Não declarar browser operacional antes dessas verificações; sem commit/push novo.
+
+## Checkpoint e preparação do navegador — 2026-12-17
+
+Commit local autorizado 693d0dcadce38e2979bf31ecfe297ba655b0626a consolidou os 41 arquivos até 3.1; branch feat/application-foundation, sem push. Usuário solicitou micro-commits: preparar incrementos menores e verificáveis, propor commit antes de avançar; não reconstruir artificialmente histórico. A autorização para 3.2 e Playwright/browser permanece vigente; novos commits exigem autorização explícita.
+
+Instalados @playwright/test/playwright/playwright-core 1.65.2 e baixados Chromium Headless Shell 159.0.8154.6/revisão 1255 e FFmpeg 1013, preservando caches anteriores. Node 24.24.0/Corepack 0.37.0/pnpm 11.13.0. Frozen passou com hash preservado; audit sem advisories reportados em 405 itens, sem garantia integral. Browser falhou antes de carregar página: libasound.so.2 ausente, processo exit 127. Verificador oficial install-deps --dry-run retornou 1 e 36 dependências ausentes. Nenhum pacote de sistema instalado e nenhum teste de navegador da aplicação executado.
+
+Somente manifesto web, lockfile, README, SESSION, relatório e índice alterados nesta preparação. README corrige resumos antigos sobre web/logging. Tasks/specs/design, API, fontes web, workflow e Turbo preservados. 3.2 continua desmarcada. Próximo passo: decisão sobre dependências do sistema; preservar este microincremento para revisão e commit próprio antes do incremento de testes. Não iniciar 4.1 nem CI remoto.
 
 ## Tarefa 3.1 — web mínima — 2026-12-16
 
