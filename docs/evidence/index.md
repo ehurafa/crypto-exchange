@@ -110,3 +110,7 @@ Ver relatório “Tarefa 3.2 — preparação Playwright e bloqueio de sistema �
 Autorização complementar de 17/12: dependências oficiais do Chromium aprovadas, mas `sudo -n true` fora do sandbox exige autenticação interativa. Instalação ainda não executada; requer ação no terminal WSL do usuário. Evidência e limites no relatório; 6/12 preservado.
 
 Preparação desbloqueada em 17/12: após instalação pelo usuário, dry-run oficial aprovado, ldd sem faltas e Chromium 159.0.8154.6 abriu/renderizou diagnóstico/fechou com exit 0. Histórico APT registra 21 instalações e 15 atualizações (retifica interpretação anterior dos 36 itens). Reprodutor e versões no relatório; nenhum teste da aplicação em navegador ainda, 6/12.
+
+## Tarefa 3.2 — navegador e ciclo de vida — 2026-12-18
+
+Ver relatório “Tarefa 3.2 — navegador real e ciclo de vida web — 2026-12-18”: seis testes aprovados após rebuild, Chromium em dois viewports, semântica/idioma, teclado sem controles, sinais 143/130 sem SIGKILL, porta reutilizada e ocupada rejeitada. Negativo no layout com idioma en falhou 2/2; restauração e suíte 6/6 positivas. Tentativa negativa só no HTML gerado não reproduziu defeito, registrada sem contar como sucesso. Progresso 7/12; CI/agregado e acessibilidade integral não comprovados.

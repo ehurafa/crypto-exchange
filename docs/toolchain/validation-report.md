@@ -2124,3 +2124,83 @@ console.log('browser closed; disconnected=true');
 ```
 
 Resultado real: exit 0, version 159.0.8154.6, title Bootstrap probe, heading Browser ready; browser closed; disconnected=true. HTML apenas em memória, sem servidor/API/site externo. Abriu com defaults do Playwright, não é prova de isolamento de conteúdo hostil. Não testou a aplicação nem acessibilidade/ciclo de vida web; tarefa 3.2 continua pendente, 6/12. Instalação de pacotes ocorreu no terminal do usuário; agente verificou estado final, não dispõe da saída integral daquele terminal. Bloqueio anterior resolvido sem apagar histórico. Microincremento de seis arquivos aguarda revisão/commit; nenhum staging, commit, push ou alteração de main nesta verificação.
+
+## Tarefa 3.2 — navegador real e ciclo de vida web — 2026-12-18
+
+Incremento autorizado após micro-commit f1cdd2b, branch feat/application-foundation. Iniciado em 17/12, conclusão em 18/12 (America/Sao_Paulo). Sem instalações adicionais, alteração de dependências, lockfile, workflow, Turbo, API ou fontes definitivas da página. Bootstrap Playwright/SO anterior permanece documentado. Escopo: scripts web, testes/harness web, README, SESSION, Tasks, relatório e índice.
+
+### Abordagem e cobertura
+
+Runner node:test existente mantido, usando chromium exportado por @playwright/test 1.65.2. API de biblioteca permite controlar abertura/fechamento explicitamente sem segundo runner, configuração vazia ou relatórios gerados desnecessários; referência oficial consultada https://playwright.dev/docs/library. Não há expectativa de suporte a traces/retries/fixtures do runner Playwright Test neste recorte. Fonte https://playwright.dev/docs/api/class-locator#locator-aria-snapshot para leitura semântica. Nenhuma nova biblioteca de acessibilidade instalada.
+
+Novo helpers/process.mjs concentra spawn direto do Next compilado pelo mesmo Node do runner, portas efêmeras/loopback, HTTP polling com deadline 6s e fetch abortável 400ms, captura até 65536 caracteres por stream, waitExit 5s, cleanup SIGTERM 2s e SIGKILL 2s somente contingência. finally aninhado fecha servidor mesmo se browser.close falhar. Asserções positivas exigem forced:false; navegador é fechado e isConnected:false confirmado. Não se encerra processo externo ou dono de porta alheia. Harness web independente do harness da API, sem pacotes compartilhados artificiais.
+
+Browser test: servidor real por teste e Chromium headless em 1280×800 e 375×812. GET / 200, título completo, html lang pt-BR, uma região main visível, heading nível 1 com nome acessível CryptoExchange, conteúdo de construção/simulação e aviso de ausência de operação real visíveis. ariaSnapshot reconhece heading. Página sem controles: guard exige zero elementos interativos/tabindex previstos; adicionar controles exige ampliar a cobertura para nomes/foco, em vez de aceitar loop vazio. Tab/Shift+Tab exercitados e foco volta ao body. Sem overflow horizontal nos dois viewports. Rotas para outras origens abortadas e contadas: zero; pageerror: zero. Nenhuma API iniciada. Esse bloqueio de rede é isolamento do teste, não recurso de segurança do produto.
+
+Lifecycle test: SIGTERM/SIGINT reais após HTTP disponível, saída observada 143/130 e signal null (Next converte sinal em código), sem SIGKILL; nova conexão falha, mesma porta pode ser reservada e nova instância atende. Porta ocupada: segunda instância sai 1/EADDRINUSE sem mensagem de prontidão; proprietário original continua atendendo; ambos encerrados e porta liberada. Smoke HTTP anterior preserva todas as asserções, agora com helper compartilhado e verificação forced:false.
+
+### Execuções e correções
+
+Node 24.24.0/Corepack 0.37.0/pnpm 11.13.0, Playwright 1.65.2/Chromium 159.0.8154.6. Comandos normais:
+
+```bash
+NEXT_TELEMETRY_DISABLED=1 pnpm --filter @cryptoexchange/web test
+pnpm --filter @cryptoexchange/web lint
+pnpm --filter @cryptoexchange/web typecheck
+pnpm --filter @cryptoexchange/web format:check
+```
+
+`test` executa `pnpm build && node --test test/*.test.mjs`; grupos test:browser/test:lifecycle também exigem build anterior. Primeiro ciclo: build passou; 5/6 testes passaram, caso de porta ocupada falhou porque /Ready in/i também casa com already in use. Corrigida a expressão para limites de palavra, preservando asserções EADDRINUSE/exit/proprietário. Não foi falha de rejeição da porta pelo produto. Formatação inicialmente apontou browser.test.mjs, corrigida com Prettier no pacote; lint, tipos e formato passaram. Após correção, 6/6; build Next e typecheck integrado aprovados. Nenhuma supressão ou relaxamento de regras.
+
+Não se declara Red/Green de funcionalidade nova: esta tarefa testa a implementação já existente de 3.1 e o lifecycle fornecido pelo Next. Controle negativo de regressão foi executado para comprovar sensibilidade do teste de idioma.
+
+### Controle negativo e restauração
+
+Primeira tentativa: substituir lang pt-BR por en apenas em .next/server/app/index.html, executar browser.test.mjs sem rebuild. Ambos os testes passaram; não reproduziu idioma incorreto observado, causa específica não investigada. Não contado como sucesso negativo. Arquivo gerado restaurado byte a byte em finally.
+
+Controle definitivo: guardar bytes de apps/web/app/layout.tsx; substituir temporariamente `lang="pt-BR"` por `lang="en"`; executar pnpm --filter @cryptoexchange/web build; executar `node --test test/browser.test.mjs` em apps/web. Build exit 0, testes exit 1, 0/2 passaram, ambos diagnosticaram `'en' !== 'pt-BR'`. Em finally, restaurar bytes originais, executar entrada completa `pnpm --filter @cryptoexchange/web test`. Rebuild e seis testes passaram, exit 0, 1712ms na suíte após build. Fonte restaurada e nenhum defeito proposital permaneceu. Esse procedimento não muda expectativa para obter sucesso nem usa mock da página.
+
+Diagnósticos reais após restauração:
+
+```json
+[
+  {
+    "browser": "159.0.8154.6",
+    "viewport": { "width": 1280, "height": 800 },
+    "controls": 0,
+    "externalRequests": 0,
+    "pageErrors": 0
+  },
+  {
+    "browser": "159.0.8154.6",
+    "viewport": { "width": 375, "height": 812 },
+    "controls": 0,
+    "externalRequests": 0,
+    "pageErrors": 0
+  },
+  {
+    "signal": "SIGTERM",
+    "exit": { "code": 143, "signal": null },
+    "forced": false,
+    "portReused": true
+  },
+  {
+    "signal": "SIGINT",
+    "exit": { "code": 130, "signal": null },
+    "forced": false,
+    "portReused": true
+  },
+  {
+    "occupiedPortExit": { "code": 1, "signal": null },
+    "ownerStillServing": true
+  }
+]
+```
+
+### Limites
+
+Verificação local Linux/WSL, não CI remoto ou Windows nativo. Viewport estreito não emula dispositivo móvel real. Não é auditoria WCAG completa, leitor de tela, contraste, todos os browsers ou prova de foco visível em controles que não existem. Testes impedirão introdução silenciosa dos controles enumerados sem cobertura, mas o seletor não é um auditor universal de interatividade. Não verifica drenagem de requests longos ou falha interna de fechamento do browser. Browser usa defaults Playwright; não é prova de sandbox de conteúdo hostil. Testes de processos/semântica não provam funcionalidades financeiras. Root pnpm check ainda é separado dos gates web/API até 4.1. API não foi alterada nem retestada neste incremento.
+
+Somente tarefa 3.2 marcada após os resultados; progresso 7/12. Nenhum staging, commit, push, sync, archive, Docker, deploy ou próxima Foundation. Micro-commit candidato: test(web): verify browser semantics and process lifecycle.
+
+Fechamento de 3.2: frozen exit 0, hash do lockfile preservado em ec9ea461f981e168e8b52c410945fea27c761bfaae924140f2e4103effbf8907; pnpm check root 3/3, zero cache, 4.946s. OpenSpec strict da mudança e Main Spec aprovados; instructions apply confirmou somente 3.2 acrescentada, 7/12. git diff --check aprovado. Inventário /proc por cwd apps/web não encontrou processos node/next/chrome remanescentes. Comparação Git confirma fontes definitivas da página, API, lockfile, workflow, Turbo e Main Specs intactos. Inventário final: sete arquivos modificados (README, SESSION, manifesto web, smoke HTTP, relatório, índice e Tasks), três novos (browser.test.mjs, lifecycle.test.mjs e helpers/process.mjs). Diff e novos arquivos revisados, staging vazio e HEAD f1cdd2b preservado.

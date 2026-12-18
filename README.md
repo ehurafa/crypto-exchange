@@ -4,7 +4,7 @@ Plataforma planejada de negociação **exclusivamente simulada** de criptoativos
 
 ## Estado real
 
-Product Discovery encerrado: 25 decisões/subdivisões consolidadas. Workspace Foundation integrada. Application Foundation está em implementação incremental: `apps/api` tem bootstrap, configuração validada e liveness `GET /health`; logging JSON, shutdown por sinais e web mínima também foram verificados localmente. Testes de navegador e integração dos gates das aplicações permanecem pendentes. Nenhuma funcionalidade financeira do produto está implementada.
+Product Discovery encerrado: 25 decisões/subdivisões consolidadas. Workspace Foundation integrada. Application Foundation está em implementação incremental: `apps/api` tem bootstrap, configuração validada e liveness `GET /health`; logging JSON, shutdown por sinais e web mínima também foram verificados localmente. Smoke em Chromium e ciclo de vida web também foram verificados localmente. Integração dos gates das aplicações e CI permanecem pendentes. Nenhuma funcionalidade financeira do produto está implementada.
 
 ## Ambiente e instalação do workspace
 
@@ -51,16 +51,22 @@ pnpm --filter @cryptoexchange/web dev
 pnpm --filter @cryptoexchange/web build
 pnpm --filter @cryptoexchange/web start
 pnpm --filter @cryptoexchange/web test
+pnpm --filter @cryptoexchange/web test:browser
+pnpm --filter @cryptoexchange/web test:lifecycle
 pnpm --filter @cryptoexchange/web typecheck
 pnpm --filter @cryptoexchange/web lint
 pnpm --filter @cryptoexchange/web format:check
 ```
 
-Dev/start usam 127.0.0.1:3000; porta alternativa por `pnpm --filter @cryptoexchange/web start --port 3100`. `test` recompila e inicia um servidor de produção em porta efêmera, valida HTTP 200, título, idioma, main e texto de simulação, encerrando somente seu filho em finally. Não inicia a API. É smoke HTTP, não teste de navegador ou auditoria de acessibilidade: tarefa 3.2 permanece pendente. Execute build antes do typecheck num checkout novo, pois Next gera next-env.d.ts e tipos em .next; esses artefatos não são versionados.
+Dev/start usam 127.0.0.1:3000; porta alternativa por `pnpm --filter @cryptoexchange/web start --port 3100`. `test` recompila e executa seis testes reais: smoke HTTP, dois tamanhos de tela no Chromium, SIGTERM, SIGINT e porta ocupada. `test:browser` e `test:lifecycle` recompilam e executam somente o respectivo grupo. Todos usam processos próprios e portas efêmeras em loopback; não iniciam a API. Execute build antes do typecheck num checkout novo, pois Next gera next-env.d.ts e tipos em .next; esses artefatos não são versionados.
+
+Os testes de navegador conferem título, pt-BR, main/h1 acessíveis e visíveis, aviso de simulação, ausência de overflow horizontal em 1280×800 e 375×812, erros JavaScript e requisições a outra origem. A página atual não tem controles: Tab/Shift+Tab são exercitados e a ausência de controles é verificada explicitamente; qualquer controle futuro exigirá teste de nome acessível e foco visível. Não é auditoria completa de acessibilidade, leitor de tela, contraste ou compatibilidade entre browsers. O viewport estreito não equivale a um dispositivo móvel real.
+
+O runner continua `node:test`, usando Chromium pela API exportada de @playwright/test. O harness de processos é compartilhado somente entre os testes web; fecha browser/servidor em finally, aguarda encerramento, limita captura e tempos de espera. SIGKILL é contingência de limpeza, e o caminho positivo exige que não tenha sido usado. Testes de sinais verificam falha de nova conexão, rebind e nova instância na mesma porta; não comprovam drenagem de requisições longas. Não há serviço persistente nem artefatos de relatório/screenshot gerados por padrão.
 
 Lint reutiliza regras root/TypeScript e aplica Next/Hooks somente à web. rootDir é derivado da localização de eslint.config.mjs, funcionando também ao executar dentro do pacote. A limitação conhecida de no-html-link-for-pages permanece; não houve patch nem atualização do plugin. Gates dos apps continuam explícitos até 4.1, sem alterar Turbo ou CI nesta tarefa.
 
-### Preparação do navegador (tarefa 3.2 em andamento)
+### Preparação do navegador
 
 Playwright está fixado em `@playwright/test@1.65.2` no pacote web. Após selecionar o runtime aprovado e instalar pelo lockfile, o comando abaixo baixa somente Chromium Headless Shell e seu componente FFmpeg, preservando browsers anteriores:
 
@@ -69,7 +75,7 @@ pnpm --filter @cryptoexchange/web exec playwright install chromium --only-shell 
 pnpm --filter @cryptoexchange/web exec playwright install-deps chromium --dry-run
 ```
 
-A versão do pacote determina a revisão do browser; não configurar caminho absoluto nem reutilizar arbitrariamente um Chromium antigo. O segundo comando apenas verifica dependências do sistema e retorna não zero quando faltam pacotes. No WSL observado em 17/12, a falha inicial por ausência de `libasound.so.2` foi resolvida após instalação autorizada das dependências oficiais pelo usuário. O verificador passou e Chromium 159.0.8154.6 abriu, renderizou HTML de diagnóstico e fechou. A transação instalou 21 pacotes e atualizou 15; a lista inicial de 36 itens não representava somente pacotes ausentes. Ainda não há suíte Playwright ou resultado de acessibilidade da aplicação. Em outro ambiente, a instalação das dependências de sistema é uma etapa administrativa separada. Detalhes e alternativas no relatório de validação.
+A versão do pacote determina a revisão do browser; não configurar caminho absoluto nem reutilizar arbitrariamente um Chromium antigo. O segundo comando apenas verifica dependências do sistema e retorna não zero quando faltam pacotes. No WSL observado em 17/12, a falha inicial por ausência de `libasound.so.2` foi resolvida após instalação autorizada das dependências oficiais pelo usuário. O verificador passou e Chromium 159.0.8154.6 abriu, renderizou HTML de diagnóstico e fechou. A transação instalou 21 pacotes e atualizou 15; a lista inicial de 36 itens não representava somente pacotes ausentes. Após esse bootstrap, a tarefa 3.2 acrescentou os testes reais de navegador descritos acima, com cobertura semântica limitada. Em outro ambiente, a instalação das dependências de sistema é uma etapa administrativa separada. Detalhes e alternativas no relatório de validação.
 
 ## API mínima
 

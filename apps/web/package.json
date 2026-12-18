@@ -10,8 +10,10 @@
     "start": "next start --hostname 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "lint": "eslint app test",
-    "format:check": "prettier --check package.json tsconfig.json \"app/**/*.{tsx,css}\" \"test/*.mjs\"",
-    "test": "pnpm build && node --test test/smoke.test.mjs"
+    "format:check": "prettier --check package.json tsconfig.json \"app/**/*.{tsx,css}\" \"test/**/*.mjs\"",
+    "test": "pnpm build && node --test test/*.test.mjs",
+    "test:browser": "pnpm build && node --test test/browser.test.mjs",
+    "test:lifecycle": "pnpm build && node --test test/lifecycle.test.mjs"
   },
   "dependencies": {
     "next": "16.5.0",

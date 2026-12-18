@@ -1,6 +1,14 @@
 # Estado da sessão
 
-Atualização: 2026-12-17, America/Sao_Paulo. Preparação do Playwright validada após instalação autorizada das dependências do Ubuntu pelo usuário. Chromium abre/renderiza diagnóstico/fecha; testes da aplicação na tarefa 3.2 ainda pendentes, progresso 6/12. Microincremento pronto para revisão e autorização de commit.
+Atualização: 2026-12-18, America/Sao_Paulo. Tarefa 3.2 implementada e verificada localmente; progresso 7/12. Incremento de testes web pronto para revisão humana; sem autorização de commit deste incremento, push ou tarefa 4.1.
+
+## Tarefa 3.2 — navegador e ciclo de vida web — 2026-12-18
+
+Continuação autorizada após commit local f1cdd2b (bootstrap Playwright); branch feat/application-foundation. Trabalho iniciado em 17/12 e concluído em 18/12. Chromium real 159.0.8154.6 em dois viewports, semântica/idioma/visibilidade/conteúdo, Tab/Shift+Tab sem controles existentes, zero requisições a outra origem/erros de página observados. SIGTERM/SIGINT encerraram com 143/130, sem SIGKILL, rebind e nova instância; porta ocupada rejeitada com 1 e proprietário preservado. Seis testes web aprovados após rebuild, incluindo smoke HTTP anterior.
+
+Negativo de idioma: editar apenas HTML gerado não reproduziu defeito, não contado como sucesso; alteração temporária no layout e rebuild produziu en/pt-BR e duas falhas. Fonte restaurada byte a byte em finally, rebuild e suíte 6/6 positiva. Correção de falso positivo da regex Ready in (casava com already in use) registrada. Nenhum comportamento de produto alterado; testes de comportamento existente, sem alegação de TDD anterior à implementação.
+
+Scripts test:browser/test:lifecycle executam grupos com build prévio; test executa todos. Runner node:test com API Chromium, sem segundo runner/configuração vazia, novas dependências ou CI. Format:check cobre helpers web. Relatório/índice/README atualizados, histórico preservado. Somente 3.2 concluída; demais tarefas pendentes. Próximo micro-commit candidato: test(web): verify browser semantics and process lifecycle. Não avançar para 4.1 nesta autorização.
 
 ## Ambiente de navegador desbloqueado — 2026-12-17
 

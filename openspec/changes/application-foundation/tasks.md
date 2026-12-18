@@ -16,7 +16,7 @@ Planejamento para revisão, sem autorização de implementação. Todos os itens
 ## 3. Web mínima
 
 - [x] 3.1 Criar apps/web privado com App Router/React/TS strict e página técnica em português conforme spec; depende 1.2 e autorização do incremento; arquivos = apps/web, lockfile, integração mínima de qualidade, README/evidências; verificar build/start, GET / retornando 200, identidade de simulação, idioma/região principal e funcionamento com API parada. Não incluir mocks financeiros, fontes remotas ou packages/ui.
-- [ ] 3.2 Validar acessibilidade e ciclo de vida web com smoke real; depende 3.1; arquivos = testes/harness e evidências; após autorização das dependências/browser, conferir página em navegador, nomes/foco de controles quando existentes, saída em porta ocupada e encerramento/liberação de porta. Documentar procedimento reproduzível e limpeza dos processos; nenhuma alegação de auditoria integral de acessibilidade.
+- [x] 3.2 Validar acessibilidade e ciclo de vida web com smoke real; depende 3.1; arquivos = testes/harness e evidências; após autorização das dependências/browser, conferir página em navegador, nomes/foco de controles quando existentes, saída em porta ocupada e encerramento/liberação de porta. Documentar procedimento reproduzível e limpeza dos processos; nenhuma alegação de auditoria integral de acessibilidade.
 
 ## 4. Qualidade agregada e CI
 
