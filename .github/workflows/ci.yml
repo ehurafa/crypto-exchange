@@ -18,6 +18,7 @@ jobs:
     env:
       COREPACK_DEFAULT_TO_LATEST: '0'
       TURBO_TELEMETRY_DISABLED: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -52,7 +53,12 @@ jobs:
           pnpm install --frozen-lockfile --strict-peer-dependencies
           pnpm exec node --version
           test "$(pnpm exec node --version)" = 'v24.24.0'
-          git diff --exit-code -- package.json pnpm-workspace.yaml pnpm-lock.yaml
+          git diff --exit-code -- package.json apps/api/package.json apps/web/package.json pnpm-workspace.yaml pnpm-lock.yaml
+
+      - name: Install Chromium for web checks
+        run: |
+          test "$(pnpm --filter @cryptoexchange/web exec playwright --version)" = 'Version 1.65.2'
+          pnpm --filter @cryptoexchange/web exec playwright install --with-deps --only-shell chromium
 
       - name: Run quality gates
         run: pnpm check

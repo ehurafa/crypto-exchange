@@ -120,3 +120,9 @@ Ver relatório “Tarefa 3.2 — navegador real e ciclo de vida web — 2026-12-
 Ver relatório “Tarefa 4.1 — qualidade agregada — 2026-12-18”: grafo com 13 comandos reais e builds prévios, zero cache Turbo; positivo API 34/34 e web 6/6. Negativo TS2322 propagado como exit 2, teste compilado impedido e dist/main.js ausente; fonte restaurada em finally. CI ampliado e execução remota continuam pendentes; histórico anterior preservado.
 
 Fechamento 4.1: repetição após restauração 13/13 (13.501s), API 34/34, web 6/6; frozen/hash e OpenSpec strict aprovados. Progresso 8/12, pendências 4.2/4.3/5.1/5.2. Nove arquivos para revisão do microincremento, sem commit.
+
+## Tarefa 4.2 — CI ampliado — 2026-12-18
+
+Ver relatório “Tarefa 4.2 — preparação local do CI ampliado — 2026-12-18”: workflow prepara Chromium pelo Playwright fixado, preservando SHAs, runtime, bootstrap, frozen, peers, permissões e timeout. YAML/blocos Bash inspecionados; reprodução local distingue comandos executados de bootstrap omitido e instalação em dry-run. CI remoto continua pendente da tarefa 4.3; nenhum novo resultado de segurança ou execução GitHub alegado.
+
+Fechamento local 4.2: versões/guards/frozen/dry-run aprovados; pnpm check 13/13, API 34/34, web 6/6, zero cache (14.226s). Lockfile intacto; OpenSpec strict e diff check aprovados; inventário de processos dos apps vazio. Progresso 9/12; runner limpo e CI remoto ainda não comprovados.

@@ -173,7 +173,7 @@ O formato da raiz mantém os 13 arquivos explícitos; os apps delimitam manifest
 
 ## CI de verificação
 
-O agregado ampliado foi validado localmente na tarefa 4.1 de Application Foundation. O workflow existente ainda não prepara Chromium/dependências de sistema: sua adaptação pertence à tarefa 4.2, não executada neste incremento. Os runs históricos abaixo pertencem à Workspace Foundation e não comprovam CI dos apps.
+O agregado ampliado foi validado localmente na tarefa 4.1 de Application Foundation. A tarefa 4.2 prepara o workflow para instalar Chromium Headless Shell e dependências de sistema via Playwright 1.65.2, depois do frozen e antes de pnpm check. Usa `pnpm --filter @cryptoexchange/web exec playwright install --with-deps --only-shell chromium`, conferindo a versão antes da instalação; a revisão do browser acompanha o pacote fixado. A instalação administrativa destina-se ao runner efêmero. Não exige nova Action, cache ou Docker. Os runs históricos abaixo pertencem à Workspace Foundation e não comprovam CI dos apps; a execução remota do workflow ampliado permanece pendente da tarefa 4.3.
 
 O workflow [Workspace checks](.github/workflows/ci.yml) executará em pull_request e push em main. Um job checks usa ubuntu-24.04 hospedado e timeout de 10 minutos para checkout, seleção de Node 24.24.0, conferência de Corepack 0.37.0, bootstrap de pnpm 11.13.0, instalação frozen estrita e pnpm check. Falhas de versões, instalação ou qualidade encerram o job sem ignorar erros. O runner fornece PATH pelo setup-node; não há caminho absoluto da máquina local.
 

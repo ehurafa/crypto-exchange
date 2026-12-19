@@ -1,6 +1,12 @@
 # Estado da sessão
 
-Atualização: 2026-12-18, America/Sao_Paulo. Tarefa 4.1 implementada e verificada localmente; progresso 8/12; tarefa 3.2 registrada no commit 7be04e0. Branch feat/application-foundation. Sem autorização de staging/commit deste incremento, push ou tarefa 4.2.
+Atualização: 2026-12-18, America/Sao_Paulo. Tarefa 4.1 registrada no commit aba3fa6; tarefa 4.2 preparada e validada localmente, progresso 9/12. Branch feat/application-foundation. Sem autorização de staging/commit deste incremento, push ou execução remota.
+
+## Tarefa 4.2 — CI ampliado — 2026-12-18
+
+Usuário autorizou preparação local após micro-commit aba3fa6ffb7a1ad0a1b9ed306c7fce57ff4b9851. Workflow preserva Actions por SHA, Node 24.24.0/Corepack 0.37.0/pnpm 11.13.0, permissões contents:read, bootstrap e frozen estrito. Acrescenta conferência Playwright 1.65.2 e instalação de Chromium Headless Shell com dependências no runner, além de NEXT_TELEMETRY_DISABLED e proteção dos manifests dos apps no diff após frozen. Timeout mantido em 10 minutos, sem evidência que justifique ampliá-lo.
+
+Resultado: frozen e guards aprovados; pnpm check 13/13, API 34/34 e web 6/6, zero cache, 14.226s; OpenSpec strict aprovado e nenhum processo dos apps remanescente no inventário /proc. Verificações e limites no relatório: parser YAML e bash -n não equivalem a GitHub Actions. Localmente, bootstrap global existente não é reinstalado e instalação de sistema/browser é apenas dry-run; testes usam browser previamente preparado. Nenhuma atualização global, nova dependência, Docker, credencial, push ou CI remoto. Tarefa 4.3 continua dependente de publicação autorizada. Próximo micro-commit candidato: ci(workspace): prepare application quality checks. Histórico preservado abaixo.
 
 ## Tarefa 4.1 — qualidade agregada — 2026-12-18
 
