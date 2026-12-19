@@ -8,9 +8,11 @@
   "scripts": {
     "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.json",
     "start": "node dist/main.js",
-    "test": "pnpm build && vitest run",
+    "test": "pnpm build && pnpm test:compiled",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "lint": "eslint src test vitest.config.mjs"
+    "lint": "eslint src test vitest.config.mjs",
+    "test:compiled": "vitest run",
+    "format:check": "prettier --check package.json tsconfig.json vitest.config.mjs \"src/**/*.ts\" \"test/**/*.mjs\""
   },
   "dependencies": {
     "@nestjs/common": "12.6.3",

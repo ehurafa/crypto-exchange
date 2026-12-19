@@ -98,9 +98,9 @@ pnpm --filter @cryptoexchange/api test
 API_HOST=127.0.0.1 API_PORT=3001 LOG_LEVEL=info NODE_ENV=development pnpm --filter @cryptoexchange/api start
 ```
 
-`test` limpa e recompila `dist` antes da suíte; `start` executa o build atual. A tarefa 2.3 implementa eventos JSON e hooks SIGTERM/SIGINT. O agregado `pnpm check` ainda não inclui tarefas da API; execute também os scripts test, typecheck e lint da API até a integração da tarefa 4.1.
+`test` limpa e recompila `dist` antes da suíte; `start` executa o build atual. A tarefa 2.3 implementa eventos JSON e hooks SIGTERM/SIGINT. O agregado `pnpm check` inclui os gates da API e da web, conforme a seção de orquestração local.
 
-A revisão e adequação da tarefa 2.2 foram autorizadas em 16/12. Implementação verificada localmente; integração e commit continuam pendentes.
+A revisão e adequação da tarefa 2.2 foram autorizadas em 16/12. Implementação verificada localmente e incluída no checkpoint 693d0dc; integração à main permanece pendente.
 
 `GET /health` responde HTTP 200 com o JSON exato `{"status":"ok"}`. É somente liveness: não consulta banco ou mercado e não declara readiness financeira. O teste usa @nestjs/testing e Supertest com container Nest real e HTTP em loopback, timeout de resposta/deadline, sem mocks ou serviços externos. Também confere metadados de injeção e rejeição do controller sem provider.
 
@@ -163,13 +163,17 @@ Esses comandos são verificações locais de qualidade (quality gates), agregada
 
 ## Orquestração local
 
-Após preparar o runtime/Corepack, execute `pnpm check`. O comando `turbo run lint typecheck format:check` agenda três tarefas reais da raiz, registradas como //#lint, //#typecheck e //#format:check em turbo.json. Elas executam os scripts existentes e podem rodar em paralelo. check não é registrado como tarefa, evitando recursão. Os pacotes web/API já existem, mas seus gates ainda são executados separadamente; não há dependências artificiais entre as verificações da raiz.
+Após preparar o runtime/Corepack e o Chromium com suas dependências de sistema (procedimento acima), execute `pnpm check`. O comando `turbo run lint typecheck format:check test:compiled smoke` executa 13 tarefas reais: lint/tipos/formato da raiz e de cada app (9), dois builds, testes compilados da API e smoke completo da web. As três tarefas da raiz continuam registradas como //#lint, //#typecheck e //#format:check. check não é uma tarefa Turbo, evitando recursão.
 
-Cada tarefa da raiz usa cache:false: toda execução refaz as verificações, sem reutilizar resultados locais ou remotos. Logs/metadados em `.turbo` podem existir e são ignorados pelo Git; não equivalem a reutilização de resultados. Uma falha de componente produz exit diferente de zero no agregado; outras tarefas concorrentes podem ser interrompidas. O grafo pode ser inspecionado com `pnpm exec turbo run lint typecheck format:check --dry=json`, que não substitui execução real.
+`test:compiled` depende do build da API; `smoke` e typecheck da web dependem do build web, que gera os tipos Next. Cada build executa uma vez no grafo. Os scripts `pnpm --filter @cryptoexchange/api test` e `pnpm --filter @cryptoexchange/web test` continuam construindo antes de testar quando usados isoladamente. `test:compiled` e `smoke` são etapas internas sobre saída existente: executá-los diretamente sem rebuild pode testar artefatos antigos; prefira check ou test.
 
-O conjunto explícito de format/format:check inclui `turbo.json`, `.github/workflows/ci.yml` e `CONTRIBUTING.md` (13 arquivos). O agregado ainda não inclui testes/build da API; os scripts próprios são executados diretamente até a tarefa 4.1. Cache futuro exigirá análise de inputs, ambiente, outputs e invalidação; testes de banco/rede não herdam cache automaticamente.
+Todas as tarefas usam cache:false. Logs/metadados em `.turbo` são ignorados e não equivalem à reutilização de resultados. Isso não desativa caches internos das ferramentas, como Next. NEXT_TELEMETRY_DISABLED pode atravessar o ambiente estrito do Turbo para o build. Uma falha produz exit não zero no agregado; tarefas concorrentes podem ser interrompidas. Inspecione o grafo com `pnpm exec turbo run lint typecheck format:check test:compiled smoke --dry=json`: entradas NONEXISTENT representam scripts ausentes no outro pacote e não são tarefas executadas. O dry-run não substitui testes reais.
+
+O formato da raiz mantém os 13 arquivos explícitos; os apps delimitam manifests, configurações, fontes e testes próprios. Não se incluem dist, .next ou documentos históricos em formatação ampla. O agregado apenas verifica formato, sem escrita. Cache futuro exige análise própria de inputs, ambiente, outputs e invalidação.
 
 ## CI de verificação
+
+O agregado ampliado foi validado localmente na tarefa 4.1 de Application Foundation. O workflow existente ainda não prepara Chromium/dependências de sistema: sua adaptação pertence à tarefa 4.2, não executada neste incremento. Os runs históricos abaixo pertencem à Workspace Foundation e não comprovam CI dos apps.
 
 O workflow [Workspace checks](.github/workflows/ci.yml) executará em pull_request e push em main. Um job checks usa ubuntu-24.04 hospedado e timeout de 10 minutos para checkout, seleção de Node 24.24.0, conferência de Corepack 0.37.0, bootstrap de pnpm 11.13.0, instalação frozen estrita e pnpm check. Falhas de versões, instalação ou qualidade encerram o job sem ignorar erros. O runner fornece PATH pelo setup-node; não há caminho absoluto da máquina local.
 

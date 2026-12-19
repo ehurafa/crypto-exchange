@@ -114,3 +114,9 @@ Preparação desbloqueada em 17/12: após instalação pelo usuário, dry-run of
 ## Tarefa 3.2 — navegador e ciclo de vida — 2026-12-18
 
 Ver relatório “Tarefa 3.2 — navegador real e ciclo de vida web — 2026-12-18”: seis testes aprovados após rebuild, Chromium em dois viewports, semântica/idioma, teclado sem controles, sinais 143/130 sem SIGKILL, porta reutilizada e ocupada rejeitada. Negativo no layout com idioma en falhou 2/2; restauração e suíte 6/6 positivas. Tentativa negativa só no HTML gerado não reproduziu defeito, registrada sem contar como sucesso. Progresso 7/12; CI/agregado e acessibilidade integral não comprovados.
+
+## Tarefa 4.1 — qualidade agregada — 2026-12-18
+
+Ver relatório “Tarefa 4.1 — qualidade agregada — 2026-12-18”: grafo com 13 comandos reais e builds prévios, zero cache Turbo; positivo API 34/34 e web 6/6. Negativo TS2322 propagado como exit 2, teste compilado impedido e dist/main.js ausente; fonte restaurada em finally. CI ampliado e execução remota continuam pendentes; histórico anterior preservado.
+
+Fechamento 4.1: repetição após restauração 13/13 (13.501s), API 34/34, web 6/6; frozen/hash e OpenSpec strict aprovados. Progresso 8/12, pendências 4.2/4.3/5.1/5.2. Nove arquivos para revisão do microincremento, sem commit.

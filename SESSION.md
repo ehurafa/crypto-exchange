@@ -1,6 +1,12 @@
 # Estado da sessão
 
-Atualização: 2026-12-18, America/Sao_Paulo. Tarefa 3.2 implementada e verificada localmente; progresso 7/12. Incremento de testes web pronto para revisão humana; sem autorização de commit deste incremento, push ou tarefa 4.1.
+Atualização: 2026-12-18, America/Sao_Paulo. Tarefa 4.1 implementada e verificada localmente; progresso 8/12; tarefa 3.2 registrada no commit 7be04e0. Branch feat/application-foundation. Sem autorização de staging/commit deste incremento, push ou tarefa 4.2.
+
+## Tarefa 4.1 — qualidade agregada — 2026-12-18
+
+Continuação autorizada após 7be04e052c101b501c482a0846d7397dde71bbdc. Root check agora agenda 13 tarefas reais sem cache Turbo: gates estáticos da raiz/apps, builds e testes. Dependências garantem build API antes de test:compiled e build web antes de smoke/typecheck. Scripts test isolados preservam rebuild. Formato API delimitado adicionado; nenhuma dependência, lockfile, fonte de produto ou workflow alterado.
+
+Primeiro positivo: 13/13, API 34/34, web 6/6. Negativo temporário export const qualityGateProbe: string = 123 em main.ts: TS2322, agregado exit 2, testes API não iniciados, dist/main.js ausente; fonte restaurada byte a byte em finally. Repetição após restauração: 13/13 gates, API 34/34, web 6/6, zero cache. Frozen e OpenSpec strict aprovados. Evidências e fechamento no relatório/índice. Compatibilidade local não comprova execução remota; CI precisa preparar browser na tarefa 4.2, ainda não iniciada. Próximo micro-commit candidato: chore(workspace): aggregate application quality gates; exige revisão e autorização explícita. Histórico abaixo preservado.
 
 ## Tarefa 3.2 — navegador e ciclo de vida web — 2026-12-18
 
