@@ -1,6 +1,14 @@
 # Estado da sessão
 
-Atualização: 2026-12-18, America/Sao_Paulo. Tarefa 4.1 registrada no commit aba3fa6; tarefa 4.2 preparada e validada localmente, progresso 9/12. Branch feat/application-foundation. Sem autorização de staging/commit deste incremento, push ou execução remota.
+Atualização: 2026-12-19, America/Sao_Paulo. Tarefa 4.3 verificada remotamente; progresso 10/12. Branch feat/application-foundation publicada em b6ede74, PR #2 aberto em rascunho, sem merge. Evidências documentais deste incremento aguardam revisão e autorização de commit; 5.1/5.2 não iniciadas.
+
+## Tarefa 4.3 — publicação e CI remoto — 2026-12-19
+
+Publicação e acompanhamento autorizados pelo usuário após commit b6ede74e9a376e276529571be31ff6cc80016dd9. Push inicial HTTPS falhou por ausência de credential helper; repetição usou autenticação existente do gh somente no comando, sem configurar credenciais persistentes. Branch publicada com upstream; PR #2 criado em rascunho para disparar pull_request. Main preservada.
+
+Run 50416619141, job 155556160346: success, 13/13 tarefas, zero cache, API 34/34 e web 6/6. Head b6ede74, base 8236e34; checkout remoto executou merge de teste b35399d06345740457c70a2f512d0ad4d326687e. Bootstrap Node 24.24.0/Corepack 0.37.0/pnpm 11.13.0, frozen estrito e instalação Chromium 159.0.8154.6 comprovados no Ubuntu hospedado. Run ocorreu em 18/12, 21:15–21:16 de São Paulo; verificação final retomada em 19/12 após limite de uso interromper a revisão automática das consultas. Esse bloqueio não indicava falha do CI ou ação insegura.
+
+Evidências e links no relatório/índice. Sem experimento negativo remoto, merge, sync/archive ou implementação adicional. Próximo passo: revisar e autorizar micro-commit das evidências, antes da revisão integrada 5.1. Autorizações já executadas não autorizam novo push ou merge automaticamente; nenhum novo commit executado neste registro. Histórico abaixo preservado.
 
 ## Tarefa 4.2 — CI ampliado — 2026-12-18
 

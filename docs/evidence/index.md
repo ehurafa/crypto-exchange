@@ -126,3 +126,7 @@ Fechamento 4.1: repetição após restauração 13/13 (13.501s), API 34/34, web 
 Ver relatório “Tarefa 4.2 — preparação local do CI ampliado — 2026-12-18”: workflow prepara Chromium pelo Playwright fixado, preservando SHAs, runtime, bootstrap, frozen, peers, permissões e timeout. YAML/blocos Bash inspecionados; reprodução local distingue comandos executados de bootstrap omitido e instalação em dry-run. CI remoto continua pendente da tarefa 4.3; nenhum novo resultado de segurança ou execução GitHub alegado.
 
 Fechamento local 4.2: versões/guards/frozen/dry-run aprovados; pnpm check 13/13, API 34/34, web 6/6, zero cache (14.226s). Lockfile intacto; OpenSpec strict e diff check aprovados; inventário de processos dos apps vazio. Progresso 9/12; runner limpo e CI remoto ainda não comprovados.
+
+## Tarefa 4.3 — CI remoto aprovado — 2026-12-19
+
+Ver relatório “Tarefa 4.3 — CI remoto por SHA — 2026-12-19”. [PR #2](https://github.com/ehurafa/crypto-exchange/pull/2) em rascunho; [run 50416619141](https://github.com/ehurafa/crypto-exchange/actions/runs/50416619141) success. Head b6ede74e9a376e276529571be31ff6cc80016dd9, base 8236e34; checkout testou merge temporário b35399d06345740457c70a2f512d0ad4d326687e, sem merge na main. Bootstrap/frozen/browser reais no runner, 13/13 tarefas e zero cache, API 34/34, web 6/6. Job 81s, agregado 21.489s. Progresso 10/12; revisão integrada e entrega ainda pendentes. Resumo durável preservado no relatório; logs brutos permanecem no GitHub, não arquivados integralmente no repositório.
