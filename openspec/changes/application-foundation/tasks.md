@@ -26,8 +26,8 @@ Planejamento para revisão, sem autorização de implementação. Todos os itens
 
 ## 5. Revisão integrada
 
-- [ ] 5.1 Conferir checkout limpo e matriz requisito/cenário → evidência; depende 4.3; arquivos = relatório/índice/SESSION/README conforme autorização; verificar frozen, pnpm check, builds/start/shutdown, strict OpenSpec, diff, fronteiras de imports, ausência de secrets/fixtures e preservação das decisões financeiras. Registrar limitações reais, inclusive advisories/ambiente e nenhuma garantia de banco ou domínio financeiro.
-- [ ] 5.2 Preparar entrega para revisão humana; depende 5.1; arquivos = SESSION/relatório/índice; verificar inventário exato, requisitos atendidos, pendências por etapa e critérios de DoD, propor mensagem de commit e próxima autorização sem executar Git. Checkbox representa preparação verificável, não aprovação humana simulada.
+- [x] 5.1 Conferir checkout limpo e matriz requisito/cenário → evidência; depende 4.3; arquivos = relatório/índice/SESSION/README conforme autorização; verificar frozen, pnpm check, builds/start/shutdown, strict OpenSpec, diff, fronteiras de imports, ausência de secrets/fixtures e preservação das decisões financeiras. Registrar limitações reais, inclusive advisories/ambiente e nenhuma garantia de banco ou domínio financeiro.
+- [x] 5.2 Preparar entrega para revisão humana; depende 5.1; arquivos = SESSION/relatório/índice; verificar inventário exato, requisitos atendidos, pendências por etapa e critérios de DoD, propor mensagem de commit e próxima autorização sem executar Git. Checkbox representa preparação verificável, não aprovação humana simulada.
 
 ## Workflow follow-up
 

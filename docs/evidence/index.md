@@ -130,3 +130,7 @@ Fechamento local 4.2: versões/guards/frozen/dry-run aprovados; pnpm check 13/13
 ## Tarefa 4.3 — CI remoto aprovado — 2026-12-19
 
 Ver relatório “Tarefa 4.3 — CI remoto por SHA — 2026-12-19”. [PR #2](https://github.com/ehurafa/crypto-exchange/pull/2) em rascunho; [run 50416619141](https://github.com/ehurafa/crypto-exchange/actions/runs/50416619141) success. Head b6ede74e9a376e276529571be31ff6cc80016dd9, base 8236e34; checkout testou merge temporário b35399d06345740457c70a2f512d0ad4d326687e, sem merge na main. Bootstrap/frozen/browser reais no runner, 13/13 tarefas e zero cache, API 34/34, web 6/6. Job 81s, agregado 21.489s. Progresso 10/12; revisão integrada e entrega ainda pendentes. Resumo durável preservado no relatório; logs brutos permanecem no GitHub, não arquivados integralmente no repositório.
+
+## Revisão integrada e entrega — 2026-12-19
+
+Ver relatório “Revisão integrada e entrega — tarefas 5.1/5.2 — 2026-12-19”: matriz dos sete requisitos/15 cenários da mudança, checkout inicialmente limpo em 61e6140, frozen/hash preservados, pnpm check 13/13 (13.912s), API 34/34 e web 6/6, strict aprovado. Imports, inventário de fixtures/segredos e decisões financeiras conferidos com limites explícitos; sem nova auditoria de advisories. Preparação técnica 12/12 não equivale a revisão humana, merge, archive ou release. CI remoto permanece associado a b6ede74/merge de teste b35399d; futuro head exige nova verificação.

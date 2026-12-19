@@ -2259,3 +2259,47 @@ Job iniciado 2026-12-19T00:15:18Z e concluído 00:16:39Z: 81 segundos, correspon
 - pnpm check: 13 successful/13 total, 0 cached, 21.489s. API: cinco arquivos e 34 testes aprovados. Web: seis testes, seis aprovados, zero falhas; Chromium nos viewports 1280x800 e 375x812, zero controles/requisições externas/erros de página observados. Builds e gates estáticos incluídos no agregado aprovado.
 
 Limites: uma execução positiva da combinação head/base descrita; não prova outros SHAs, SOs, carga, segurança integral ou funcionalidades financeiras. Nenhum defeito remoto deliberado foi introduzido; negativo local pertence à evidência 4.1. Timeout de 10 minutos suficiente nesta execução, não garantia de latência futura. Resultado não conclui revisão integrada, merge, release ou arquivamento. Somente 4.3 marcada, progresso 10/12; 5.1/5.2 pendentes. Quatro arquivos documentais alterados (SESSION, Tasks, relatório e índice), sem novo staging/commit/push após a publicação de b6ede74.
+
+## Revisão integrada e entrega — tarefas 5.1/5.2 — 2026-12-19
+
+Autorização explícita após usuário solicitar preparação para main. Checkout local iniciou limpo no commit 61e6140aa142039e45105ac87e53c7bf8c4c46cb, branch feat/application-foundation, um commit documental à frente do remoto b6ede74. Não criado checkout adicional nem reproduzida instalação do zero: node_modules e browser existentes. CI 50416619141 permanece a evidência do runner efêmero e do merge temporário b35399d; não se atribui esse resultado remoto a 61e6140 ou ao futuro commit desta revisão.
+
+### Matriz requisito/cenário → evidência
+
+Seis requisitos novos/12 cenários de application-runtime e um requisito modificado/3 cenários de workspace-tooling: sete requisitos e 15 cenários nesta mudança, sem somar como novos os cenários históricos preservados.
+
+| Requisito                | Cenário                          | Evidência e limite                                                                                                                     |
+| ------------------------ | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Aplicações independentes | Inicialização sem infraestrutura | API bootstrap/lifecycle e web smoke/lifecycle iniciam processos reais sem Docker/banco; builds no agregado                             |
+| Aplicações independentes | API indisponível                 | Web smoke e browser não iniciam API; fonte web sem fetch e browser sem requests a outra origem                                         |
+| Página acessível         | Acesso à raiz                    | smoke.test.mjs e browser.test.mjs: HTTP 200, identidade e aviso de simulação                                                           |
+| Página acessível         | Navegação sem apontador          | Chromium em dois viewports: idioma, main, heading, Tab/Shift+Tab; nenhum controle existente; não é auditoria WCAG integral             |
+| Configuração validada    | Configuração inválida            | config.test.mjs, bootstrap.test.mjs e lifecycle.test.mjs: porta/nível rejeitados, sem tentativa de listen e sem sentinelas             |
+| Configuração validada    | Configuração local documentada   | config.test.mjs defaults e bootstrap/processos reais; README descreve variáveis operacionais                                           |
+| Liveness                 | Processo atendendo               | health.test.mjs: container Nest/DI/metadados reais, HTTP 200 e corpo exato; lifecycle exercita processo                                |
+| Liveness                 | Processo parado                  | API lifecycle: saída do processo e rebind do listener; web lifecycle também rejeita fetch após término; não prova readiness financeira |
+| Diagnóstico seguro       | Inicialização registrada         | logging/lifecycle: JSON parseável, campos permitidos, níveis e API_READY                                                               |
+| Diagnóstico seguro       | Dados sensíveis recebidos        | lifecycle: sentinelas em headers/query/body/ambiente ausentes na saída; não é prova universal contra vazamentos                        |
+| Encerramento             | Encerramento solicitado          | lifecycle API/web: SIGTERM e SIGINT, saída sem SIGKILL, rebind e nova instância                                                        |
+| Encerramento             | Falha de inicialização           | porta ocupada rejeitada sem READY; proprietário preservado e cleanup dos processos                                                     |
+| Agregado                 | Grafo inicial sem apps           | Evidências históricas da Workspace Foundation/root 3 tarefas preservadas; cenário não reexecutado removendo apps atuais                |
+| Agregado                 | Falha de uma tarefa              | Negativo local 4.1 TS2322: exit 2, teste compilado impedido, restauração e positivo; sem novo defeito remoto                           |
+| Agregado                 | Apps reais                       | pnpm check local e run remoto 4.3: 13 tarefas, builds prévios, 34 testes API e 6 web, zero cache Turbo                                 |
+
+### Verificações desta revisão
+
+Runtime aprovado Node 24.24.0/Corepack 0.37.0/pnpm 11.13.0 preservado. `CI=true NEXT_TELEMETRY_DISABLED=1 pnpm install --frozen-lockfile --strict-peer-dependencies`: exit 0, already up to date, 291ms. `CI=true NEXT_TELEMETRY_DISABLED=1 pnpm check`: exit 0, 13/13 tarefas, zero cache, 13.912s; API cinco arquivos/34 testes aprovados e web 6/6. Inclui builds, start real, HTTP, Chromium, sinais e liberação de porta; não repetir comandos isolados equivalentes sem motivo. Lockfile SHA-256 ec9ea461f981e168e8b52c410945fea27c761bfaae924140f2e4103effbf8907 preservado. OpenSpec strict da mudança e Main Spec aprovados. Inventário /proc por cwd dos apps: nenhum node/next/chrome remanescente. Working tree ainda limpa após essas verificações, antes da documentação desta revisão.
+
+Revisão das fontes e imports: API limitada a Nest, Zod, reflect-metadata e módulos internos; web a React/Next/CSS local. Sem imports cruzados entre apps, ORM, modelos Prisma, entidades financeiras, chamadas de mercado ou domínio financeiro artificial. Number é usado para porta operacional, não dinheiro. Logger allowlist e validação de ambiente preservados. Comparação com origin/main não encontrou alterações em docs/discovery, docs/finance, AGENTS, PRD, ROADMAP ou Main Specs. As 25 decisões permanecem preservadas; nenhuma regra financeira implementada ou testada por esta Foundation.
+
+Inventário Git não encontrou .env, dist, .next, coverage, test-results, playwright-report, fixture ou tmp versionados. Busca limitada por cabeçalhos de chaves privadas, tokens GitHub e identificadores AWS não encontrou correspondências; isso não equivale a scanner completo ou garantia de ausência de qualquer segredo. Sentinelas FAKE dos testes são deliberadas e permanecem como casos de teste, não credenciais ou defeitos temporários. Nenhuma fixture negativa da tarefa 4.1 persistiu.
+
+### Limitações, DoD e entrega
+
+Nenhum bloqueador novo encontrado no recorte aprovado. Histórico de falso negativo no-html-link-for-pages permanece documentado, com alternativa no-sync-scripts aprovada; não declarar correção dessa regra. Último audit de dependências registrado na preparação Playwright (17/12) reportou zero advisories em 405 itens; nenhuma nova consulta de advisories foi realizada nesta revisão. Resultados históricos de Node/Corepack e Actions não constituem monitoramento contínuo nem auditoria completa de ferramentas globais, browser e SO. Não há garantia financeira, banco, autenticação, multibrowser, WCAG integral, drenagem de requests longos ou teste de falha interna de cleanup. Docker/WSL e licenciamento de mercado são pendências independentes.
+
+DoD técnico revisado: comportamento rastreável, testes relevantes, qualidade estática, documentação/evidências e limites explícitos. Aprovação humana final e integração continuam pendentes; checkbox 5.2 indica preparação da entrega, não aceite humano simulado. ROADMAP/overview e seções históricas de CONTRIBUTING preservam o contexto da baseline/Workspace; SESSION e este relatório descrevem a execução atual. Não alterar esses documentos fora do inventário autorizado nem anunciar release v0.1.0: HTTP Contract, Persistence e Design System ainda pendentes.
+
+Inventário deste fechamento: README.md, SESSION.md, docs/toolchain/validation-report.md, docs/evidence/index.md e openspec/changes/application-foundation/tasks.md. Somente documentação/checklist; código, testes, workflow, dependências, lockfile, Proposal, Specs, Design e arquivo histórico preservados. Progresso técnico 12/12, implementação preparada para revisão humana. Main Specs ainda não sincronizadas; mudança ainda ativa, sem archive.
+
+Próxima sequência recomendada: revisão humana → commit documental autorizado `docs(foundation): complete integrated application review` → sincronização/arquivamento OpenSpec sob autorização própria e commit correspondente → publicação do head final e nova conferência de CI → retirar PR do rascunho e merge somente quando autorizado. O squash é candidato conforme governança; os micro-commits seguem disponíveis na branch preservada. Não publicar ou integrar automaticamente por este relatório.

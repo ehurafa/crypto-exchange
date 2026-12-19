@@ -190,3 +190,7 @@ A instalação frozen e as verificações integradas foram repetidas em cópia l
 O launcher standalone antigo continua fora da estratégia aprovada: Corepack resolve operacionalmente o runtime do pnpm e o PATH precisa ser preparado em novos terminais. Docker segue pendência independente. Nenhuma aplicação, build de produto ou funcionalidade financeira foi implementada.
 
 Revisão humana aprovada e 12/12 tarefas concluídas. A [spec principal workspace-tooling](openspec/specs/workspace-tooling/spec.md) consolida oito requisitos e 16 cenários; a [mudança histórica](openspec/changes/archive/2026-12-05-workspace-foundation/proposal.md) preserva os cinco artefatos. Não há mudança ativa. Commit/publicação deste encerramento, CI do SHA final, revisão e merge permanecem pendentes; arquivamento não integra a branch à main.
+
+## Entrega da Application Foundation
+
+Revisão integrada local concluída em 19/12/2026: 12/12 tarefas técnicas, com sete requisitos e 15 cenários rastreados no relatório de validação. API e web mínimas verificadas; nenhuma funcionalidade financeira implementada. PR #2 em rascunho, sem integração à main; sincronização/arquivamento OpenSpec e revisão humana final pendentes. O CI aprovado do head b6ede74 não substitui a verificação do head final antes do merge. HTTP Contract, Persistence e Design System permanecem próximas Foundations; esta entrega não conclui v0.1.0.

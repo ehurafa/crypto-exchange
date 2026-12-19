@@ -1,6 +1,12 @@
 # Estado da sessão
 
-Atualização: 2026-12-19, America/Sao_Paulo. Tarefa 4.3 verificada remotamente; progresso 10/12. Branch feat/application-foundation publicada em b6ede74, PR #2 aberto em rascunho, sem merge. Evidências documentais deste incremento aguardam revisão e autorização de commit; 5.1/5.2 não iniciadas.
+Atualização: 2026-12-19, America/Sao_Paulo. Revisão integrada 5.1 e preparação da entrega 5.2 concluídas: 12/12 tarefas técnicas. Aguardando revisão humana final; Application Foundation não integrada nem arquivada. Branch feat/application-foundation, HEAD 61e6140, um commit local à frente do remoto b6ede74 antes deste fechamento documental.
+
+## Revisão integrada e entrega — 2026-12-19
+
+Usuário autorizou 5.1/5.2 para preparar integração à main. Checkout inicialmente limpo; frozen, pnpm check 13/13 (13.912s), API 34/34, web 6/6, OpenSpec strict e inventário de processos aprovados. Matriz sete requisitos/15 cenários registrada no relatório. Decisões financeiras e código preservados; somente cinco documentos/checklist alterados. Limites de segurança, acessibilidade e evidências históricas explícitos, sem nova auditoria ou garantia financeira.
+
+PR #2 permanece em rascunho; CI aprovado refere-se a b6ede74/merge temporário b35399d. Não presumir cobertura remota do futuro head documental. Próximo passo: revisar e autorizar commit docs(foundation): complete integrated application review. Depois solicitar sync/archive OpenSpec, publicação do head final/CI e merge em etapas autorizadas. Nenhum staging, commit, push, edição de PR, sync, archive ou merge autorizado por esta revisão. HTTP Contract/Persistence/Design System e release v0.1.0 continuam pendentes. Histórico abaixo preservado.
 
 ## Tarefa 4.3 — publicação e CI remoto — 2026-12-19
 
