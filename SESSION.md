@@ -1,6 +1,14 @@
 # Estado da sessão
 
-Atualização: 2026-12-19, America/Sao_Paulo. Revisão integrada 5.1 e preparação da entrega 5.2 concluídas: 12/12 tarefas técnicas. Aguardando revisão humana final; Application Foundation não integrada nem arquivada. Branch feat/application-foundation, HEAD 61e6140, um commit local à frente do remoto b6ede74 antes deste fechamento documental.
+Atualização: 2026-12-19, America/Sao_Paulo. Application Foundation verificada, sincronizada e arquivada após autorização humana; 12/12 tarefas, nenhuma mudança ativa. Ainda não integrada à main. Branch feat/application-foundation, HEAD eca2f5f; encerramento local aguarda revisão e commit autorizado.
+
+## Encerramento OpenSpec — 2026-12-19
+
+Usuário autorizou sync/archive após revisão integrada e commit eca2f5fa49601fb33c3cd8009afa6e22a79afbcf. Criada Main Spec application-runtime (6 requisitos/12 cenários); workspace-tooling ampliada somente no requisito agregado (8 requisitos/17 cenários). Total das Main Specs: 14 requisitos/29 cenários. Purpose existente e blocos alheios ao delta preservados. As duas specs passaram strict.
+
+Seis arquivos da mudança movidos integralmente para openspec/changes/archive/2026-12-19-application-foundation, incluindo .openspec.yaml e os dois deltas; conteúdo comparado byte a byte ao HEAD. OpenSpec list confirma zero mudanças ativas. Referências documentais atualizadas; arquivos .gitkeep e histórico Workspace preservados. Código/dependências/lockfile/workflow intactos.
+
+PR #2 continua em rascunho; último CI refere-se a b6ede74 e seu merge temporário b35399d. Próximo passo: revisar e autorizar commit chore(openspec): archive application foundation; depois publicação do head final/CI e merge sob autorização própria. Sem staging, commit, push, merge, tag ou próxima Foundation nesta atividade. Arquivamento não equivale a integração nem release v0.1.0.
 
 ## Revisão integrada e entrega — 2026-12-19
 
@@ -174,7 +182,7 @@ As pendências de aprovação da matriz/lint no registro inicial abaixo estão r
 
 ## Application Foundation — tarefa 1.1
 
-A direção arquitetural foi aprovada e a tarefa documental 1.1 foi autorizada separadamente. Matriz completa, fontes oficiais, engines/peers/licenças, consultas de advisories e plano do experimento estão no [Design](openspec/changes/application-foundation/design.md#matriz-documental--tarefa-11-2026-12-06). Progresso: 1/12; as demais tarefas permanecem pendentes. Nenhuma dependência foi instalada e nenhuma aplicação ou experimento foi criado/executado.
+A direção arquitetural foi aprovada e a tarefa documental 1.1 foi autorizada separadamente. Matriz completa, fontes oficiais, engines/peers/licenças, consultas de advisories e plano do experimento estão no [Design](openspec/changes/archive/2026-12-19-application-foundation/design.md#matriz-documental--tarefa-11-2026-12-06). Progresso: 1/12; as demais tarefas permanecem pendentes. Nenhuma dependência foi instalada e nenhuma aplicação ou experimento foi criado/executado.
 
 Candidatas estáveis: Next 16.5.0, React/React DOM 19.3.1, Nest 12.6.3 com Express 5.3.0, Zod 4.6.7, Vitest 5.1.2/Vite 8.4.1 e Supertest 7.3.2. Tipos, dependências obrigatórias e ferramentas condicionais estão discriminados na matriz. Logger JSON nativo do Nest; sem Pino. Node 24.15.0, Corepack 0.34.6, pnpm 11.13.0 e a toolchain existente foram preservados.
 

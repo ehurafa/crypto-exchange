@@ -57,7 +57,7 @@ Fechamento pós-merge (2026-12-05): E-05 registra sincronização local concluí
 
 ## Revisão proporcional de lint — 2026-12-08
 
-[Registro documental](../toolchain/validation-report.md#revisão-proporcional-do-bloqueio-next--2026-12-08) e [Design](../../openspec/changes/application-foundation/design.md): PR upstream relacionado ainda aberto; recomendação B no-sync-scripts depende de aprovação explícita. Nenhuma troca de critério, patch ou teste novo; 1/12 preservado.
+[Registro documental](../toolchain/validation-report.md#revisão-proporcional-do-bloqueio-next--2026-12-08) e [Design](../../openspec/changes/archive/2026-12-19-application-foundation/design.md): PR upstream relacionado ainda aberto; recomendação B no-sync-scripts depende de aprovação explícita. Nenhuma troca de critério, patch ou teste novo; 1/12 preservado.
 
 ## Alternativa B aprovada — 2026-12-08
 
@@ -134,3 +134,7 @@ Ver relatório “Tarefa 4.3 — CI remoto por SHA — 2026-12-19”. [PR #2](ht
 ## Revisão integrada e entrega — 2026-12-19
 
 Ver relatório “Revisão integrada e entrega — tarefas 5.1/5.2 — 2026-12-19”: matriz dos sete requisitos/15 cenários da mudança, checkout inicialmente limpo em 61e6140, frozen/hash preservados, pnpm check 13/13 (13.912s), API 34/34 e web 6/6, strict aprovado. Imports, inventário de fixtures/segredos e decisões financeiras conferidos com limites explícitos; sem nova auditoria de advisories. Preparação técnica 12/12 não equivale a revisão humana, merge, archive ou release. CI remoto permanece associado a b6ede74/merge de teste b35399d; futuro head exige nova verificação.
+
+## Encerramento OpenSpec — Application Foundation — 2026-12-19
+
+Ver relatório “Encerramento OpenSpec — Application Foundation — 2026-12-19”. [Arquivo integral](../../openspec/changes/archive/2026-12-19-application-foundation/proposal.md): seis arquivos preservados byte a byte; 12/12 tarefas. Main Specs application-runtime 6 requisitos/12 cenários e workspace-tooling 8/17, total 14/29; strict aprovado e nenhuma mudança ativa. Sync/archive autorizados, sem integração à main ou release; CI do head final ainda pendente.

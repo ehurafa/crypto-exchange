@@ -40,7 +40,7 @@ O workspace SHALL reservar convenções para aplicações e pacotes compartilhad
 - **THEN** encontra onde aplicações e pacotes entram e como declarar dependências internas sem publicá-las para resolver o workspace.
 
 ### Requirement: Tarefas agregadas verificáveis
-O workspace SHALL oferecer uma verificação agregada que execute lint, checagem de tipos e formatação sobre arquivos reais e propague falhas. Não SHALL anunciar build ou testes de aplicações inexistentes.
+O workspace SHALL oferecer uma verificação agregada que execute lint, checagem de tipos e formatação sobre arquivos reais e propague falhas. Quando aplicações reais existirem, SHALL incluir seus testes e builds pertinentes no agregado. Não SHALL anunciar build ou testes de aplicações inexistentes.
 
 #### Scenario: Execução do grafo inicial
 - **WHEN** a verificação agregada é executada no workspace sem aplicações
@@ -49,6 +49,10 @@ O workspace SHALL oferecer uma verificação agregada que execute lint, checagem
 #### Scenario: Falha de uma tarefa
 - **WHEN** uma verificação componente falha
 - **THEN** o comando agregado termina com código diferente de zero.
+
+#### Scenario: Aplicações reais no workspace
+- **WHEN** web e API mínimas estão presentes e o operador executa a verificação agregada
+- **THEN** lint, tipos, formato, testes pertinentes e builds de ambas são executados, propagando falhas e sem reaproveitar resultados de cache nesta Foundation.
 
 ### Requirement: Verificação estática efetiva
 O workspace SHALL aplicar lint e checagem estrita de tipos a configurações executáveis reais, sem apresentar verificação de conjunto vazio como evidência de qualidade.
