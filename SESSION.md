@@ -1,6 +1,12 @@
 # Estado da sessão
 
-Atualização: 2026-12-19, America/Sao_Paulo. Application Foundation verificada, sincronizada e arquivada após autorização humana; 12/12 tarefas, nenhuma mudança ativa. Ainda não integrada à main. Branch feat/application-foundation, HEAD eca2f5f; encerramento local aguarda revisão e commit autorizado.
+## Application Foundation integrada à main — 2026-12-21
+
+O [PR #2](https://github.com/ehurafa/crypto-exchange/pull/2) foi integrado por squash em `4cf5effa740863ffa38d89d4f07f6a837d458962`. O [CI do PR](https://github.com/ehurafa/crypto-exchange/actions/runs/50656594575) testou o merge temporário `92eb098` do head `b74587f` com a base `8236e34` e aprovou 13/13 tarefas em 21,042 s, sem cache Turbo. O [CI da main](https://github.com/ehurafa/crypto-exchange/actions/runs/50851789662) aprovou o job checks em 1 min 10 s no commit de integração.
+
+Após `git fetch origin main`, a comparação de origin/main com feat/application-foundation confirmou árvores idênticas. A main local avançou de 8236e34 até 4cf5eff por fast-forward. A feature branch preserva os micro-commits em b74587f. O backup main-before-workspace-sync permanece em de95df3. A working tree estava limpa antes do registro documental. As duas specs passaram em `openspec validate --specs --strict` e `openspec list --json` confirmou zero mudanças ativas.
+
+Workspace e Application Foundations concluídas. A Application Foundation foi arquivada com 12/12 tarefas. As specs principais somam 14 requisitos e 29 cenários. Próxima mudança prevista, ainda não iniciada, é a HTTP Contract Foundation. Persistence, Design System e a release v0.1.0 seguem pendentes. Docker/WSL é uma pendência independente. Fechamento documental local aguarda revisão e autorização de commit.
 
 ## Encerramento OpenSpec — 2026-12-19
 

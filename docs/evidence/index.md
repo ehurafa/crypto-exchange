@@ -138,3 +138,7 @@ Ver relatório “Revisão integrada e entrega — tarefas 5.1/5.2 — 2026-12-1
 ## Encerramento OpenSpec — Application Foundation — 2026-12-19
 
 Ver relatório “Encerramento OpenSpec — Application Foundation — 2026-12-19”. [Arquivo integral](../../openspec/changes/archive/2026-12-19-application-foundation/proposal.md): seis arquivos preservados byte a byte; 12/12 tarefas. Main Specs application-runtime 6 requisitos/12 cenários e workspace-tooling 8/17, total 14/29; strict aprovado e nenhuma mudança ativa. Sync/archive autorizados, sem integração à main ou release; CI do head final ainda pendente.
+
+## Integração da Application Foundation — 2026-12-21
+
+[PR #2](https://github.com/ehurafa/crypto-exchange/pull/2) integrado em `4cf5eff`. [CI do PR](https://github.com/ehurafa/crypto-exchange/actions/runs/50656594575) e [CI da main](https://github.com/ehurafa/crypto-exchange/actions/runs/50851789662) aprovados. O relatório registra a comparação das árvores, a sincronização local e a preservação da branch em `b74587f`.

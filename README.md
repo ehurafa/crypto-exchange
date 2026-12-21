@@ -4,7 +4,7 @@ Plataforma planejada de negociação **exclusivamente simulada** de criptoativos
 
 ## Estado real
 
-Product Discovery encerrado: 25 decisões/subdivisões consolidadas. Workspace Foundation integrada. Application Foundation está em implementação incremental: `apps/api` tem bootstrap, configuração validada e liveness `GET /health`; logging JSON, shutdown por sinais e web mínima também foram verificados localmente. Smoke em Chromium e ciclo de vida web também foram verificados localmente. Integração dos gates das aplicações e CI permanecem pendentes. Nenhuma funcionalidade financeira do produto está implementada.
+Product Discovery encerrado com 25 decisões e subdivisões. Workspace Foundation e Application Foundation integradas à main. A API NestJS fornece configuração validada, `GET /health`, logs JSON e encerramento por sinais. A página técnica Next.js funciona sem a API. Ainda não há operações financeiras.
 
 ## Ambiente e instalação do workspace
 
@@ -36,7 +36,7 @@ Esperado: pnpm 11.13.0 pelo shim junto ao Node selecionado; exec usa Node 24.24.
 
 Recuperação desta habilitação, quando os shims não existiam antes: `corepack disable --install-directory "$CRYPTO_NODE_BIN" pnpm`, seguido de `export PATH="$CRYPTO_PATH_BEFORE"` e `hash -r`. O cache pode permanecer. Preserve shims preexistentes em outros ambientes; não remova ferramentas alheias.
 
-A estratégia de CI prevista usa setup-node 24.24.0, confere Corepack 0.37.0 e repete seleção, bootstrap e instalação frozen. O workflow .github/workflows/ci.yml está preparado; CI remoto histórico foi comprovado em 06c9446 com Node 24.15.0/Corepack 0.34.6, após cenário negativo e restauração; Node 24.24.0/Corepack 0.37.0 ainda não foi verificado remotamente; commits documentais posteriores e o estado final precisam de nova execução remota. Evidências locais, bootstrap com cache Corepack vazio e limitações no [relatório de validação](docs/toolchain/validation-report.md).
+O CI verificou Node 24.24.0, Corepack 0.37.0 e pnpm 11.13.0 com instalação frozen. Consulte o [relatório de validação](docs/toolchain/validation-report.md) para reproduzir o ambiente e entender as limitações.
 
 package.json declara a raiz privada e versões diretas exatas das ferramentas. pnpm-workspace.yaml define os padrões apps/* e packages/* e políticas estritas de engines/peers, além de saveExact para futuras inclusões. O lockfile único registra resoluções transitivas e integridades: frozen rejeita divergências em vez de atualizar o grafo silenciosamente. Atualizações deliberadas do grafo precisam de escopo autorizado e revisão do diff.
 
@@ -100,7 +100,7 @@ API_HOST=127.0.0.1 API_PORT=3001 LOG_LEVEL=info NODE_ENV=development pnpm --filt
 
 `test` limpa e recompila `dist` antes da suíte; `start` executa o build atual. A tarefa 2.3 implementa eventos JSON e hooks SIGTERM/SIGINT. O agregado `pnpm check` inclui os gates da API e da web, conforme a seção de orquestração local.
 
-A revisão e adequação da tarefa 2.2 foram autorizadas em 16/12. Implementação verificada localmente e incluída no checkpoint 693d0dc; integração à main permanece pendente.
+A rota foi incluída no checkpoint 693d0dc e integrada à main pelo PR #2.
 
 `GET /health` responde HTTP 200 com o JSON exato `{"status":"ok"}`. É somente liveness: não consulta banco ou mercado e não declara readiness financeira. O teste usa @nestjs/testing e Supertest com container Nest real e HTTP em loopback, timeout de resposta/deadline, sem mocks ou serviços externos. Também confere metadados de injeção e rejeição do controller sem provider.
 
@@ -173,24 +173,24 @@ O formato da raiz mantém os 13 arquivos explícitos; os apps delimitam manifest
 
 ## CI de verificação
 
-O agregado ampliado foi validado localmente na tarefa 4.1 de Application Foundation. A tarefa 4.2 prepara o workflow para instalar Chromium Headless Shell e dependências de sistema via Playwright 1.65.2, depois do frozen e antes de pnpm check. Usa `pnpm --filter @cryptoexchange/web exec playwright install --with-deps --only-shell chromium`, conferindo a versão antes da instalação; a revisão do browser acompanha o pacote fixado. A instalação administrativa destina-se ao runner efêmero. Não exige nova Action, cache ou Docker. Os runs históricos abaixo pertencem à Workspace Foundation e não comprovam CI dos apps; a execução remota do workflow ampliado permanece pendente da tarefa 4.3.
+O agregado ampliado foi validado localmente na tarefa 4.1 de Application Foundation. O workflow está configurado para instalar Chromium Headless Shell e dependências de sistema via Playwright 1.65.2, depois do frozen e antes de pnpm check. Usa `pnpm --filter @cryptoexchange/web exec playwright install --with-deps --only-shell chromium`, conferindo a versão antes da instalação; a revisão do browser acompanha o pacote fixado. A instalação administrativa destina-se ao runner efêmero. Não exige nova Action, cache ou Docker.
 
-O workflow [Workspace checks](.github/workflows/ci.yml) executará em pull_request e push em main. Um job checks usa ubuntu-24.04 hospedado e timeout de 10 minutos para checkout, seleção de Node 24.24.0, conferência de Corepack 0.37.0, bootstrap de pnpm 11.13.0, instalação frozen estrita e pnpm check. Falhas de versões, instalação ou qualidade encerram o job sem ignorar erros. O runner fornece PATH pelo setup-node; não há caminho absoluto da máquina local.
+O workflow [Workspace checks](.github/workflows/ci.yml) executa em pull_request e push em main. Um job checks usa ubuntu-24.04 hospedado e timeout de 10 minutos para checkout, seleção de Node 24.24.0, conferência de Corepack 0.37.0, bootstrap de pnpm 11.13.0, instalação frozen estrita e pnpm check. Falhas de versões, instalação ou qualidade encerram o job sem ignorar erros. O runner fornece PATH pelo setup-node; não há caminho absoluto da máquina local.
 
 Actions checkout/setup-node estão fixadas por SHA; contents:read é a única permissão concedida e checkout não persiste credenciais. Não há pull_request_target, secrets de produto, deploy, cache de CI ou cache de resultados Turbo. Tokens automáticos do provedor são usados pelas Actions conforme seus defaults, sem configurar credenciais pessoais. Ausência ou divergência de Corepack falha; não há instalação global automática nem desativação de assinaturas.
 
 CI (Continuous Integration) verifica alterações com comandos comuns; CD entregaria/publicaria o produto e está fora deste workflow. Workflow é a definição YAML; trigger é o evento; runner é a máquina efêmera; job agrupa steps; step executa shell ou uma action reutilizável. Checkout disponibiliza o código do evento. Bootstrap prepara o gerenciador antes das dependências. SHA fixa o código da Action, enquanto permissões limitam seu token. Exit code diferente de zero reprova os quality gates. O shell Bash explícito aplica erro imediato/pipefail aos passos.
 
-A validação local confere YAML, comandos e paridade; não executa checkout/setup-node no GitHub nem prova o comportamento do runner. Tarefa 4.2 foi comprovada pelos runs 47244844662, 47244987343 e 47454509465 (sucesso, falha de lint e sucesso após restauração). A revisão integrada local partiu de bbace89; posteriormente, o run 47456025392 aprovou o head 0963bbf. O estado final precisará de nova execução remota antes da integração. Nenhum build de aplicação ou teste financeiro é anunciado.
+O [CI final do PR #2](https://github.com/ehurafa/crypto-exchange/actions/runs/50656594575) passou com 13 tarefas e zero resultados reutilizados pelo Turbo. O [CI da main](https://github.com/ehurafa/crypto-exchange/actions/runs/50851789662) também passou após o squash.
 
-## Encerramento OpenSpec
+## Histórico da Workspace Foundation
 
 A instalação frozen e as verificações integradas foram repetidas em cópia limpa do conteúdo versionado de bbace89, com store reutilizado. O relatório contém a matriz dos oito requisitos e 16 cenários, limitações e gates de encerramento. Aprovação do CI em um SHA não valida automaticamente commits posteriores. Revisão humana, publicação autorizada do estado final, nova execução remota, sincronização/arquivamento autorizados e integração são etapas distintas.
 
-O launcher standalone antigo continua fora da estratégia aprovada: Corepack resolve operacionalmente o runtime do pnpm e o PATH precisa ser preparado em novos terminais. Docker segue pendência independente. Nenhuma aplicação, build de produto ou funcionalidade financeira foi implementada.
+O launcher standalone antigo continua fora da estratégia aprovada: Corepack resolve operacionalmente o runtime do pnpm e o PATH precisa ser preparado em novos terminais. Docker segue pendência independente.
 
-Revisão humana aprovada e 12/12 tarefas concluídas. A [spec principal workspace-tooling](openspec/specs/workspace-tooling/spec.md) consolida oito requisitos e 16 cenários; a [mudança histórica](openspec/changes/archive/2026-12-05-workspace-foundation/proposal.md) preserva os cinco artefatos. Não há mudança ativa. Commit/publicação deste encerramento, CI do SHA final, revisão e merge permanecem pendentes; arquivamento não integra a branch à main.
+A Workspace Foundation foi integrada pelo PR #1 em `f652ee0`. A [mudança histórica](openspec/changes/archive/2026-12-05-workspace-foundation/proposal.md) preserva seus cinco artefatos.
 
 ## Entrega da Application Foundation
 
-Revisão integrada local concluída em 19/12/2026: 12/12 tarefas técnicas, com sete requisitos e 15 cenários rastreados no relatório de validação. API e web mínimas verificadas; nenhuma funcionalidade financeira implementada. Encerramento OpenSpec autorizado em 19/12: specs sincronizadas e mudança [arquivada](openspec/changes/archive/2026-12-19-application-foundation/proposal.md), sem mudanças ativas. As Main Specs [application-runtime](openspec/specs/application-runtime/spec.md) e [workspace-tooling](openspec/specs/workspace-tooling/spec.md) totalizam 14 requisitos/29 cenários. PR #2 em rascunho, sem integração à main; revisão do encerramento e publicação final pendentes. O CI aprovado do head b6ede74 não substitui a verificação do head final antes do merge. HTTP Contract, Persistence e Design System permanecem próximas Foundations; esta entrega não conclui v0.1.0.
+Revisão integrada local concluída em 19/12/2026: 12/12 tarefas técnicas, com sete requisitos e 15 cenários rastreados no relatório de validação. API e web mínimas verificadas; nenhuma funcionalidade financeira implementada. Encerramento OpenSpec autorizado em 19/12: specs sincronizadas e mudança [arquivada](openspec/changes/archive/2026-12-19-application-foundation/proposal.md), sem mudanças ativas. As Main Specs [application-runtime](openspec/specs/application-runtime/spec.md) e [workspace-tooling](openspec/specs/workspace-tooling/spec.md) totalizam 14 requisitos/29 cenários. O [PR #2](https://github.com/ehurafa/crypto-exchange/pull/2) foi integrado por squash em `4cf5eff`. HTTP Contract, Persistence e Design System continuam pendentes para a v0.1.0.
