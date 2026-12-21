@@ -9,6 +9,31 @@
     },
     "//#format:check": {
       "cache": false
+    },
+    "lint": {
+      "cache": false
+    },
+    "typecheck": {
+      "cache": false
+    },
+    "format:check": {
+      "cache": false
+    },
+    "build": {
+      "cache": false,
+      "passThroughEnv": ["NEXT_TELEMETRY_DISABLED"]
+    },
+    "test:compiled": {
+      "cache": false,
+      "dependsOn": ["build"]
+    },
+    "smoke": {
+      "cache": false,
+      "dependsOn": ["build"]
+    },
+    "@cryptoexchange/web#typecheck": {
+      "cache": false,
+      "dependsOn": ["build"]
     }
   }
 }

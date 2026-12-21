@@ -1,0 +1,48 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #172b42;
+  background: #f4f7fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 5vw, 4rem);
+}
+
+main {
+  width: min(100%, 44rem);
+  border-top: 0.25rem solid #24685b;
+  padding-block: 2rem;
+}
+
+.eyebrow {
+  color: #24685b;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(2rem, 7vw, 3.75rem);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  margin-block: 1rem;
+}
+
+.description {
+  font-size: clamp(1.125rem, 3vw, 1.5rem);
+  line-height: 1.6;
+  max-width: 34rem;
+}
+
+.notice {
+  color: #44576a;
+  line-height: 1.6;
+  margin-top: 2rem;
+}

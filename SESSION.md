@@ -1,6 +1,194 @@
 # Estado da sessão
 
-Atualização: 2026-12-05, America/Sao_Paulo. Atividade atual: registro pós-integração da Workspace Foundation. As seções históricas de planejamento, baseline, preflight e configuração preservam o estado das atividades anteriores; não representam autorizações vigentes.
+Atualização: 2026-12-19, America/Sao_Paulo. Application Foundation verificada, sincronizada e arquivada após autorização humana; 12/12 tarefas, nenhuma mudança ativa. Ainda não integrada à main. Branch feat/application-foundation, HEAD eca2f5f; encerramento local aguarda revisão e commit autorizado.
+
+## Encerramento OpenSpec — 2026-12-19
+
+Usuário autorizou sync/archive após revisão integrada e commit eca2f5fa49601fb33c3cd8009afa6e22a79afbcf. Criada Main Spec application-runtime (6 requisitos/12 cenários); workspace-tooling ampliada somente no requisito agregado (8 requisitos/17 cenários). Total das Main Specs: 14 requisitos/29 cenários. Purpose existente e blocos alheios ao delta preservados. As duas specs passaram strict.
+
+Seis arquivos da mudança movidos integralmente para openspec/changes/archive/2026-12-19-application-foundation, incluindo .openspec.yaml e os dois deltas; conteúdo comparado byte a byte ao HEAD. OpenSpec list confirma zero mudanças ativas. Referências documentais atualizadas; arquivos .gitkeep e histórico Workspace preservados. Código/dependências/lockfile/workflow intactos.
+
+PR #2 continua em rascunho; último CI refere-se a b6ede74 e seu merge temporário b35399d. Próximo passo: revisar e autorizar commit chore(openspec): archive application foundation; depois publicação do head final/CI e merge sob autorização própria. Sem staging, commit, push, merge, tag ou próxima Foundation nesta atividade. Arquivamento não equivale a integração nem release v0.1.0.
+
+## Revisão integrada e entrega — 2026-12-19
+
+Usuário autorizou 5.1/5.2 para preparar integração à main. Checkout inicialmente limpo; frozen, pnpm check 13/13 (13.912s), API 34/34, web 6/6, OpenSpec strict e inventário de processos aprovados. Matriz sete requisitos/15 cenários registrada no relatório. Decisões financeiras e código preservados; somente cinco documentos/checklist alterados. Limites de segurança, acessibilidade e evidências históricas explícitos, sem nova auditoria ou garantia financeira.
+
+PR #2 permanece em rascunho; CI aprovado refere-se a b6ede74/merge temporário b35399d. Não presumir cobertura remota do futuro head documental. Próximo passo: revisar e autorizar commit docs(foundation): complete integrated application review. Depois solicitar sync/archive OpenSpec, publicação do head final/CI e merge em etapas autorizadas. Nenhum staging, commit, push, edição de PR, sync, archive ou merge autorizado por esta revisão. HTTP Contract/Persistence/Design System e release v0.1.0 continuam pendentes. Histórico abaixo preservado.
+
+## Tarefa 4.3 — publicação e CI remoto — 2026-12-19
+
+Publicação e acompanhamento autorizados pelo usuário após commit b6ede74e9a376e276529571be31ff6cc80016dd9. Push inicial HTTPS falhou por ausência de credential helper; repetição usou autenticação existente do gh somente no comando, sem configurar credenciais persistentes. Branch publicada com upstream; PR #2 criado em rascunho para disparar pull_request. Main preservada.
+
+Run 50416619141, job 155556160346: success, 13/13 tarefas, zero cache, API 34/34 e web 6/6. Head b6ede74, base 8236e34; checkout remoto executou merge de teste b35399d06345740457c70a2f512d0ad4d326687e. Bootstrap Node 24.24.0/Corepack 0.37.0/pnpm 11.13.0, frozen estrito e instalação Chromium 159.0.8154.6 comprovados no Ubuntu hospedado. Run ocorreu em 18/12, 21:15–21:16 de São Paulo; verificação final retomada em 19/12 após limite de uso interromper a revisão automática das consultas. Esse bloqueio não indicava falha do CI ou ação insegura.
+
+Evidências e links no relatório/índice. Sem experimento negativo remoto, merge, sync/archive ou implementação adicional. Próximo passo: revisar e autorizar micro-commit das evidências, antes da revisão integrada 5.1. Autorizações já executadas não autorizam novo push ou merge automaticamente; nenhum novo commit executado neste registro. Histórico abaixo preservado.
+
+## Tarefa 4.2 — CI ampliado — 2026-12-18
+
+Usuário autorizou preparação local após micro-commit aba3fa6ffb7a1ad0a1b9ed306c7fce57ff4b9851. Workflow preserva Actions por SHA, Node 24.24.0/Corepack 0.37.0/pnpm 11.13.0, permissões contents:read, bootstrap e frozen estrito. Acrescenta conferência Playwright 1.65.2 e instalação de Chromium Headless Shell com dependências no runner, além de NEXT_TELEMETRY_DISABLED e proteção dos manifests dos apps no diff após frozen. Timeout mantido em 10 minutos, sem evidência que justifique ampliá-lo.
+
+Resultado: frozen e guards aprovados; pnpm check 13/13, API 34/34 e web 6/6, zero cache, 14.226s; OpenSpec strict aprovado e nenhum processo dos apps remanescente no inventário /proc. Verificações e limites no relatório: parser YAML e bash -n não equivalem a GitHub Actions. Localmente, bootstrap global existente não é reinstalado e instalação de sistema/browser é apenas dry-run; testes usam browser previamente preparado. Nenhuma atualização global, nova dependência, Docker, credencial, push ou CI remoto. Tarefa 4.3 continua dependente de publicação autorizada. Próximo micro-commit candidato: ci(workspace): prepare application quality checks. Histórico preservado abaixo.
+
+## Tarefa 4.1 — qualidade agregada — 2026-12-18
+
+Continuação autorizada após 7be04e052c101b501c482a0846d7397dde71bbdc. Root check agora agenda 13 tarefas reais sem cache Turbo: gates estáticos da raiz/apps, builds e testes. Dependências garantem build API antes de test:compiled e build web antes de smoke/typecheck. Scripts test isolados preservam rebuild. Formato API delimitado adicionado; nenhuma dependência, lockfile, fonte de produto ou workflow alterado.
+
+Primeiro positivo: 13/13, API 34/34, web 6/6. Negativo temporário export const qualityGateProbe: string = 123 em main.ts: TS2322, agregado exit 2, testes API não iniciados, dist/main.js ausente; fonte restaurada byte a byte em finally. Repetição após restauração: 13/13 gates, API 34/34, web 6/6, zero cache. Frozen e OpenSpec strict aprovados. Evidências e fechamento no relatório/índice. Compatibilidade local não comprova execução remota; CI precisa preparar browser na tarefa 4.2, ainda não iniciada. Próximo micro-commit candidato: chore(workspace): aggregate application quality gates; exige revisão e autorização explícita. Histórico abaixo preservado.
+
+## Tarefa 3.2 — navegador e ciclo de vida web — 2026-12-18
+
+Continuação autorizada após commit local f1cdd2b (bootstrap Playwright); branch feat/application-foundation. Trabalho iniciado em 17/12 e concluído em 18/12. Chromium real 159.0.8154.6 em dois viewports, semântica/idioma/visibilidade/conteúdo, Tab/Shift+Tab sem controles existentes, zero requisições a outra origem/erros de página observados. SIGTERM/SIGINT encerraram com 143/130, sem SIGKILL, rebind e nova instância; porta ocupada rejeitada com 1 e proprietário preservado. Seis testes web aprovados após rebuild, incluindo smoke HTTP anterior.
+
+Negativo de idioma: editar apenas HTML gerado não reproduziu defeito, não contado como sucesso; alteração temporária no layout e rebuild produziu en/pt-BR e duas falhas. Fonte restaurada byte a byte em finally, rebuild e suíte 6/6 positiva. Correção de falso positivo da regex Ready in (casava com already in use) registrada. Nenhum comportamento de produto alterado; testes de comportamento existente, sem alegação de TDD anterior à implementação.
+
+Scripts test:browser/test:lifecycle executam grupos com build prévio; test executa todos. Runner node:test com API Chromium, sem segundo runner/configuração vazia, novas dependências ou CI. Format:check cobre helpers web. Relatório/índice/README atualizados, histórico preservado. Somente 3.2 concluída; demais tarefas pendentes. Próximo micro-commit candidato: test(web): verify browser semantics and process lifecycle. Não avançar para 4.1 nesta autorização.
+
+## Ambiente de navegador desbloqueado — 2026-12-17
+
+Usuário informou término da instalação no terminal WSL. Conferência independente: install-deps chromium --dry-run exit 0, ldd sem bibliotecas não encontradas, probe Chromium 159.0.8154.6 renderizou título/heading de HTML em memória e fechou (isConnected false), exit 0. Histórico APT confirma 21 instalações e 15 atualizações, nenhuma remoção na transação. A lista inicial de 36 era composta por instalações/atualizações propostas, não apenas pacotes ausentes; registros anteriores preservados como diagnóstico histórico.
+
+Bloqueio sudo/biblioteca resolvido. Somente seis arquivos continuam modificados, sem staging/commit/push. Próximo passo: revisão e commit do bootstrap Playwright; depois testes reais de navegador/ciclo de vida já autorizados para 3.2. Não marcar 3.2 por este probe, não iniciar 4.1. Main permanece sem integração desta mudança.
+
+## Autorização de dependências do sistema — 2026-12-17
+
+Usuário autorizou `pnpm --filter @cryptoexchange/web exec playwright install-deps chromium`, incluindo bibliotecas/fontes do Ubuntu WSL. A autorização persiste para essa instalação e sua verificação. Tentativa de verificar sudo no sandbox falhou por no-new-privileges; repetição fora do sandbox com `sudo -n true` retornou exit 1, “interactive authentication is required”. Não é rejeição da autorização pelo usuário nem evidência de falha do instalador: install-deps sem dry-run ainda não foi executado.
+
+Próxima ação depende do usuário executar o comando autorizado em seu terminal WSL com Node 24.24.0 selecionado e autenticar sudo localmente, sem enviar senha na conversa. Depois conferir dry-run, pacotes efetivamente alterados, abertura/fechamento do browser, lockfile e inventário. Não declarar browser operacional antes dessas verificações; sem commit/push novo.
+
+## Checkpoint e preparação do navegador — 2026-12-17
+
+Commit local autorizado 693d0dcadce38e2979bf31ecfe297ba655b0626a consolidou os 41 arquivos até 3.1; branch feat/application-foundation, sem push. Usuário solicitou micro-commits: preparar incrementos menores e verificáveis, propor commit antes de avançar; não reconstruir artificialmente histórico. A autorização para 3.2 e Playwright/browser permanece vigente; novos commits exigem autorização explícita.
+
+Instalados @playwright/test/playwright/playwright-core 1.65.2 e baixados Chromium Headless Shell 159.0.8154.6/revisão 1255 e FFmpeg 1013, preservando caches anteriores. Node 24.24.0/Corepack 0.37.0/pnpm 11.13.0. Frozen passou com hash preservado; audit sem advisories reportados em 405 itens, sem garantia integral. Browser falhou antes de carregar página: libasound.so.2 ausente, processo exit 127. Verificador oficial install-deps --dry-run retornou 1 e 36 dependências ausentes. Nenhum pacote de sistema instalado e nenhum teste de navegador da aplicação executado.
+
+Somente manifesto web, lockfile, README, SESSION, relatório e índice alterados nesta preparação. README corrige resumos antigos sobre web/logging. Tasks/specs/design, API, fontes web, workflow e Turbo preservados. 3.2 continua desmarcada. Próximo passo: decisão sobre dependências do sistema; preservar este microincremento para revisão e commit próprio antes do incremento de testes. Não iniciar 4.1 nem CI remoto.
+
+## Tarefa 3.1 — web mínima — 2026-12-16
+
+Usuário autorizou o próximo incremento após a entrega de 2.3; execução explicitamente delimitada a 3.1. Criado apps/web privado com Next 16.5.0, React/DOM 19.3.1, tipos 19.3.3/19.3.0, App Router e TS strict. Página técnica pt-BR, main/título e aviso de simulação; CSS local, sem API, fontes remotas, banco, mocks financeiros ou packages/ui.
+
+Build/start/smoke HTTP, typecheck, lint, formato e frozen passaram. API preservada por hash e 34/34 testes passaram; root check 3/3. Plugins Next/Hooks já aprovados adicionados à raiz com escopo web; negativo sync e Hooks falharam corretamente, async passou. rootDir corrigido para derivação do arquivo, sem caminho de máquina. Dependências anteriores preservadas, lockfile atualizado para as inclusões e estável em frozen. pnpm audit sem advisories reportados em 402 itens, sem garantia integral.
+
+Somente 3.1 marcada: 6/12. Browser/acessibilidade e lifecycle completo da web aguardam 3.2, agregado/CI aguardam tarefas próprias. Nenhuma publicação ou operação Git de escrita. Evidências no relatório/índice; histórico anterior preservado.
+
+## Tarefa 2.3 — logging JSON e shutdown — 2026-12-16
+
+Autorização explícita limitada a 2.3. ConsoleLogger nativo, limiar LOG_LEVEL, eventos com campos permitidos e hooks Nest SIGTERM/SIGINT implementados, sem dependências novas. Bootstrap valida configuração antes do listener e trata falhas sem dump de erro/configuração; criação do app separada. Framework logging automático desabilitado para evitar diagnóstico bruto; contrato GET /health preservado.
+
+TDD: 10 novos testes falharam e os 20 existentes passaram antes da implementação; Green 30/30; refatoração do harness e cobertura dos quatro níveis resultaram em 34/34. Shutdown real em ambos os sinais, sem SIGKILL, com fechamento/rebind e nova API na mesma porta. Config inválida, sentinelas em headers/query/body/ambiente e porta ocupada comprovados. Tipos/lint e frozen aprovados; lockfile/dependências intactos. Evidências detalhadas no relatório e índice.
+
+Progresso 5/12 após marcar somente 2.3. Root check ainda separado da API; CI remoto, Web, restante da Foundation e garantias financeiras não comprovados. Histórico de 2.2 sem autorização preservado. Nenhum staging, commit, push, sync/archive ou alteração da Dev Academy. Próxima etapa é revisão humana; 3.1 permanece sem autorização.
+
+## Tarefa 2.2 regularizada e verificada — 2026-12-16
+
+Após a confirmação de que o trabalho anterior ocorreu sem autorização, o usuário autorizou explicitamente revisar e adequar 2.2. Controller/provider/AppModule preservados. Teste alinhado ao Design com @nestjs/testing 12.6.3 e Supertest 7.3.2, dependências dev MIT exatas e lockfile atualizado. HTTP real com timeout, metadados e rejeição de provider ausente comprovados; suíte 20/20 após build limpo. Negativo controlado da rota retornou 404 e falhou como esperado, seguido de restauração/rebuild/positivo. Frozen, tipos e lint passaram.
+
+Checkbox 2.2 marcada após verificações; progresso 4/12. Pendência anterior de autorização foi resolvida prospectivamente, sem reescrever o fato histórico. Logging JSON, shutdown, Web, agregado API/CI e funcionalidades financeiras continuam pendentes. Sem staging, commit, push, sync ou archive. Próximo passo: revisão humana deste incremento antes de autorizar 2.3.
+
+## Correção de escopo na retomada — 2026-12-16
+
+Usuário confirmou explicitamente que autorizou somente 2.1, não 2.2. A afirmação anterior de autorização de 2.2 no relatório estava incorreta. Checkbox 2.2 reaberta; progresso corrigido de 4/12 para 3/12. Arquivos HealthController/HealthService, seu registro no AppModule e teste HTTP foram preservados para decisão humana; continuam presentes e executáveis no working tree, sem aprovação implícita. Não iniciar 2.3 nem realizar commit deste conjunto antes de resolver o escopo.
+
+Revisão de 2.1 fortaleceu o teste de processo: observa chamada real de Server.listen e exige ausência para porta/nível inválidos; controle positivo exige marcador e listener. Removida espera ilimitada no cleanup do harness. Logging JSON e aplicação dos níveis de log seguem em 2.3. O agregado root permanece restrito às três verificações; API deve ser testada explicitamente.
+
+## Application Foundation 2.1 concluída — API mínima — 2026-12-15
+
+Implementados o parser Zod da configuração operacional, módulo Nest mínimo e bootstrap que valida antes de criar a aplicação/listener. Defaults e variáveis estão documentados no README. Diagnósticos identificam somente o campo; variáveis não projetadas são ignoradas. Testes cobrem defaults, níveis, limites/valores inválidos, ausência de vazamento e processo inválido sem listener, além de inicialização válida compilada.
+
+Node 24.24.0/Corepack 0.37.0/pnpm 11.13.0 selecionados por PATH nesta execução; a seleção padrão do shell não foi alterada. Instalação frozen passou sem alterar lockfile; API 17/17 testes, typecheck/lint/formatação e `pnpm check` 3/3 sem cache passaram. Relatório e índice registram comandos e limites. O root check ainda não inclui tarefas da API (planejado para 4.1).
+
+Progresso 3/12; somente a tarefa 2.1 foi marcada. Health, logging JSON, hooks de shutdown, Web, CI remoto e funcionalidades financeiras não foram implementados/verificados neste incremento. SIGKILL é usado apenas pelo harness para encerrar o processo de smoke; não é evidência de shutdown gracioso. Sem staging, commit, push, sync ou archive.
+
+## Application Foundation 2.2 concluída — liveness — 2026-12-15
+
+Implementados `HealthController` e `HealthService`, registrados no `AppModule`. `GET /health` retorna HTTP 200 e `{"status":"ok"}`. O teste inicia o AppModule com `NestFactory`, exercita o container DI real e envia uma requisição HTTP em loopback; não usa mocks, banco ou rede externa. O caso foi primeiro observado falhando com 404 antes da implementação.
+
+API: 18/18 testes após build limpo; typecheck e lint aprovados. Resultado e limites registrados no relatório/índice e no README. OpenSpec em 4/12; somente 2.2 foi marcada nesta etapa. Health é liveness, não readiness. Logging JSON e shutdown explícito continuam pendentes para 2.3; nenhum endpoint ou fluxo financeiro foi iniciado. Sem operações Git de escrita.
+
+## Revalidação 1.2 aprovada tecnicamente — 2026-12-15
+
+Repetição isolada autorizada concluída no Node 24.24.0/Corepack 0.37.0/pnpm 11.13.0. Frozen, builds Nest/Next, DI/metadados/HTTP, smokes, negativos e agregado restaurado passaram: 6/6 sem cache. Resolução nova manteve versões diretas exatas; não comprova identidade das transitivas com a rodada anterior. Relatório preserva comandos, fontes referenciadas, hashes e resultados. Sem correção alegada para a limitação conhecida no-html-link-for-pages.
+
+Progresso 2/12 preservado, sem alterar Tasks. Nenhum app implementado no repositório, configuração/dependência alterada ou operação Git de escrita. Revisão humana da revalidação e autorização específica de 2.1 são os próximos passos; CI remoto e Playwright continuam pendentes. As pendências de repetir o experimento nas seções abaixo são históricas e foram atendidas nesta execução.
+
+## Manutenção Node 24.24.0 concluída localmente — 2026-12-15
+
+Autorização específica aplicada aos oito arquivos da proposta. Node 24.24.0 instalado via NVM com checksum confirmado; Corepack incluído 0.37.0 e pnpm 11.13.0 via shim do Node novo. Piso >=24.24.0 <25. Frozen com hash do lockfile preservado e três gates root aprovados sem cache; negativo isolado rejeitou Node 24.23.0; OpenSpec strict da mudança e specs principais aprovado pelo Node novo. Primeira sequência de bootstrap retornou 1 sem diagnóstico, repetição isolada de corepack install retornou 0; causa inicial não comprovada.
+
+Progresso permanece 2/12. Resultados Nest/Next da tarefa 1.2 são históricos com Node 24.23.0; revalidação isolada no novo runtime ainda requer autorização e precede 2.1. CI remoto não executado. Nenhum app, commit, staging, push, sync ou archive. Versões anteriores e alias default 24.15 preservados; selecionar explicitamente 24.24.0 nos novos terminais. Relatório e índice contêm evidências e limites. Estados de proposta abaixo são históricos.
+
+## Retomada de fechamento — 2026-12-15
+
+Tarefa 1.2 permanece concluída (2/12), com resultados locais históricos de 08/12. Conferidos branch feat/application-foundation, HEAD 8236e34, staging vazio e preservação das alterações existentes. Área temporária do experimento ausente; reprodutores preservados no relatório. Nenhum app implementado nesta retomada.
+
+Consulta oficial em 15/12 confirmou Node 24.24.0, release de segurança publicada em 09/12: https://nodejs.org/en/blog/release/v24.24.0 e https://nodejs.org/en/blog/vulnerability/december-2026-security-releases. A indicação anterior de anúncio futuro descreve a consulta histórica de 08/12. Runtime não atualizado; compatibilidade e execução com 24.24.0 não comprovadas. Recomenda-se preparar a manutenção do runtime antes da implementação 2.1, com autorização específica para alterações e instalação. Sucesso anterior não constitui garantia de segurança atual.
+
+## Experimento 1.2 concluído — 2026-12-08
+
+Retomada explicitamente autorizada. Conjunto aprovado instalado e testado em área isolada; frozen, builds Next/Nest, ESM/DI/metadados, Vitest/HTTP real, logs/configuração, sinais/portas, negativos e agregado passaram. Novo caso no-sync-scripts aprovado falha corretamente; async/defer/Script passam. Solução Hooks meta/rules preserva checkJs. Agregado final: seis tarefas, zero cache, exit 0. Negativo de peer exige fixture empacotada e resolução própria; tentativas inadequadas e restauração estão documentadas no relatório.
+
+Progresso 2/12; somente 1.2 marcada nesta retomada. Nenhum app/config/dependência implementado no repositório, alterações anteriores preservadas. CI remoto, Playwright e implementação 2.1 continuam pendentes. Aviso Node HIGH de 09/12 ainda futuro na consulta; não equivale a garantia de segurança. Falso negativo da regra de navegação permanece documentado, sem patch ou desativação.
+
+Evidências/reprodutores no relatório e índice. Nenhum staging, commit, push, sync ou archive. Próximo passo: revisão humana deste gate e autorização específica de 2.1; sucesso do experimento não autoriza apps automaticamente. Registros de bloqueio abaixo são históricos.
+
+## Alternativa B aprovada — 2026-12-08
+
+Usuário aprovou explicitamente no-sync-scripts como novo caso negativo de integração Next para a tarefa 1.2. Design atualizado com negativo script síncrono e positivos async/defer/Script, preservando no-html-link-for-pages habilitada e seu defeito documentado. Propostas pendentes abaixo são históricas, superadas por esta decisão. Solução Hooks meta/rules e demais critérios preservados.
+
+Nenhum experimento executado nesta aprovação, patch aplicado ou versão alterada. Progresso 1/12; Specs, Main Specs e Tasks intactos. Próximo passo: autorização explícita para retomar o experimento revisado, após nova consulta de segurança do runtime. Aprovação de planejamento não autoriza execução automaticamente.
+
+## Revisão proporcional do bloqueio — proposta pendente
+
+Investigação documental reconheceu PR upstream #94556 aberto com a mesma causa e outro defeito de recursão App Router. Nenhuma configuração oficial corretiva encontrada. Recomendação: alternativa B, usar no-sync-scripts como negativo de integração somente após revisão humana explícita; preservar no-html-link-for-pages e sua limitação conhecida. Patch não recomendado para o recorte atual, mas alternativas e regressões estão no Design. React Hooks meta/rules mantido.
+
+Nenhum critério vigente ou checkbox alterado. Progresso 1/12. Em 08/12, Node 24.23.0 segue versão 24 mais recente no índice; anúncio HIGH de 09/12 ainda futuro. Reconsultar antes da retomada. Somente Design, SESSION, relatório e índice autorizados nesta revisão; sem instalações ou alterações executáveis.
+
+## Avaliação da atualização mínima Next
+
+Usuário autorizou avaliação documental antes de instalar. Registry oferece 16.5.1 estável, mas comparação de todos os arquivos com 16.5.0 mostra apenas alteração de version no package.json; código da regra e utilitário idênticos. Não recomendar essa atualização para resolver o defeito. Tarballs lidos em memória, SHA-512 conferido; nenhum pacote instalado/executado. Evidências e hashes no relatório/índice.
+
+Progresso 1/12; 1.2 bloqueada pela regra Next. Próxima decisão: aguardar correção estável ou autorizar investigação de patch explícito/rastreável no experimento, após revisão do Design. Nenhum patch, canary, alteração de versão, staging ou commit nesta avaliação.
+
+## Retomada de lint — diagnóstico confirmado
+
+Correção isolada Hooks comprovada: registrar {meta: hooks.meta, rules: hooks.rules} preserva regras e permite checkJs, sem casts; negativo Hooks continua falhando corretamente. Causa do negativo Next reproduzida em funções do plugin 16.5.0: regex ^/about$ não corresponde ao href normalizado /about/. Não é solucionável apenas por ativar a regra; nenhum patch oculto ou troca de versão aplicado.
+
+Evidências e configuração corrigida no relatório/índice. Progresso 1/12; 1.2 continua pendente. Próxima autorização recomendada: avaliar documentalmente atualização mínima do plugin Next que resolva o caso, antes de qualquer substituição/instalação adicional. Nenhuma configuração executável do projeto mudou nesta retomada.
+
+## Experimento 1.2 — resultado parcial
+
+Usuário autorizou o experimento isolado. Instalação conjunta e frozen, tsc/Nest/Vitest/DI/Supertest, build/start Next, logs/config/shutdown e negativos independentes passaram. Bloqueios: TS2322 no checkJs do flat config ao registrar plugin React Hooks; regra Next no-html-link-for-pages ativa não denunciou o link interno do caso negativo. Não relaxadas verificações; causa do negativo Next ainda não comprovada. Fontes, comandos e resultados preservados no relatório/índice; nenhum app criado no repositório.
+
+Progresso permanece 1/12; tarefa 1.2 não marcada. Agregado completo e negativos restantes pendentes. Próxima etapa: revisão humana e autorização da investigação/correção delimitada de lint, sem iniciar 2.1. Nenhum staging, commit, push, sync ou archive. Registros anteriores de experimento ainda não autorizado são históricos, superados pela autorização desta execução.
+
+## Manutenção de runtime concluída localmente
+
+Usuário aprovou Node 24.23.0/Corepack 0.36.0 e procedimento. Instalação NVM com checksum validado; pnpm 11.13.0 via Corepack e PATH explícito, frozen e três gates root aprovados. OpenSpec 2.1.1 executado pelo Node novo via entrada JS existente; strict aprovado. Evidências e negativos no relatório de validação. Node 24.15.0 e alias default 24.15 preservados; selecionar 24.23.0 explicitamente em novos terminais. Não alterar default globalmente por inferência.
+
+Atualizados os nove arquivos aprovados da manutenção, preservando alterações anteriores. Lockfile, dependências, specs e arquivo histórico intactos. CI remoto pendente; anúncio de segurança de 09/12 ainda futuro. Progresso 1/12; manutenção não equivale ao experimento 1.2. Sem staging, commit, push ou apps.
+
+Autorização vigente desta entrega cobre manutenção/validação local e documentação. Próxima etapa: revisão humana dos resultados e autorização específica de 1.2. Os estados de proposta nas seções anteriores abaixo são históricos.
+
+## Revisão da matriz aprovada — decisões A/B/C
+
+Usuário aprovou 1.1 e candidatas para futura experimentação; progresso 1/12. A direção ESM/NodeNext, tsc antes dos testes, Vitest/Nest Testing/Supertest e logger nativo foi aprovada. A composição Next plugin 16.5.0 + React Hooks 7.1.1 foi aprovada como candidata, preservando ESLint 10.16.0/typescript-eslint 8.74.0, sem preset Next conflitante.
+
+Avaliação documental recomenda Node 24.23.0, publicado em 30/11, e Corepack 0.36.0 incluído nessa distribuição. Ambos aguardam aprovação exata e instalação; ambiente continua Node 24.15.0/Corepack 0.34.6. Avisos anteriores corrigidos não eliminam o anúncio HIGH futuro de 09/12; reconsultar antes de instalar. Design contém CVEs/severidades, aplicabilidade, fontes, inventário de nove arquivos, procedimento e rollback. NVM listou a versão, mas a invocação agregada retornou 3; catálogo oficial e actions/node-versions confirmam disponibilidade, sem prova de instalação/runner.
+
+Recomenda-se manutenção como pré-condição da mesma mudança, com autorização própria, sem nova mudança ou alteração de specs. Plano 1.2 agora exige limpar/recompilar antes de cada teste, negativo contra dist antigo, print-config por consumidor e negativos Next/Hooks; Playwright permanece posterior. Só Design e SESSION foram atualizados nesta revisão. Nenhuma tarefa adicional marcada, instalação, experimento, alteração executável ou operação Git de escrita.
+
+As pendências de aprovação da matriz/lint no registro inicial abaixo estão resolvidas por esta decisão; validação conjunta continua pendente. Próxima autorização: Node 24.23.0/Corepack 0.36.0 e manutenção delimitada, antes de autorizar o experimento.
+
+## Application Foundation — tarefa 1.1
+
+A direção arquitetural foi aprovada e a tarefa documental 1.1 foi autorizada separadamente. Matriz completa, fontes oficiais, engines/peers/licenças, consultas de advisories e plano do experimento estão no [Design](openspec/changes/archive/2026-12-19-application-foundation/design.md#matriz-documental--tarefa-11-2026-12-06). Progresso: 1/12; as demais tarefas permanecem pendentes. Nenhuma dependência foi instalada e nenhuma aplicação ou experimento foi criado/executado.
+
+Candidatas estáveis: Next 16.5.0, React/React DOM 19.3.1, Nest 12.6.3 com Express 5.3.0, Zod 4.6.7, Vitest 5.1.2/Vite 8.4.1 e Supertest 7.3.2. Tipos, dependências obrigatórias e ferramentas condicionais estão discriminados na matriz. Logger JSON nativo do Nest; sem Pino. Node 24.15.0, Corepack 0.34.6, pnpm 11.13.0 e a toolchain existente foram preservados.
+
+Pendências antes de 1.2: revisão humana das versões e da composição explícita do lint (peers de três plugins do preset Next não incluem ESLint 10); decisão de segurança sobre o runtime Node 24.15.0, para o qual foram encontrados avisos oficiais com correções posteriores. Não houve atualização nem aceitação automática de risco. As consultas por versão para 34 pacotes npm não retornaram advisories, incluindo Corepack, pnpm e OpenSpec; isso não cobre integralmente transitivas, binários ou vulnerabilidades não publicadas. A consulta oficial do Node é separada e teve achados. O anúncio de correções para 09/12/2026 ainda é futuro nesta avaliação.
+
+Compatibilidade é documental: engines/peers não comprovam instalação conjunta, decorators, metadados, DI, builds ou testes. O experimento proposto compilará a API com tsc antes de testar o JavaScript emitido. Instalação, execução do experimento e implementação continuam sem autorização. README e ROADMAP contêm registros anteriores; não foram atualizados fora do escopo desta tarefa.
 
 ## Integração confirmada — 2026-12-05
 
@@ -11,12 +199,12 @@ Workspace Foundation integrada: 12/12 tarefas, oito requisitos, 16 cenários, ci
 ## Estado atual das Foundations
 
 - Workspace Foundation: implementada, verificada, arquivada e integrada à main; 12/12 tarefas, oito requisitos e 16 cenários consolidados.
-- Application Foundation: próxima mudança, não iniciada.
+- Application Foundation: mudança ativa em planejamento; tarefa documental 1.1 concluída, 1/12. Implementação não iniciada.
 - HTTP Contract Foundation, Persistence Foundation e Design System Foundation: pendentes.
 - Docker/WSL: pendência independente, sem configuração nesta atividade.
 - Dev Academy: aplicação educacional independente, não alterada.
 
-A release v0.1.0 não está concluída. Não foram implementadas funcionalidades financeiras do produto. As consultas anteriores reportaram zero vulnerabilidades nos 107 itens do pnpm audit (exit 0) e nenhum advisory para as duas Actions; seus SHAs correspondem às releases consultadas. Não há evidência específica de consulta de advisories de Node.js, Corepack, pnpm e OpenSpec enquanto ferramentas do ambiente. Ausência de achados reportados não garante segurança integral; nenhuma nova auditoria foi executada neste fechamento.
+A release v0.1.0 não está concluída. Não foram implementadas funcionalidades financeiras do produto. As consultas anteriores reportaram zero vulnerabilidades nos 107 itens do pnpm audit (exit 0) e nenhum advisory para as duas Actions; seus SHAs correspondem às releases consultadas. Naquele fechamento, não havia evidência específica de consulta de advisories de Node.js, Corepack, pnpm e OpenSpec enquanto ferramentas do ambiente; a consulta documental de 06/12 está registrada acima e no Design. Ausência de achados reportados não garante segurança integral; nenhuma nova auditoria foi executada neste fechamento.
 
 ## Encerramento OpenSpec — 2026-12-05
 
@@ -187,10 +375,12 @@ Os dois .gitkeep preexistentes são vazios e têm SHA-256 `e3b0c44298fc1c149afbf
 
 ## Estado Git e autorizações
 
-Branch atual main; HEAD e origin/main em f652ee08119d9127406d93e41295df0a329fb5ff. A divergência histórica causada pelo squash foi resolvida localmente mediante autorização: backup/main-before-workspace-sync preserva de95df39a4d3d238138da3aee85b3678c3fbb58f; feat/workspace-foundation preserva 75e379dbe291102b3eaa4f273d7209b6f042858e. As três alterações documentais foram preservadas byte a byte na troca de branch; nenhuma branch foi excluída.
+Branch atual feat/application-foundation, criada sob autorização a partir de main em 8236e34a41cf350384de04f909990402af1d79cf. HEAD, main e a referência local origin/main apontam para esse commit documental pós-merge. Não foi realizado fetch nesta tarefa; alinhamento refere-se à referência remota disponível localmente. O histórico preserva o squash f652ee08119d9127406d93e41295df0a329fb5ff. Backup/main-before-workspace-sync preserva de95df39a4d3d238138da3aee85b3678c3fbb58f; feat/workspace-foundation preserva 75e379dbe291102b3eaa4f273d7209b6f042858e. Nenhuma outra referência foi alterada.
 
-Autorização vigente limitada ao fechamento documental de SESSION, relatório e índice e às verificações solicitadas. Esses três arquivos permanecem modificados; staging vazio. Sem novo commit/push, alteração de branches, dependências, implementação ou Dev Academy nesta atividade.
+Os seis artefatos preexistentes de application-foundation foram preservados durante a criação da branch e continuam não rastreados. Nesta atividade, apenas Design, checkbox de 1.1 em Tasks e SESSION foram atualizados. Staging vazio. Proposal, specs, configuração, dependências, lockfile, workflow, Main Spec e arquivo histórico permaneceram intactos. Nenhum commit, push, merge, sync ou archive foi executado.
+
+Autorização vigente desta revisão: somente Design e SESSION, consultas documentais e validações. A criação da branch foi realizada na tarefa 1.1 anterior. Aprovação arquitetural não autoriza instalação ou implementação. As autorizações anteriores já executadas não autorizam repetir operações nem ampliar escopo.
 
 ## Próxima atividade recomendada
 
-Revisão humana e autorização para o commit documental final: `docs(workspace): record foundation integration and handoff`. Depois, solicitar autorização própria para planejar Application Foundation; nenhuma mudança OpenSpec nova foi criada ou autorizada por este fechamento.
+Revisar o gate 1.2 e autorizar explicitamente o incremento 2.1 de API mínima, se aprovado. Não iniciar automaticamente, nem executar Git de escrita ou CI remoto por esta conclusão. Reavaliar avisos Node antes de nova atividade executável.
